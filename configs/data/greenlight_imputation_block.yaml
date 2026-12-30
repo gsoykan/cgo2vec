@@ -1,0 +1,17 @@
+# Contiguous gaps: the realism arm, a sensor dropping out for a stretch.
+#
+# block_len is in steps, so 96 is 8 hours at 5-minute data. That length is chosen from
+# measurement, not convention: linear interpolation across a centred gap reaches R2
+# 0.9951 on tAir at one hour and 0.7331 at eight, so a one-hour block leaves a model
+# nothing to improve on.
+#
+# block_len = lookback degenerates to the `channel` pattern, which makes a useful
+# continuity check across the two code paths.
+
+defaults:
+  - greenlight_imputation
+  - _self_
+
+missing_pattern: block
+missing_rate: 0.2
+block_len: 96

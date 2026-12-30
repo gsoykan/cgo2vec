@@ -1,0 +1,43 @@
+# Vanilla Transformer imputation - naive only.
+#
+# The fork's Transformer.imputation() takes no prior=, so this backbone cannot be paired
+# with a CGO variant for this task (the adapter's _check_conditioner_fits refuses it).
+# It is in the grid as a second absolute-level reference next to TimesNet.
+
+_target_: src.models.imputation_module.ImputationModule
+
+net:
+  _target_: src.models.components.tslib_backbone.TSLibImputer
+  model_name: Transformer
+
+  num_channels: 18 # data.channels=sensor_core
+  lookback: 192 # must match data.lookback; the reconstruction is this wide
+  horizon: 1 # accepted and ignored: their pred_len is 0 for this task
+  label_len: 0
+  n_time_features: 4
+
+  d_model: 64
+  n_heads: 4
+  e_layers: 2
+  d_layers: 1
+  d_ff: 128
+  factor: 1
+  dropout: 0.1
+  activation: gelu
+
+  conditioner: null # no imputation prior site in the fork for this model
+
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 0.0005
+  weight_decay: 0.01
+
+scheduler:
+  _target_: torch.optim.lr_scheduler.ReduceLROnPlateau
+  _partial_: true
+  mode: min
+  factor: 0.5
+  patience: 5
+
+compile: false

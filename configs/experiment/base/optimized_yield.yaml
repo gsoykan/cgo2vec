@@ -1,0 +1,38 @@
+# @package _global_
+
+# The tuned training protocol for the yield task (docs/yield-task.md), shared by every
+# backbone and arm: the forecast search's protocol
+# carried over, with the window stride of the hourly yield data. Layered on top of a
+# loco_yield_<model>_<arm> experiment by configs/experiment/optimized/yield_<model>_<arm>.yaml,
+# which adds the backbone's tuned learning rate and capacity from configs/hpo/<model>.yaml
+# (yield was not tuned on its own; the forecast settings are used as they are).
+#
+# Not runnable on its own. Nothing here touches the split: the driver sets
+# data.holdout_locations per run (yield is evaluated by held-out site).
+
+trainer:
+  max_epochs: 50
+  gradient_clip_val: 0.5
+  precision: bf16-mixed
+
+callbacks:
+  early_stopping:
+    patience: 15
+
+data:
+  stride: 1 # hourly data: every window start (about 5.5k per site and season)
+  val_limit: 0.25
+  batch_size: 128
+  num_workers: 6
+  pin_memory: true
+  persistent_workers: true
+
+model:
+  optimizer:
+    weight_decay: 0.01
+  scheduler:
+    _target_: torch.optim.lr_scheduler.ReduceLROnPlateau
+    _partial_: true
+    mode: min
+    factor: 0.5
+    patience: 3

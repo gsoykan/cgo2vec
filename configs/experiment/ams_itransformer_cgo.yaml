@@ -1,0 +1,22 @@
+# @package _global_
+
+# Ontology-aware iTransformer: the CGO prior is added to the variate tokens before
+# cross-variate attention, inside the fork.
+#   uv run python src/train.py experiment=ams_itransformer_cgo
+#
+# Requires Stage B:  uv run python src/build_embeddings.py embeddings=rdf2vec
+#
+# This is the pair where the ontology's relational content can act: attention decides
+# which channels read from which, and the prior shifts the tokens that decision is made
+# on. See configs/model/itransformer_forecaster_cgo.yaml.
+
+defaults:
+  - base/ams_short
+  - override /model: itransformer_forecaster_cgo
+
+task_name: "itransformer_cgo"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}

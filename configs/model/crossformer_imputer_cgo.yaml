@@ -1,0 +1,38 @@
+# Crossformer imputation conditioned on frozen CGO embeddings.
+#
+# Identical to crossformer_imputer except for net.conditioner. Read this pair as the
+# negative control: enc_pos_embedding can already represent any per-variate offset, so
+# the prior changes the optimisation path, not the function class. A gain here bounds how
+# much of iTransformer's gain is attributable to optimisation.
+#
+# Requires Stage B:  uv run python src/build_embeddings.py embeddings=rdf2vec
+
+defaults:
+  - crossformer_imputer
+  - _self_
+
+net:
+  conditioner:
+    _target_: src.models.components.ontology_conditioner.OntologyConditioner
+
+    lookup:
+      _target_: src.models.components.cgo2vec_lookup.CGO2VecLookup.from_artifacts
+      embeddings_dir: ${paths.data_dir}/artifacts/embeddings
+      ontology_dir: ${paths.data_dir}/artifacts/ontology/cgo-v2.4
+      version: cgo-v2.4
+      methods: [rdf2vec]
+      mode: single
+      oov_fill: zero
+      normalize: true
+      trainable: false # the prior is a fixed input, not a parameter
+      add_padding_row: true
+      dtype: float32
+    # Must equal net.d_model: one vector per variate token.
+    out_dim: ${model.net.d_model}
+    # The standard CGO prior, the final design of the Phase 2 experiments: the
+    # (Prop, FoI1, FoI2, Actuator) roles concatenated, one projection block each, after
+    # centring. `sum` and `center: false` give the prior of the fast pass (Phase 2 cell 4).
+    role_reduction: concat # sum | mean | concat
+    center: true # subtract the mean over mapped channels, renormalise (ontology_conditioner.center_rows)
+    gate_init: 0.0 # 0 = start identical to the naive baseline
+    layer_norm: true # required by the adapter: this is the scale control

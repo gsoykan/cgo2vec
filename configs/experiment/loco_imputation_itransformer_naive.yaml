@@ -1,0 +1,21 @@
+# @package _global_
+
+# Grid cell: imputation / itransformer / naive - the ontology-naive baseline.
+#   uv run python src/train.py experiment=loco_imputation_itransformer_naive data.holdout_locations=[cal] seed=1
+# Run through scripts/run_grid.py, which also sets the embedding variant and the
+# random / shuffled controls for the conditioned arms.
+
+defaults:
+  - base/loco_imputation
+  - override /model: itransformer_imputer
+
+task_name: "loco_imputation_itransformer_naive"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}
+    # Headline capacity (base/imp_full): set here, not in the base, because Hydra
+    # merges /model after the base's inline content.
+    d_model: 256
+    d_ff: 512

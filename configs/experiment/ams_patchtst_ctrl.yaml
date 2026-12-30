@@ -1,0 +1,18 @@
+# @package _global_
+
+# Identity control for PatchTST: a free learned channel embedding at the same site, with no ontology. Read ams_patchtst_cgo against this.
+#   uv run python src/train.py experiment=ams_patchtst_ctrl
+#
+# Triple: ams_patchtst_naive / ams_patchtst_ctrl / ams_patchtst_cgo differ only in the
+# model line below. See configs/model/patchtst_forecaster_cgo.yaml for how to read them.
+
+defaults:
+  - base/ams_short
+  - override /model: patchtst_forecaster_ctrl
+
+task_name: "patchtst_ctrl"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}

@@ -1,0 +1,16 @@
+# Leave-one-channel-out: the headline regime.
+#
+# Exactly one droppable channel is hidden for the whole window, cycled deterministically
+# by window index, so every channel gets the same number of windows and the per-channel
+# table is balanced by construction rather than by luck. `missing_rate` is unused here.
+#
+# This is the only setting where a per-channel prior can be load-bearing. The prior is
+# constant in time, so it can add nothing wherever a channel is readable from its own
+# history; with the channel gone outright, its ontology vector is the only thing left
+# that says what it is.
+
+defaults:
+  - greenlight_imputation
+  - _self_
+
+missing_pattern: loco

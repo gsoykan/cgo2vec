@@ -1,0 +1,48 @@
+# TimesNet imputation - TimeSeriesLibrary's canonical imputation model, naive only.
+#
+# TimesNet has no conditioning site in PRIOR_SITES, so it cannot be paired with a CGO
+# variant and the adapter refuses a conditioner outright. It is here to calibrate the
+# absolute level: it is the model the imputation literature reports, so its number
+# forecloses the objection that the baselines were weak. It carries no
+# naive-versus-aware information.
+#
+# Slower than the rest (an FFT plus 2-D convolutions per block); keep e_layers small.
+#
+# Requires: git submodule update --init --recursive
+#           uv sync --extra tslib
+
+_target_: src.models.imputation_module.ImputationModule
+
+net:
+  _target_: src.models.components.tslib_backbone.TSLibImputer
+  model_name: TimesNet
+
+  num_channels: 18 # data.channels=sensor_core
+  lookback: 192 # must match data.lookback
+  horizon: 1 # accepted and ignored: their pred_len is 0 for this task
+  n_time_features: 4
+
+  d_model: 16
+  d_ff: 32
+  e_layers: 2
+  top_k: 3
+  num_kernels: 6
+  dropout: 0.1
+  activation: gelu
+
+  conditioner: null # TimesNet has no prior site; the adapter enforces this
+
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 0.001
+  weight_decay: 0.01
+
+scheduler:
+  _target_: torch.optim.lr_scheduler.ReduceLROnPlateau
+  _partial_: true
+  mode: min
+  factor: 0.5
+  patience: 5
+
+compile: false

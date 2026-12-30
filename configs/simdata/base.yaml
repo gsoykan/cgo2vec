@@ -1,0 +1,41 @@
+# Stage D base config — fields shared by every scenario.
+# Scenario configs inherit from this with `defaults: [base, _self_]` and override
+# only what differs. Instantiated via hydra.utils.instantiate(cfg.simdata).
+
+_target_: src.simdata.pipeline.SimDataBuilder
+
+# Scenario label; also the output subdirectory name.
+label: ???
+
+# Inputs: per-location EnergyPlus weather, populated by scripts/get_weather.py.
+weather_dir: ${paths.data_dir}/weather
+
+# Output root; each scenario writes to <output_dir>/<label>/.
+output_dir: ${paths.data_dir}/world-sim
+version: ${version}
+
+# Locations to simulate. null = all 15 (see src/simdata/locations.py).
+locations: null
+
+# Both lamp types by default; HPS overrides the katzin_2021 LED default.
+lamp_types: [hps, led]
+
+# Season: 350 days from day-of-year 270. The reference year (2020) is a leap year,
+# so day 270 is 26 September.
+first_day: 270
+season_length: 350
+
+# Output resolution in seconds: 3600 = 1 h (fast), 300 = 5 min (the study's setting).
+output_step: 3600
+
+# Parallel worker processes; set to --cpus-per-task when running on a cluster.
+workers: 1
+
+# Skip simulations whose output CSV already exists (resume an interrupted run).
+skip_existing: false
+
+# Parameter overrides applied on top of the base model. Use param_overrides for
+# values shared by both lamp types, and the _hps/_led variants when they differ.
+param_overrides: {}
+param_overrides_hps: null
+param_overrides_led: null

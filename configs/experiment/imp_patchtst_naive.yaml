@@ -1,0 +1,16 @@
+# @package _global_
+
+# Ontology-naive patchtst imputation - the diagnostic arm: channel independent, so the prior is its only source of variate identity.
+#   uv run python src/train.py experiment=imp_patchtst_naive
+#
+
+defaults:
+  - base/imp_short
+  - override /model: patchtst_imputer
+
+task_name: "imp_patchtst_naive"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}

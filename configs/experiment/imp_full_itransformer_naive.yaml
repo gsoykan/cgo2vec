@@ -1,0 +1,24 @@
+# @package _global_
+
+# Ontology-naive itransformer imputation, FULL protocol (block headline regime).
+#   uv run python src/train.py experiment=imp_full_itransformer_naive
+# Secondary loco table:
+#   uv run python src/train.py experiment=imp_full_itransformer_naive data=greenlight_imputation_loco
+
+defaults:
+  - base/imp_full
+  - override /model: itransformer_imputer
+
+task_name: "imp_full_itransformer_naive"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}
+    # Capacity scaled with the window: iTransformer compresses each channel's whole
+    # window into ONE d_model token, so at lookback 192 the reference seq_len/d_model
+    # ratio (TSL's ECL: 96/128 = 1.33 -> ours 48/64) needs d_model 256, not 64 - the
+    # lb192 + d_model 64 run tested a 4x tighter bottleneck, not a longer window.
+    # d_ff keeps the 2x ratio of the short config (128/64).
+    d_model: 256
+    d_ff: 512

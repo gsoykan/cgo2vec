@@ -1,0 +1,41 @@
+# @package _global_
+
+# Shared settings for the multi-location climate-forecasting grid (scripts/grid.py).
+#
+# Not runnable on its own: it picks no model, so every loco_forecast_<model>_<arm>
+# experiment differs from its siblings in exactly one line. Everything that could
+# confound the naive / ctrl / random / shuffled / cgo comparison lives here.
+#
+# Protocol: leave-one-location-out. All 15 Stage D series are loaded (csv_paths from
+# configs/data/greenlight.yaml); the driver names the held-out site with
+# data.holdout_locations=[<loc>]; the series after it in csv_paths order validates and
+# the other 13 train. With fewer than 3 series on disk (today: ams only) the datamodule
+# falls back to a chronological split, which is what `run_grid.py --smoke` relies on.
+#
+# Seeds come from the driver (1..20). 42 here only keeps a bare `experiment=` run seeded.
+
+defaults:
+  - override /data: greenlight
+  - override /trainer: gpu
+  - override /logger: csv
+
+tags: ["greenlight", "loco", "forecast", "grid"]
+
+seed: 42
+test: true
+
+trainer:
+  max_epochs: 30
+
+callbacks:
+  early_stopping:
+    patience: 10
+  model_checkpoint:
+    save_last: false # 80k runs x 2 checkpoints is terabytes; the best one is enough
+
+data:
+  split_strategy: by_location
+  holdout_locations: null # set per run by scripts/run_grid.py
+  # 16 h lookback, 8 h horizon at 5-minute sampling (configs/data/greenlight.yaml).
+  # Every 6th window: neighbours overlap by 191 of 192 steps.
+  stride: 6

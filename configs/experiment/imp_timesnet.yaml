@@ -1,0 +1,18 @@
+# @package _global_
+
+# TimesNet imputation, naive only - the absolute-level calibration.
+# It has no prior site, so it cannot be paired; it exists so nobody can say
+# the baselines were weak.
+#   uv run python src/train.py experiment=imp_timesnet
+#
+
+defaults:
+  - base/imp_short
+  - override /model: timesnet_imputer
+
+task_name: "imp_timesnet"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}

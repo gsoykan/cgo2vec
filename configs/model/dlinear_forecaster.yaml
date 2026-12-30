@@ -1,0 +1,52 @@
+# DLinear (Zeng et al., AAAI 2023) — the reference implementation from the
+# TimeSeriesLibrary submodule, wrapped by TSLibBackbone.
+#
+# The baseline this field asks for. Decomposition into trend and remainder, one linear
+# map each, no cross-channel mixing. It is often competitive with far heavier models,
+# so it bounds the claim that a learned architecture earns its parameters.
+#
+# This config is the **ontology-naive** variant (conditioner: null). For the aware
+# variant, use model=dlinear_forecaster_cgo; the two differ only in that one key.
+#
+# Taken from the submodule rather than reimplemented so nobody can argue the baseline
+# was handicapped. Requires: git submodule update --init --recursive
+#                            uv sync --extra tslib
+
+_target_: src.models.forecasting_module.ForecastingModule
+
+net:
+  _target_: src.models.components.tslib_backbone.TSLibBackbone
+  model_name: DLinear
+
+  num_channels: 22 # data.channels=gt_base
+  target_indices: [8, 19, 0] # tAir, vpAir, co2Air within gt_base
+  lookback: 192 # must match data.lookback
+  horizon: 96 # must match data.horizon
+  n_time_features: 4 # DLinear ignores these; the adapter still sizes their embedding
+
+  # Passed to their constructor. Shared weights across channels is their default, and
+  # it is what makes the ontology prior non-absorbable in the _cgo variant: there is no
+  # per-channel parameter for the offset to fold into. Setting this to true gives every
+  # channel its own matrix and destroys that property.
+  model_kwargs:
+    individual: false
+
+  # Their moving-average window for the trend, in timesteps.
+  moving_avg: 25
+
+  # null = ontology-naive baseline. The aware variant adds a LayerNorm'd, gated prior of
+  # width horizon to each channel's forecast inside the fork's DLinear.
+  conditioner: null
+
+
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 0.001
+  weight_decay: 0.01
+
+scheduler: null
+
+target_names: [tAir, vpAir, co2Air]
+
+compile: false

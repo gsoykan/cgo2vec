@@ -1,0 +1,77 @@
+# GreenLight climate forecasting on Stage D simulation data.
+# Instantiated via hydra.utils.instantiate(cfg.data).
+
+_target_: src.data.greenlight_datamodule.GreenLightDataModule
+
+# Series to load. 15 locations x HPS, referenceSetting (see src/simdata/locations.py).
+# Generate them with:  uv run python src/build_simdata.py simdata=reference_5min
+csv_paths:
+  - ${paths.data_dir}/world-sim/referenceSetting/ams_hps_referenceSetting.csv
+  - ${paths.data_dir}/world-sim/referenceSetting/anc_hps_referenceSetting.csv
+  - ${paths.data_dir}/world-sim/referenceSetting/ark_hps_referenceSetting.csv
+  - ${paths.data_dir}/world-sim/referenceSetting/bei_hps_referenceSetting.csv
+  - ${paths.data_dir}/world-sim/referenceSetting/cal_hps_referenceSetting.csv
+  - ${paths.data_dir}/world-sim/referenceSetting/che_hps_referenceSetting.csv
+  - ${paths.data_dir}/world-sim/referenceSetting/kir_hps_referenceSetting.csv
+  - ${paths.data_dir}/world-sim/referenceSetting/mos_hps_referenceSetting.csv
+  - ${paths.data_dir}/world-sim/referenceSetting/sam_hps_referenceSetting.csv
+  - ${paths.data_dir}/world-sim/referenceSetting/sha_hps_referenceSetting.csv
+  - ${paths.data_dir}/world-sim/referenceSetting/stp_hps_referenceSetting.csv
+  - ${paths.data_dir}/world-sim/referenceSetting/tok_hps_referenceSetting.csv
+  - ${paths.data_dir}/world-sim/referenceSetting/uru_hps_referenceSetting.csv
+  - ${paths.data_dir}/world-sim/referenceSetting/ven_hps_referenceSetting.csv
+  - ${paths.data_dir}/world-sim/referenceSetting/win_hps_referenceSetting.csv
+
+# Channel set: gt_base (22) or sensor_core (18); or an explicit list of columns.
+channels: gt_base
+targets: [tAir, vpAir, co2Air]
+
+task: forecast
+
+# Windowing. At 5-minute data: 192 = 16 h lookback, 96 = 8 h horizon.
+lookback: 192
+horizon: 96
+label_len: 0        # > 0 gives an Informer-style teacher-forcing prefix
+stride: 1
+
+# Splitting. chronological keeps every location in all three splits and measures
+# temporal generalization; by_location holds out whole locations instead.
+split_strategy: chronological
+# by_location only. holdout_locations names the test locations (one code = leave-one-
+# location-out); val_locations names the validation ones, or null for the series after
+# the first holdout in csv_paths order. null for both = positional split by the fractions.
+holdout_locations: null
+val_locations: null
+train_fraction: 0.70
+val_fraction: 0.15
+# Fraction of each series' windows to keep per split; null = all. Train keeps the LAST
+# fraction (less history: the scarce-data knob); val and test keep an evenly spaced
+# fraction across the season (a speed knob that leaves coverage intact).
+train_limit: null
+val_limit: null
+test_limit: null
+# Windows dropped at each boundary so a train target never overlaps a val/test input.
+# null = lookback + horizon (strict); 0 gives a contiguous split.
+purge_gap: null
+
+# Optional mean-resample to coarser steps, e.g. 30 for 30-minute data.
+time_step_minutes: null
+
+# Cyclic time-of-day and day-of-year features. These are absolute calendar values, so
+# the wall-clock time of Time == 0 must be known. It is discovered from the Stage D
+# artifacts beside the CSVs: provenance.json first, else the weather file named in the
+# *_simulation_log.txt. Set start_date explicitly (ISO 8601) only when neither is
+# present, e.g. "2020-09-26T00:00:00" for the default first_day of 270.
+with_time_features: true
+start_date: null
+
+# Ontology conditioning. Both are needed for the ontology-aware variant; leave them
+# null for the naive baseline. Requires Stage A artifacts (src/build_ontology.py).
+mapping_path: ${paths.root_dir}/configs/mapping/variable_cgo_mapping_v1.1.yaml
+registry_path: ${paths.data_dir}/artifacts/ontology/cgo-v2.4/entities.parquet
+
+batch_size: 32
+num_workers: 0
+pin_memory: false
+persistent_workers: false
+seed: ${seed}

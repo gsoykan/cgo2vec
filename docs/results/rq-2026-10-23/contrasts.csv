@@ -1,0 +1,518 @@
+preset,task,model,handling,condition,contrast,metric,n_pairs,base_mean,mean_diff,pct_of_base,ci95_pct,p_t,p_wilcoxon,wins
+tuned_rq1,forecast,dlinear,B channel-independent,15 sites pooled,identity: random - naive,tAir,5,8.187983322143555,0.7062280654907227,8.627651481633126,2.6910716927318976,0.0008803196317040018,0.0625,0
+tuned_rq1,forecast,dlinear,B channel-independent,15 sites pooled,identity: random - naive,vpAir,5,12.44452075958252,0.23529338836670027,1.8904917521471447,1.2916627993373042,0.015302847669980833,0.0625,0
+tuned_rq1,forecast,dlinear,B channel-independent,15 sites pooled,identity: random - naive,co2Air,5,19.82564353942871,0.8069759368896492,4.069138307567931,5.449692033904659,0.1068546922440063,0.0625,0
+tuned_rq1,forecast,dlinear,B channel-independent,15 sites pooled,identity: random - naive,mean of 3,5,,,4.862427180449401,1.5953469330189123,0.0010686015183106622,0.0625,0
+tuned_rq1,forecast,dlinear,B channel-independent,15 sites pooled,content: CGO-RDF2Vec - shuffled,tAir,5,8.766628837585449,0.1141672134399414,1.3310796188831333,2.6531914911908387,0.23606969034403516,0.3125,2
+tuned_rq1,forecast,dlinear,B channel-independent,15 sites pooled,content: CGO-RDF2Vec - shuffled,vpAir,5,12.639894104003906,0.03579101562500035,0.2840167437328271,0.5275125209541972,0.20926732881248272,0.3125,2
+tuned_rq1,forecast,dlinear,B channel-independent,15 sites pooled,content: CGO-RDF2Vec - shuffled,co2Air,5,20.613570785522462,0.015642166137693182,0.07616657954687708,0.16347396711644005,0.2654431670668223,0.3125,2
+tuned_rq1,forecast,dlinear,B channel-independent,15 sites pooled,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,0.5637543140542791,0.9958080985128739,0.19109134806131442,0.3125,2
+tuned_rq1,forecast,dlinear,B channel-independent,15 sites pooled,CGO-RDF2Vec - random,tAir,5,8.894211387634277,-0.013415336608886719,-0.15397493383707453,0.5181246220851251,0.4556799075900469,0.4375,4
+tuned_rq1,forecast,dlinear,B channel-independent,15 sites pooled,CGO-RDF2Vec - random,vpAir,5,12.67981414794922,-0.004129028320313211,-0.032661185389631364,0.10781879039704688,0.4476548335720534,0.3125,4
+tuned_rq1,forecast,dlinear,B channel-independent,15 sites pooled,CGO-RDF2Vec - random,co2Air,5,20.63261947631836,-0.0034065246582052565,-0.018150762869136014,0.08141375734067242,0.5694322717781386,0.625,4
+tuned_rq1,forecast,dlinear,B channel-independent,15 sites pooled,CGO-RDF2Vec - random,mean of 3,5,,,-0.06826229403194731,0.1966897921845239,0.389822678140811,0.4375,4
+tuned_rq1,forecast,dlinear,B channel-independent,15 sites pooled,content: CGO-OWL2Vec* - shuffled,tAir,5,8.766628837585449,0.05036106109619141,0.5932301754899854,1.3872526727227037,0.30080187713250983,0.3125,1
+tuned_rq1,forecast,dlinear,B channel-independent,15 sites pooled,content: CGO-OWL2Vec* - shuffled,vpAir,5,12.639894104003906,0.03440036773681641,0.27296489692608317,0.4806333736641532,0.18996857621815005,0.1875,1
+tuned_rq1,forecast,dlinear,B channel-independent,15 sites pooled,content: CGO-OWL2Vec* - shuffled,co2Air,5,20.613570785522462,0.04095420837402273,0.19474656757552525,0.4340851001502568,0.2808851501314858,0.4375,2
+tuned_rq1,forecast,dlinear,B channel-independent,15 sites pooled,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,0.35364721333053134,0.7040646284355192,0.2356024059026809,0.3125,1
+tuned_rq1,forecast,dlinear,B channel-independent,15 sites pooled,content: CGO-both - shuffled,tAir,5,8.766628837585449,0.12177352905273438,1.4193979908274001,2.7248664646377154,0.2216392834118545,0.3125,2
+tuned_rq1,forecast,dlinear,B channel-independent,15 sites pooled,content: CGO-both - shuffled,vpAir,5,12.639894104003906,0.04235763549804687,0.33621837366723983,0.636839876352903,0.21657464808300247,0.3125,2
+tuned_rq1,forecast,dlinear,B channel-independent,15 sites pooled,content: CGO-both - shuffled,co2Air,5,20.613570785522462,0.003534317016600852,0.018096608373013034,0.2032613789550563,0.81693004887459,0.8125,2
+tuned_rq1,forecast,dlinear,B channel-independent,15 sites pooled,content: CGO-both - shuffled,mean of 3,5,,,0.5912376576225512,1.0902262535659935,0.20660725629717644,0.3125,2
+tuned_rq1,forecast,gru,C absorbable,15 sites pooled,identity: random - naive,tAir,5,7.046553325653076,0.18218183517456055,2.820723171495957,5.981764580577513,0.26059434993357034,0.3125,1
+tuned_rq1,forecast,gru,C absorbable,15 sites pooled,identity: random - naive,vpAir,5,12.069098854064942,0.09824790954589772,1.8426101729923574,15.419198971308852,0.7567056982719366,0.625,2
+tuned_rq1,forecast,gru,C absorbable,15 sites pooled,identity: random - naive,co2Air,5,14.29115161895752,0.11385002136230397,0.8649554811523403,5.143475188263315,0.6648669756156752,1.0,3
+tuned_rq1,forecast,gru,C absorbable,15 sites pooled,identity: random - naive,mean of 3,5,,,1.842762941880218,6.140915202829846,0.4516147818300394,0.625,2
+tuned_rq1,forecast,gru,C absorbable,15 sites pooled,content: CGO-RDF2Vec - shuffled,tAir,5,6.744367790222168,0.060364055633544925,0.9523942924977004,2.3200412493327653,0.31800603654904247,0.4375,2
+tuned_rq1,forecast,gru,C absorbable,15 sites pooled,content: CGO-RDF2Vec - shuffled,vpAir,5,12.343913459777832,-0.017504501342773083,-0.029762241414654778,6.897395800671826,0.9910150046744993,0.625,4
+tuned_rq1,forecast,gru,C absorbable,15 sites pooled,content: CGO-RDF2Vec - shuffled,co2Air,5,14.261478996276855,0.17151737213134693,1.2253453706311421,1.7474743656747922,0.12339989418479805,0.125,1
+tuned_rq1,forecast,gru,C absorbable,15 sites pooled,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,0.7159924739047291,2.5954649604422033,0.48642362794127914,0.8125,3
+tuned_rq1,forecast,gru,C absorbable,15 sites pooled,CGO-RDF2Vec - random,tAir,5,7.228735160827637,-0.4240033149719237,-5.8191217002858995,6.104454870225316,0.05718037516063511,0.125,4
+tuned_rq1,forecast,gru,C absorbable,15 sites pooled,CGO-RDF2Vec - random,vpAir,5,12.16734676361084,0.1590621948242191,1.4997475900321533,10.629933781493493,0.7152378181945556,0.625,1
+tuned_rq1,forecast,gru,C absorbable,15 sites pooled,CGO-RDF2Vec - random,co2Air,5,14.405001640319824,0.027994728088379616,0.21964763975386975,1.72126542437875,0.741004550003551,0.8125,2
+tuned_rq1,forecast,gru,C absorbable,15 sites pooled,CGO-RDF2Vec - random,mean of 3,5,,,-1.3665754901666258,2.9716347719567535,0.2707533292911548,0.3125,4
+tuned_rq1,forecast,gru,C absorbable,15 sites pooled,content: CGO-OWL2Vec* - shuffled,tAir,5,6.744367790222168,0.16908035278320313,3.0224145052742863,13.91154363127453,0.5789030357385772,0.625,1
+tuned_rq1,forecast,gru,C absorbable,15 sites pooled,content: CGO-OWL2Vec* - shuffled,vpAir,5,12.343913459777832,-0.50963020324707,-4.050318156247398,6.275793634285773,0.14762663619317148,0.0625,5
+tuned_rq1,forecast,gru,C absorbable,15 sites pooled,content: CGO-OWL2Vec* - shuffled,co2Air,5,14.261478996276855,0.1207090377807603,0.9097738065121499,4.451603957889875,0.6007581898687094,0.625,2
+tuned_rq1,forecast,gru,C absorbable,15 sites pooled,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,-0.03937661482032064,6.052232259265553,0.9864529846149561,1.0,3
+tuned_rq1,forecast,gru,C absorbable,15 sites pooled,content: CGO-both - shuffled,tAir,5,6.744367790222168,0.17512712478637696,2.8726952778165047,7.554438834110986,0.3506128995749123,0.3125,2
+tuned_rq1,forecast,gru,C absorbable,15 sites pooled,content: CGO-both - shuffled,vpAir,5,12.343913459777832,-0.6158527374267582,-4.879079328176251,16.10398540723145,0.44759003877157727,0.3125,3
+tuned_rq1,forecast,gru,C absorbable,15 sites pooled,content: CGO-both - shuffled,co2Air,5,14.261478996276855,0.09746932983398367,0.7341655639347285,3.61027731823583,0.602502398999452,0.625,2
+tuned_rq1,forecast,gru,C absorbable,15 sites pooled,content: CGO-both - shuffled,mean of 3,5,,,-0.42407282880833963,7.419387321850897,0.8815995886104424,0.8125,3
+tuned_rq1,forecast,itransformer,A cross-channel,15 sites pooled,identity: random - naive,tAir,5,6.418784332275391,-0.10445632934570312,-1.643419411889208,5.359887741776531,0.4425669524671155,0.625,3
+tuned_rq1,forecast,itransformer,A cross-channel,15 sites pooled,identity: random - naive,vpAir,5,10.651589012145996,-0.36429176330566404,-3.408907077648352,2.5561794874563635,0.020787136849804662,0.0625,5
+tuned_rq1,forecast,itransformer,A cross-channel,15 sites pooled,identity: random - naive,co2Air,5,17.00886459350586,-0.9929624557495125,-5.795866654218505,3.7826971581821143,0.013115302384980376,0.0625,5
+tuned_rq1,forecast,itransformer,A cross-channel,15 sites pooled,identity: random - naive,mean of 3,5,,,-3.616064381252022,3.7016105903246546,0.05341121287192778,0.0625,5
+tuned_rq1,forecast,itransformer,A cross-channel,15 sites pooled,content: CGO-RDF2Vec - shuffled,tAir,5,6.200685977935791,0.04653453826904297,0.7369996246713766,5.602308024509607,0.7334191799657837,0.625,2
+tuned_rq1,forecast,itransformer,A cross-channel,15 sites pooled,content: CGO-RDF2Vec - shuffled,vpAir,5,10.33806095123291,-0.06077117919921946,-0.5874286627349791,1.8806878729997327,0.4347499573123442,0.4375,3
+tuned_rq1,forecast,itransformer,A cross-channel,15 sites pooled,content: CGO-RDF2Vec - shuffled,co2Air,5,16.0697265625,-0.19073696136474574,-1.177067783892491,2.101450607308584,0.19488725268280296,0.3125,4
+tuned_rq1,forecast,itransformer,A cross-channel,15 sites pooled,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,-0.3424989406520312,2.2484114465114424,0.6940904493963574,0.625,3
+tuned_rq1,forecast,itransformer,A cross-channel,15 sites pooled,CGO-RDF2Vec - random,tAir,5,6.314328002929687,-0.06710748672485352,-0.8658924572513078,8.713542584697828,0.7962892654055697,0.8125,3
+tuned_rq1,forecast,itransformer,A cross-channel,15 sites pooled,CGO-RDF2Vec - random,vpAir,5,10.287297248840332,-0.010007476806641335,-0.06964649552132744,2.8274517861182047,0.9487573543796995,1.0,3
+tuned_rq1,forecast,itransformer,A cross-channel,15 sites pooled,CGO-RDF2Vec - random,co2Air,5,16.01590213775635,-0.13691253662109268,-0.8182004370872409,3.4297236609430923,0.5439596905263748,0.625,3
+tuned_rq1,forecast,itransformer,A cross-channel,15 sites pooled,CGO-RDF2Vec - random,mean of 3,5,,,-0.5845797966199588,4.560282984446379,0.7398847807271595,0.8125,3
+tuned_rq1,forecast,itransformer,A cross-channel,15 sites pooled,content: CGO-OWL2Vec* - shuffled,tAir,5,6.200685977935791,0.00396261215209961,0.06728884704773849,0.743231517682783,0.8139160323929734,1.0,3
+tuned_rq1,forecast,itransformer,A cross-channel,15 sites pooled,content: CGO-OWL2Vec* - shuffled,vpAir,5,10.33806095123291,-0.06139392852783274,-0.5943637496349023,2.184571374853353,0.4920528728286958,0.4375,4
+tuned_rq1,forecast,itransformer,A cross-channel,15 sites pooled,content: CGO-OWL2Vec* - shuffled,co2Air,5,16.0697265625,-0.1336536407470703,-0.8110405440606836,3.4674387752720834,0.5514759875283456,0.625,3
+tuned_rq1,forecast,itransformer,A cross-channel,15 sites pooled,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,-0.4460384822159491,1.8055306098190498,0.530469058578299,0.4375,4
+tuned_rq1,forecast,itransformer,A cross-channel,15 sites pooled,content: CGO-both - shuffled,tAir,5,6.200685977935791,-0.008547496795654298,-0.15031961291263224,3.1751337257358525,0.9017698076335052,1.0,2
+tuned_rq1,forecast,itransformer,A cross-channel,15 sites pooled,content: CGO-both - shuffled,vpAir,5,10.33806095123291,-0.04467849731445313,-0.4297308118216746,1.433860274147613,0.4521419450594758,0.625,4
+tuned_rq1,forecast,itransformer,A cross-channel,15 sites pooled,content: CGO-both - shuffled,co2Air,5,16.0697265625,-0.06318492889404226,-0.3842153584179644,2.2505845496030146,0.6602214329982421,0.625,3
+tuned_rq1,forecast,itransformer,A cross-channel,15 sites pooled,content: CGO-both - shuffled,mean of 3,5,,,-0.32142192771742384,1.579597695267857,0.6022805407967954,0.8125,3
+tuned_rq1,forecast,linear,C absorbable,15 sites pooled,identity: random - naive,tAir,5,5.834278869628906,0.12646331787109374,2.2065056703559427,3.8368636148336326,0.18557361672967118,0.1875,1
+tuned_rq1,forecast,linear,C absorbable,15 sites pooled,identity: random - naive,vpAir,5,12.133245658874511,0.027033805847167615,0.23143684576456475,2.183983525524498,0.7832261729060729,1.0,2
+tuned_rq1,forecast,linear,C absorbable,15 sites pooled,identity: random - naive,co2Air,5,16.986885452270506,0.056818389892578126,0.3348187452816153,0.8288981673495662,0.3248510567885601,0.4375,1
+tuned_rq1,forecast,linear,C absorbable,15 sites pooled,identity: random - naive,mean of 3,5,,,0.9242537538007076,1.686858760390331,0.20284286742702876,0.125,1
+tuned_rq1,forecast,linear,C absorbable,15 sites pooled,content: CGO-RDF2Vec - shuffled,tAir,5,5.935779666900634,0.06934814453125,1.171635681942605,4.056366347753029,0.4675214990657389,0.625,2
+tuned_rq1,forecast,linear,C absorbable,15 sites pooled,content: CGO-RDF2Vec - shuffled,vpAir,5,12.168447303771973,0.0665115356445316,0.5626124046231128,3.067623561180426,0.6374104834015701,0.625,2
+tuned_rq1,forecast,linear,C absorbable,15 sites pooled,content: CGO-RDF2Vec - shuffled,co2Air,5,17.021455001831054,0.1554553985595703,0.9134774756328554,1.385177049114124,0.14106835803656523,0.1875,1
+tuned_rq1,forecast,linear,C absorbable,15 sites pooled,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,0.8825751873995245,2.6519137215920208,0.4077717835091284,0.4375,2
+tuned_rq1,forecast,linear,C absorbable,15 sites pooled,CGO-RDF2Vec - random,tAir,5,5.9607421875,0.04438562393188476,0.7777746208339,5.072164474827031,0.6922019345339925,1.0,3
+tuned_rq1,forecast,linear,C absorbable,15 sites pooled,CGO-RDF2Vec - random,vpAir,5,12.160279464721679,0.07467937469482493,0.618443302793371,2.2594373642791497,0.48960732835570847,0.625,2
+tuned_rq1,forecast,linear,C absorbable,15 sites pooled,CGO-RDF2Vec - random,co2Air,5,17.043703842163087,0.13320655822753907,0.7860228531538506,1.7488843587678147,0.280146842071492,0.3125,1
+tuned_rq1,forecast,linear,C absorbable,15 sites pooled,CGO-RDF2Vec - random,mean of 3,5,,,0.7274135922603739,2.8253141229917222,0.5142157385720452,0.625,2
+tuned_rq1,forecast,linear,C absorbable,15 sites pooled,content: CGO-OWL2Vec* - shuffled,tAir,5,5.935779666900634,-0.04618892669677734,-0.7615084415553809,2.2566412638237723,0.40184484397170234,0.8125,2
+tuned_rq1,forecast,linear,C absorbable,15 sites pooled,content: CGO-OWL2Vec* - shuffled,vpAir,5,12.168447303771973,0.03883266448974574,0.3265662781024883,1.73814959811589,0.629470154680161,0.8125,2
+tuned_rq1,forecast,linear,C absorbable,15 sites pooled,content: CGO-OWL2Vec* - shuffled,co2Air,5,17.021455001831054,0.012381362915039062,0.07319489159610312,0.7340060485044189,0.7956009532840274,0.8125,2
+tuned_rq1,forecast,linear,C absorbable,15 sites pooled,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,-0.12058242395226311,1.1188524426948205,0.7796701274865483,1.0,2
+tuned_rq1,forecast,linear,C absorbable,15 sites pooled,content: CGO-both - shuffled,tAir,5,5.935779666900634,-0.03821229934692383,-0.6312930474260894,1.9413891643475027,0.41766725446297936,0.625,4
+tuned_rq1,forecast,linear,C absorbable,15 sites pooled,content: CGO-both - shuffled,vpAir,5,12.168447303771973,-0.09828433990478516,-0.7961786101511403,1.5563955656699586,0.22854947188205382,0.125,4
+tuned_rq1,forecast,linear,C absorbable,15 sites pooled,content: CGO-both - shuffled,co2Air,5,17.021455001831054,0.007926559448242188,0.04693301307972222,0.26476365212935826,0.648392553089603,1.0,2
+tuned_rq1,forecast,linear,C absorbable,15 sites pooled,content: CGO-both - shuffled,mean of 3,5,,,-0.4601795481658358,1.0588502930350123,0.29404710049561517,0.4375,4
+tuned_rq1,forecast,patchtst,B channel-independent,15 sites pooled,identity: random - naive,tAir,5,6.7734674453735355,-0.4764399528503418,-6.9982261254930105,3.030868175754006,0.003041955318671279,0.0625,5
+tuned_rq1,forecast,patchtst,B channel-independent,15 sites pooled,identity: random - naive,vpAir,5,10.76283664703369,-0.14828948974609446,-1.3777164036686815,0.9146189452201802,0.013893195892475249,0.0625,5
+tuned_rq1,forecast,patchtst,B channel-independent,15 sites pooled,identity: random - naive,co2Air,5,18.676887893676756,-0.48038101196289207,-2.5684135860086004,1.0117893120147623,0.0021367142675943734,0.0625,5
+tuned_rq1,forecast,patchtst,B channel-independent,15 sites pooled,identity: random - naive,mean of 3,5,,,-3.6481187050567643,1.0736047343384423,0.0007037989538786531,0.0625,5
+tuned_rq1,forecast,patchtst,B channel-independent,15 sites pooled,content: CGO-RDF2Vec - shuffled,tAir,5,6.232478046417237,0.12955093383789062,2.075194230066472,3.109752301544072,0.13754697201726085,0.125,1
+tuned_rq1,forecast,patchtst,B channel-independent,15 sites pooled,content: CGO-RDF2Vec - shuffled,vpAir,5,10.585066604614259,0.054765129089354755,0.5185316142204968,0.8201545989586,0.1540472105710239,0.125,1
+tuned_rq1,forecast,patchtst,B channel-independent,15 sites pooled,content: CGO-RDF2Vec - shuffled,co2Air,5,18.151801300048827,0.06972312927246094,0.39007595958828034,1.2987395284416992,0.4512378883864187,0.3125,1
+tuned_rq1,forecast,patchtst,B channel-independent,15 sites pooled,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,0.9946006012917499,1.3509296770091939,0.11042613295497476,0.1875,1
+tuned_rq1,forecast,patchtst,B channel-independent,15 sites pooled,CGO-RDF2Vec - random,tAir,5,6.297027492523194,0.0650014877319336,1.0271368292838063,2.745271691051783,0.3575644589031641,0.4375,2
+tuned_rq1,forecast,patchtst,B channel-independent,15 sites pooled,CGO-RDF2Vec - random,vpAir,5,10.614547157287598,0.02528457641601527,0.24312180897791807,1.1687499864672988,0.5945180695419748,0.4375,1
+tuned_rq1,forecast,patchtst,B channel-independent,15 sites pooled,CGO-RDF2Vec - random,co2Air,5,18.196506881713866,0.025017547607423297,0.13965214833994993,0.9188631787201679,0.6947358608389521,0.8125,2
+tuned_rq1,forecast,patchtst,B channel-independent,15 sites pooled,CGO-RDF2Vec - random,mean of 3,5,,,0.46997026220055804,0.8984175966252427,0.2200420303458581,0.125,1
+tuned_rq1,forecast,patchtst,B channel-independent,15 sites pooled,content: CGO-OWL2Vec* - shuffled,tAir,5,6.232478046417237,0.17332010269165038,2.779488854866547,2.455910543827442,0.03477213964379339,0.0625,0
+tuned_rq1,forecast,patchtst,B channel-independent,15 sites pooled,content: CGO-OWL2Vec* - shuffled,vpAir,5,10.585066604614259,0.07651023864746058,0.7236299380958922,0.7967881596559897,0.06525089425676606,0.0625,0
+tuned_rq1,forecast,patchtst,B channel-independent,15 sites pooled,content: CGO-OWL2Vec* - shuffled,co2Air,5,18.151801300048827,0.04836692810058594,0.2739141562621409,1.2785267875953568,0.5839719606699943,0.625,2
+tuned_rq1,forecast,patchtst,B channel-independent,15 sites pooled,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,1.2590109830748601,0.9862624106203077,0.023921520805954832,0.125,1
+tuned_rq1,forecast,patchtst,B channel-independent,15 sites pooled,content: CGO-both - shuffled,tAir,5,6.232478046417237,0.07330656051635742,1.1780045295603112,1.2121007207474919,0.05418720259364006,0.125,1
+tuned_rq1,forecast,patchtst,B channel-independent,15 sites pooled,content: CGO-both - shuffled,vpAir,5,10.585066604614259,0.010724449157714134,0.10148568669575275,0.6756541131334742,0.6980641778506875,0.625,2
+tuned_rq1,forecast,patchtst,B channel-independent,15 sites pooled,content: CGO-both - shuffled,co2Air,5,18.151801300048827,0.24115600585937572,1.3305307376341022,0.407085858479831,0.0008174731296656408,0.0625,0
+tuned_rq1,forecast,patchtst,B channel-independent,15 sites pooled,content: CGO-both - shuffled,mean of 3,5,,,0.8700069846300554,0.6925326152538407,0.02516937215253937,0.0625,0
+tuned_rq1,forecast,timexer,A cross-channel,15 sites pooled,identity: random - naive,tAir,5,6.121495151519776,-0.08885736465454101,-1.3991441409624614,3.6839697377296945,0.3511463998194354,0.3125,3
+tuned_rq1,forecast,timexer,A cross-channel,15 sites pooled,identity: random - naive,vpAir,5,10.183843421936036,-0.10198249816894708,-0.9985953393601263,1.133429903319336,0.0707376092667947,0.125,4
+tuned_rq1,forecast,timexer,A cross-channel,15 sites pooled,identity: random - naive,co2Air,5,16.288239669799804,-0.7423297882080082,-4.550912065349059,1.2722757892029521,0.000577200930361792,0.0625,5
+tuned_rq1,forecast,timexer,A cross-channel,15 sites pooled,identity: random - naive,mean of 3,5,,,-2.3162171818905493,1.0451330028426178,0.003539285814602585,0.0625,5
+tuned_rq1,forecast,timexer,A cross-channel,15 sites pooled,content: CGO-RDF2Vec - shuffled,tAir,5,6.011110115051269,-0.03319559097290039,-0.5638852676852603,2.641208201208614,0.5852310169743545,0.625,3
+tuned_rq1,forecast,timexer,A cross-channel,15 sites pooled,content: CGO-RDF2Vec - shuffled,vpAir,5,10.067901611328125,0.0013202667236331678,0.012130429524996812,1.063574370462021,0.9762552305378572,1.0,2
+tuned_rq1,forecast,timexer,A cross-channel,15 sites pooled,content: CGO-RDF2Vec - shuffled,co2Air,5,15.688780403137207,-0.07388629913330078,-0.4548042105810217,1.7301078889625825,0.5059193843800605,0.625,3
+tuned_rq1,forecast,timexer,A cross-channel,15 sites pooled,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,-0.3355196829137618,0.9597471775872878,0.38669953063818174,0.625,3
+tuned_rq1,forecast,timexer,A cross-channel,15 sites pooled,CGO-RDF2Vec - random,tAir,5,6.0326377868652346,-0.054723262786865234,-0.9022665063511113,3.154119919099699,0.47152111107909866,0.625,3
+tuned_rq1,forecast,timexer,A cross-channel,15 sites pooled,CGO-RDF2Vec - random,vpAir,5,10.08186092376709,-0.012639045715330966,-0.12423857644635636,1.0746031667160716,0.7642860640978553,1.0,2
+tuned_rq1,forecast,timexer,A cross-channel,15 sites pooled,CGO-RDF2Vec - random,co2Air,5,15.545909881591797,0.06898422241210973,0.44487670113700944,0.487338051836908,0.06435349163333458,0.125,1
+tuned_rq1,forecast,timexer,A cross-channel,15 sites pooled,CGO-RDF2Vec - random,mean of 3,5,,,-0.19387612722015274,0.94445265061417,0.5991998284138313,1.0,2
+tuned_rq1,forecast,timexer,A cross-channel,15 sites pooled,content: CGO-OWL2Vec* - shuffled,tAir,5,6.011110115051269,0.04465141296386719,0.7309143933520981,5.439225688812257,0.728008237333423,1.0,2
+tuned_rq1,forecast,timexer,A cross-channel,15 sites pooled,content: CGO-OWL2Vec* - shuffled,vpAir,5,10.067901611328125,-0.00882263183593679,-0.08993208674796893,0.9540618015168146,0.8064658393217811,0.8125,3
+tuned_rq1,forecast,timexer,A cross-channel,15 sites pooled,content: CGO-OWL2Vec* - shuffled,co2Air,5,15.688780403137207,-0.08586559295654332,-0.5380013722745194,1.1300004364359948,0.2567348528146266,0.3125,4
+tuned_rq1,forecast,timexer,A cross-channel,15 sites pooled,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,0.03432697810986991,1.6423462661294899,0.9565072699571303,1.0,2
+tuned_rq1,forecast,timexer,A cross-channel,15 sites pooled,content: CGO-both - shuffled,tAir,5,6.011110115051269,0.011711406707763671,0.18587186976522108,3.343423496846887,0.8848072520905456,1.0,2
+tuned_rq1,forecast,timexer,A cross-channel,15 sites pooled,content: CGO-both - shuffled,vpAir,5,10.067901611328125,-0.012190818786620029,-0.11826657075997163,1.232275377345782,0.8030520364190251,0.625,4
+tuned_rq1,forecast,timexer,A cross-channel,15 sites pooled,content: CGO-both - shuffled,co2Air,5,15.688780403137207,-0.12736892700195349,-0.8008554222578548,1.5661290344051335,0.2286943679504133,0.3125,3
+tuned_rq1,forecast,timexer,A cross-channel,15 sites pooled,content: CGO-both - shuffled,mean of 3,5,,,-0.24441670775086846,1.133565642102766,0.5816575301935852,0.625,3
+tuned_rq1_imputation,imputation,dlinear,B channel-independent,15 sites pooled,identity: random - naive,nrmse,5,1.6968147993087768,-0.34401986598968504,-20.272187854206823,1.2364049996244437,1.392642272893055e-06,0.0625,5
+tuned_rq1_imputation,imputation,dlinear,B channel-independent,15 sites pooled,content: CGO-RDF2Vec - shuffled,nrmse,5,1.3688589572906493,-0.0037520885467529743,-0.28056240612476485,0.6031272881031227,0.2660917793437476,0.3125,4
+tuned_rq1_imputation,imputation,dlinear,B channel-independent,15 sites pooled,CGO-RDF2Vec - random,nrmse,5,1.3527949333190918,0.012311935424804642,0.8951580959746976,2.8354837517099902,0.4302335469873357,0.4375,1
+tuned_rq1_imputation,imputation,dlinear,B channel-independent,15 sites pooled,content: CGO-OWL2Vec* - shuffled,nrmse,5,1.3688589572906493,-0.0006600379943847656,-0.050198848545058,0.8634742637812535,0.8795942811178122,0.625,3
+tuned_rq1_imputation,imputation,dlinear,B channel-independent,15 sites pooled,content: CGO-both - shuffled,nrmse,5,1.3688589572906493,-0.01772940158843994,-1.2577118743319304,2.2220318303176767,0.1911593233736858,0.0625,5
+tuned_rq1_imputation,imputation,itransformer,A cross-channel,15 sites pooled,identity: random - naive,nrmse,5,0.8701596260070801,0.0011935114860534668,0.17680103747750692,4.204883578112278,0.9126926542480215,0.625,4
+tuned_rq1_imputation,imputation,itransformer,A cross-channel,15 sites pooled,content: CGO-RDF2Vec - shuffled,nrmse,5,0.8578335642814636,0.007324588298797607,0.9375012703632699,3.279668690973249,0.47182043379406396,0.4375,1
+tuned_rq1_imputation,imputation,itransformer,A cross-channel,15 sites pooled,CGO-RDF2Vec - random,nrmse,5,0.8713531374931336,-0.006194984912872315,-0.6794526783481506,3.2372817715223516,0.5913446801287858,0.8125,2
+tuned_rq1_imputation,imputation,itransformer,A cross-channel,15 sites pooled,content: CGO-OWL2Vec* - shuffled,nrmse,5,0.8578335642814636,0.023792600631713866,3.1422447141678216,15.239651751359318,0.5976423568127777,0.625,2
+tuned_rq1_imputation,imputation,itransformer,A cross-channel,15 sites pooled,content: CGO-both - shuffled,nrmse,5,0.8578335642814636,-0.00683668851852417,-0.6137885049518212,7.8636145962525035,0.839035934069499,1.0,3
+tuned_rq1_imputation,imputation,patchtst,B channel-independent,15 sites pooled,identity: random - naive,nrmse,5,0.6421842694282531,-0.04887131452560425,-7.595420046081574,2.3139485826730795,0.0008041242914527094,0.0625,5
+tuned_rq1_imputation,imputation,patchtst,B channel-independent,15 sites pooled,content: CGO-RDF2Vec - shuffled,nrmse,5,0.5900785207748414,0.0010085463523864745,0.17371795213699653,0.8731142084352969,0.6100804352201082,0.8125,2
+tuned_rq1_imputation,imputation,patchtst,B channel-independent,15 sites pooled,CGO-RDF2Vec - random,nrmse,5,0.5933129549026489,-0.0022258877754211424,-0.3671589270755272,1.0281521190058578,0.3775725867617662,0.3125,3
+tuned_rq1_imputation,imputation,patchtst,B channel-independent,15 sites pooled,content: CGO-OWL2Vec* - shuffled,nrmse,5,0.5900785207748414,3.147125244140625e-05,0.005225198603858383,0.6875177299989438,0.9841755373846542,0.8125,3
+tuned_rq1_imputation,imputation,patchtst,B channel-independent,15 sites pooled,content: CGO-both - shuffled,nrmse,5,0.5900785207748414,0.0019404172897338867,0.3314276755018527,0.71735885490057,0.2688659280338194,0.3125,1
+tuned_rq2,forecast,itransformer,A cross-channel,5 held-out sites pooled,identity: random - naive,tAir,25,5.966935768127441,-0.44977888107299807,-7.40320643987824,1.4958903638284142,3.243581321588439e-10,1.1920928955078125e-07,24
+tuned_rq2,forecast,itransformer,A cross-channel,5 held-out sites pooled,identity: random - naive,vpAir,25,9.395223617553711,-0.6403626823425292,-6.8275290568978315,1.0905873245692645,2.664666109596395e-12,5.960464477539063e-08,25
+tuned_rq2,forecast,itransformer,A cross-channel,5 held-out sites pooled,identity: random - naive,co2Air,25,10.645141010284425,-0.6269445991516109,-6.421283010018674,1.4414994560683323,2.4721432719292503e-09,2.980232238769531e-07,24
+tuned_rq2,forecast,itransformer,A cross-channel,5 held-out sites pooled,identity: random - naive,mean of 3,25,,,-6.884006168931583,1.1560124660873323,7.606139001370796e-12,1.1920928955078125e-07,24
+tuned_rq2,forecast,itransformer,A cross-channel,5 held-out sites pooled,content: CGO-RDF2Vec - shuffled,tAir,25,5.520559215545655,0.017031822204589844,0.22518043420950296,0.8264623585255091,0.5791021197933687,0.5782062411308289,11
+tuned_rq2,forecast,itransformer,A cross-channel,5 held-out sites pooled,content: CGO-RDF2Vec - shuffled,vpAir,25,8.814602069854736,-0.06126726150512695,-0.5486929356546837,0.6652140943383245,0.10160394330300825,0.10731470584869385,15
+tuned_rq2,forecast,itransformer,A cross-channel,5 held-out sites pooled,content: CGO-RDF2Vec - shuffled,co2Air,25,10.024954242706299,-0.015349788665770844,0.12330373946278517,0.8324198302536564,0.762454789669159,0.978915274143219,13
+tuned_rq2,forecast,itransformer,A cross-channel,5 held-out sites pooled,content: CGO-RDF2Vec - shuffled,mean of 3,25,,,-0.06673625399413186,0.5808839014033622,0.8145791498883209,0.6720751523971558,13
+tuned_rq2,forecast,itransformer,A cross-channel,5 held-out sites pooled,CGO-RDF2Vec - random,tAir,25,5.517156887054443,0.02043415069580078,0.3589360995378905,1.0726084991755318,0.4964052883388768,0.20993918180465698,9
+tuned_rq2,forecast,itransformer,A cross-channel,5 held-out sites pooled,CGO-RDF2Vec - random,vpAir,25,8.754860935211182,-0.0015261268615722656,0.037798604500634575,0.7509880986154536,0.9181279581433041,0.507703959941864,10
+tuned_rq2,forecast,itransformer,A cross-channel,5 held-out sites pooled,CGO-RDF2Vec - random,co2Air,25,10.018196411132813,-0.008591957092285085,0.16937039819409747,0.9445002738617282,0.7145511131067511,0.5249125957489014,9
+tuned_rq2,forecast,itransformer,A cross-channel,5 held-out sites pooled,CGO-RDF2Vec - random,mean of 3,25,,,0.18870170074420758,0.7456865131951597,0.6062594552681767,0.3665854334831238,9
+tuned_rq2,forecast,itransformer,A cross-channel,5 held-out sites pooled,content: CGO-OWL2Vec* - shuffled,tAir,25,5.520559215545655,-0.012973785400390625,-0.24850146190021305,1.105735613816706,0.6469435931188555,0.24106645584106445,19
+tuned_rq2,forecast,itransformer,A cross-channel,5 held-out sites pooled,content: CGO-OWL2Vec* - shuffled,vpAir,25,8.814602069854736,0.014102344512939418,0.12443268436166623,0.872375480433474,0.7709930456991578,0.6720751523971558,16
+tuned_rq2,forecast,itransformer,A cross-channel,5 held-out sites pooled,content: CGO-OWL2Vec* - shuffled,co2Air,25,10.024954242706299,-0.06590316772460923,-0.5087887513247817,0.8975836988872509,0.25352612101217437,0.24106645584106445,16
+tuned_rq2,forecast,itransformer,A cross-channel,5 held-out sites pooled,content: CGO-OWL2Vec* - shuffled,mean of 3,25,,,-0.21095250962110954,0.7851810949039675,0.5843661170956346,0.2634761333465576,16
+tuned_rq2,forecast,timexer,A cross-channel,5 held-out sites pooled,identity: random - naive,tAir,25,5.695665855407714,-0.2700307846069336,-4.758212138390652,0.9382405100613198,2.0012930887965948e-10,1.1920928955078125e-07,24
+tuned_rq2,forecast,timexer,A cross-channel,5 held-out sites pooled,identity: random - naive,vpAir,25,9.094387435913086,-0.3583332443237303,-4.235054637276962,0.7872403208332289,6.133045203029903e-11,5.960464477539063e-08,25
+tuned_rq2,forecast,timexer,A cross-channel,5 held-out sites pooled,identity: random - naive,co2Air,25,10.624121437072754,-0.5175217247009275,-4.777910359745129,1.2709991214934928,5.4052825279558216e-08,1.4901161193847656e-06,22
+tuned_rq2,forecast,timexer,A cross-channel,5 held-out sites pooled,identity: random - naive,mean of 3,25,,,-4.590392378470914,0.7784242911426882,9.321813255903946e-12,1.1920928955078125e-07,24
+tuned_rq2,forecast,timexer,A cross-channel,5 held-out sites pooled,content: CGO-RDF2Vec - shuffled,tAir,25,5.433811321258545,0.004110527038574219,0.15231680093329014,0.7733457817393383,0.6879761379461841,0.6915188431739807,11
+tuned_rq2,forecast,timexer,A cross-channel,5 held-out sites pooled,content: CGO-RDF2Vec - shuffled,vpAir,25,8.75280014038086,-0.03319454193115216,-0.23307797416092896,0.5604500589642752,0.3992033531372394,0.4418373703956604,16
+tuned_rq2,forecast,timexer,A cross-channel,5 held-out sites pooled,content: CGO-RDF2Vec - shuffled,co2Air,25,10.05133041381836,0.01723360061645515,0.3098502326272922,0.9039742876404645,0.48611202007198573,0.978915274143219,13
+tuned_rq2,forecast,timexer,A cross-channel,5 held-out sites pooled,content: CGO-RDF2Vec - shuffled,mean of 3,25,,,0.07636301979988445,0.5491785339685251,0.7765876098953235,0.9158032536506653,14
+tuned_rq2,forecast,timexer,A cross-channel,5 held-out sites pooled,CGO-RDF2Vec - random,tAir,25,5.425635070800781,0.012286777496337891,0.21379269935647854,0.6619884528292578,0.5114188774156339,0.49078595638275146,9
+tuned_rq2,forecast,timexer,A cross-channel,5 held-out sites pooled,CGO-RDF2Vec - random,vpAir,25,8.736054191589355,-0.016448593139648224,-0.1027679861918671,0.42438354107776954,0.6217743237593416,0.6915188431739807,14
+tuned_rq2,forecast,timexer,A cross-channel,5 held-out sites pooled,CGO-RDF2Vec - random,co2Air,25,10.106599712371827,-0.038035697937012,-0.5496344995803932,0.8414984467600208,0.19022619791994644,0.312333345413208,12
+tuned_rq2,forecast,timexer,A cross-channel,5 held-out sites pooled,CGO-RDF2Vec - random,mean of 3,25,,,-0.14620326213859394,0.41972417776270393,0.47913120012054417,0.8119303584098816,12
+tuned_rq2,forecast,timexer,A cross-channel,5 held-out sites pooled,content: CGO-OWL2Vec* - shuffled,tAir,25,5.433811321258545,-0.00196197509765625,0.0566620295785083,0.6162625187834098,0.8510895941021216,0.9158032536506653,14
+tuned_rq2,forecast,timexer,A cross-channel,5 held-out sites pooled,content: CGO-OWL2Vec* - shuffled,vpAir,25,8.75280014038086,-0.029914035797119033,-0.1762652436131037,0.7117686157031765,0.6139426082752564,0.8119303584098816,13
+tuned_rq2,forecast,timexer,A cross-channel,5 held-out sites pooled,content: CGO-OWL2Vec* - shuffled,co2Air,25,10.05133041381836,0.02063037872314453,0.30346170756400953,0.8623849714001883,0.47470444028520314,0.6915188431739807,12
+tuned_rq2,forecast,timexer,A cross-channel,5 held-out sites pooled,content: CGO-OWL2Vec* - shuffled,mean of 3,25,,,0.06128616450980472,0.5053109167078412,0.8044718242252742,0.9578450322151184,12
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ams,identity: random - naive,tAir,5,5.1582350730896,-0.3422513008117676,-6.62816731111347,1.6107390319986106,0.0003348576469203324,0.0625,5
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ams,identity: random - naive,vpAir,5,7.522189712524414,-0.4818840026855469,-6.402928135964887,1.5925240405811432,0.0003665558033932722,0.0625,5
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ams,identity: random - naive,co2Air,5,10.705816078186036,-0.7570632934570305,-7.072957376851979,1.5227427938747646,0.0002084902623335015,0.0625,5
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ams,identity: random - naive,mean of 3,5,,,-6.701350941310112,0.9908885046352196,4.736713147869085e-05,0.0625,5
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ams,content: CGO-RDF2Vec - shuffled,tAir,5,4.845928955078125,-0.019429969787597656,-0.39569875748266015,1.5650044264434169,0.5213764131505191,0.625,3
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ams,content: CGO-RDF2Vec - shuffled,vpAir,5,7.090094184875488,-0.039719772338867185,-0.5477446944399355,1.8556876139573184,0.4585076766471411,0.8125,2
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ams,content: CGO-RDF2Vec - shuffled,co2Air,5,10.03173770904541,-0.07792510986328054,-0.7684001285977865,1.1799408140903453,0.1448712919940475,0.1875,4
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ams,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,-0.5706145268401274,0.8019757307243557,0.11941899104652562,0.125,4
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ams,CGO-RDF2Vec - random,tAir,5,4.815983772277832,0.010515213012695312,0.22430798281782546,1.0421217482752667,0.5822895075276148,0.625,2
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ams,CGO-RDF2Vec - random,vpAir,5,7.040305709838867,0.010068702697753906,0.1504898505578088,1.0739092175213292,0.7170479222141918,0.8125,2
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ams,CGO-RDF2Vec - random,co2Air,5,9.948752784729004,0.005059814453125355,0.07618329226057075,2.241798546185191,0.9293667523878534,0.625,1
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ams,CGO-RDF2Vec - random,mean of 3,5,,,0.15032704187873502,1.3370108488659553,0.7705072282037829,0.8125,2
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ams,content: CGO-OWL2Vec* - shuffled,tAir,5,4.845928955078125,-0.04020881652832031,-0.8295047081087791,0.43172368078459694,0.005946822441942591,0.0625,5
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ams,content: CGO-OWL2Vec* - shuffled,vpAir,5,7.090094184875488,-0.03517751693725586,-0.4879285110252236,1.4555958891055476,0.40469807502046107,0.4375,4
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ams,content: CGO-OWL2Vec* - shuffled,co2Air,5,10.03173770904541,-0.13149356842041052,-1.30310995659254,1.2830785974089782,0.04783829206725099,0.0625,5
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ams,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,-0.8735143919088475,0.7071559047346775,0.02654527008318701,0.125,4
+tuned_rq2,forecast,itransformer,A cross-channel,held-out kir,identity: random - naive,tAir,5,6.542148494720459,-0.8183767318725585,-12.493075697999151,3.5230226958740363,0.0005968788654599098,0.0625,5
+tuned_rq2,forecast,itransformer,A cross-channel,held-out kir,identity: random - naive,vpAir,5,8.397380828857422,-0.8122014999389648,-9.672459590829643,1.7947746225009593,0.0001162156041370066,0.0625,5
+tuned_rq2,forecast,itransformer,A cross-channel,held-out kir,identity: random - naive,co2Air,5,6.499685382843017,-0.6874970436096192,-10.48484512140509,4.594404410027254,0.003176719417338549,0.0625,5
+tuned_rq2,forecast,itransformer,A cross-channel,held-out kir,identity: random - naive,mean of 3,5,,,-10.883460136744628,1.326204051855523,2.1979195831592466e-05,0.0625,5
+tuned_rq2,forecast,itransformer,A cross-channel,held-out kir,content: CGO-RDF2Vec - shuffled,tAir,5,5.619029140472412,0.05549802780151367,1.0159597509643512,3.2494802033173658,0.43433694633097597,0.625,1
+tuned_rq2,forecast,itransformer,A cross-channel,held-out kir,content: CGO-RDF2Vec - shuffled,vpAir,5,7.57575798034668,0.05850715637207049,0.7861280771130053,2.1560570230093568,0.3686399206649776,0.3125,1
+tuned_rq2,forecast,itransformer,A cross-channel,held-out kir,content: CGO-RDF2Vec - shuffled,co2Air,5,5.741234683990479,0.12723169326782227,2.236178989444984,2.7232022257357182,0.08479593804277842,0.1875,1
+tuned_rq2,forecast,itransformer,A cross-channel,held-out kir,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,1.3460889391741133,2.2223951649669154,0.16792495097342322,0.1875,1
+tuned_rq2,forecast,itransformer,A cross-channel,held-out kir,CGO-RDF2Vec - random,tAir,5,5.723771762847901,-0.04924459457397461,-0.7788874953366519,4.469659748201853,0.6538036482200169,1.0,2
+tuned_rq2,forecast,itransformer,A cross-channel,held-out kir,CGO-RDF2Vec - random,vpAir,5,7.585179328918457,0.049085807800292966,0.65807791101444,1.8063618288422356,0.3689962541759937,0.3125,2
+tuned_rq2,forecast,itransformer,A cross-channel,held-out kir,CGO-RDF2Vec - random,co2Air,5,5.812188339233399,0.056278038024902347,0.9818061701203809,2.1038363649196623,0.26479262824198974,0.3125,2
+tuned_rq2,forecast,itransformer,A cross-channel,held-out kir,CGO-RDF2Vec - random,mean of 3,5,,,0.28699886193272306,2.5910671356619908,0.7737853707215696,0.8125,2
+tuned_rq2,forecast,itransformer,A cross-channel,held-out kir,content: CGO-OWL2Vec* - shuffled,tAir,5,5.619029140472412,0.13627452850341798,2.4741357728597175,4.963256190487211,0.23856168114124782,0.3125,2
+tuned_rq2,forecast,itransformer,A cross-channel,held-out kir,content: CGO-OWL2Vec* - shuffled,vpAir,5,7.57575798034668,0.14621849060058612,1.9622502611353076,4.07344814573939,0.2520564157167192,0.4375,2
+tuned_rq2,forecast,itransformer,A cross-channel,held-out kir,content: CGO-OWL2Vec* - shuffled,co2Air,5,5.741234683990479,0.059802818298339847,1.073916235426363,3.506206422952919,0.4430126891661126,0.4375,2
+tuned_rq2,forecast,itransformer,A cross-channel,held-out kir,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,1.8367674231404627,3.1812973745383877,0.18419271856440997,0.3125,2
+tuned_rq2,forecast,itransformer,A cross-channel,held-out sha,identity: random - naive,tAir,5,5.6319804191589355,-0.3578039169311523,-6.351727097167046,1.0690537472086359,7.90788290685009e-05,0.0625,5
+tuned_rq2,forecast,itransformer,A cross-channel,held-out sha,identity: random - naive,vpAir,5,8.52940788269043,-0.6062294006347656,-7.105540289916464,1.685424727346688,0.00030465061426003526,0.0625,5
+tuned_rq2,forecast,itransformer,A cross-channel,held-out sha,identity: random - naive,co2Air,5,14.426645088195801,-0.4769199371337887,-3.3026660520762703,2.0595128893482473,0.011226343711013416,0.0625,5
+tuned_rq2,forecast,itransformer,A cross-channel,held-out sha,identity: random - naive,mean of 3,5,,,-5.586644479719927,1.1031030644885762,0.00014844026110696294,0.0625,5
+tuned_rq2,forecast,itransformer,A cross-channel,held-out sha,content: CGO-RDF2Vec - shuffled,tAir,5,5.361527919769287,-0.002201080322265625,-0.018655090864020528,2.7112726296435303,0.9856734534283278,1.0,3
+tuned_rq2,forecast,itransformer,A cross-channel,held-out sha,content: CGO-RDF2Vec - shuffled,vpAir,5,7.98536262512207,-0.041718578338623045,-0.5034331123231766,2.7206357029815935,0.6344972584737998,0.625,3
+tuned_rq2,forecast,itransformer,A cross-channel,held-out sha,content: CGO-RDF2Vec - shuffled,co2Air,5,13.79841480255127,-0.11526050567626882,-0.8213877235892012,2.473557478588597,0.40872211260432767,0.4375,3
+tuned_rq2,forecast,itransformer,A cross-channel,held-out sha,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,-0.447825308925466,2.0605447913784753,0.5787791143023386,0.625,3
+tuned_rq2,forecast,itransformer,A cross-channel,held-out sha,CGO-RDF2Vec - random,tAir,5,5.274176502227784,0.08515033721923829,1.6169992679757066,1.3029784023160909,0.02616002768109538,0.125,1
+tuned_rq2,forecast,itransformer,A cross-channel,held-out sha,CGO-RDF2Vec - random,vpAir,5,7.923178482055664,0.020465564727783204,0.2651670274011757,1.4793705263044894,0.6448399888651049,0.625,2
+tuned_rq2,forecast,itransformer,A cross-channel,held-out sha,CGO-RDF2Vec - random,co2Air,5,13.949725151062012,-0.2665708541870117,-1.8794212758499182,3.074357983789836,0.16487569847242387,0.3125,3
+tuned_rq2,forecast,itransformer,A cross-channel,held-out sha,CGO-RDF2Vec - random,mean of 3,5,,,0.0009150065089879977,1.2313624447724205,0.9984526511054462,1.0,2
+tuned_rq2,forecast,itransformer,A cross-channel,held-out sha,content: CGO-OWL2Vec* - shuffled,tAir,5,5.361527919769287,-0.1113616943359375,-2.065781594421483,1.548178313119796,0.020750020048357694,0.0625,5
+tuned_rq2,forecast,itransformer,A cross-channel,held-out sha,content: CGO-OWL2Vec* - shuffled,vpAir,5,7.98536262512207,-0.09001731872558594,-1.120218067157937,0.9338248426967566,0.029088595591464875,0.0625,5
+tuned_rq2,forecast,itransformer,A cross-channel,held-out sha,content: CGO-OWL2Vec* - shuffled,co2Air,5,13.79841480255127,-0.043570518493651636,-0.3144336108454048,2.476333160894191,0.7422246474519067,0.8125,3
+tuned_rq2,forecast,itransformer,A cross-channel,held-out sha,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,-1.166811090808275,0.6451115909095411,0.007376265076454275,0.0625,5
+tuned_rq2,forecast,itransformer,A cross-channel,held-out uru,identity: random - naive,tAir,5,7.411414051055909,-0.447725772857666,-5.991238261997005,6.368829616944282,0.0593054245935987,0.125,4
+tuned_rq2,forecast,itransformer,A cross-channel,held-out uru,identity: random - naive,vpAir,5,14.161902236938477,-0.9336532592773438,-6.561972245050127,5.158668205756173,0.024193117010610166,0.0625,5
+tuned_rq2,forecast,itransformer,A cross-channel,held-out uru,identity: random - naive,co2Air,5,11.143636512756348,-0.535935020446777,-4.765007014094351,5.112590785434311,0.0608321210586011,0.125,4
+tuned_rq2,forecast,itransformer,A cross-channel,held-out uru,identity: random - naive,mean of 3,5,,,-5.772739173713828,5.2481675895008575,0.03788131380592681,0.125,4
+tuned_rq2,forecast,itransformer,A cross-channel,held-out uru,content: CGO-RDF2Vec - shuffled,tAir,5,6.9620680809021,0.0902297019958496,1.3215923884180865,2.6242577215564133,0.23458963592510465,0.3125,1
+tuned_rq2,forecast,itransformer,A cross-channel,held-out uru,content: CGO-RDF2Vec - shuffled,vpAir,5,13.416446113586426,-0.20882968902587926,-1.5460705984184977,1.5335895485560274,0.04885928818435261,0.125,4
+tuned_rq2,forecast,itransformer,A cross-channel,held-out uru,content: CGO-RDF2Vec - shuffled,co2Air,5,10.753418350219727,-0.06456508636474538,-0.5921199356130167,2.395521621658643,0.5302518467652657,0.625,3
+tuned_rq2,forecast,itransformer,A cross-channel,held-out uru,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,-0.2721993818711427,1.4716567621414391,0.6346415110215156,0.8125,2
+tuned_rq2,forecast,itransformer,A cross-channel,held-out uru,CGO-RDF2Vec - random,tAir,5,6.9636882781982425,0.08860950469970703,1.4048860036414235,5.091013656357157,0.4862887740130479,0.625,1
+tuned_rq2,forecast,itransformer,A cross-channel,held-out uru,CGO-RDF2Vec - random,vpAir,5,13.228248977661133,-0.020632553100585937,-0.060887206449596845,4.353472123450913,0.9708858415984175,0.625,1
+tuned_rq2,forecast,itransformer,A cross-channel,held-out uru,CGO-RDF2Vec - random,co2Air,5,10.60770149230957,0.0811517715454098,0.8314252813444829,4.127954157317017,0.6058449195783036,0.625,2
+tuned_rq2,forecast,itransformer,A cross-channel,held-out uru,CGO-RDF2Vec - random,mean of 3,5,,,0.7251413595121032,4.228623585542664,0.6588308974236324,0.625,1
+tuned_rq2,forecast,itransformer,A cross-channel,held-out uru,content: CGO-OWL2Vec* - shuffled,tAir,5,6.9620680809021,-0.026754093170166016,-0.3626002134718188,3.4004613733393905,0.7819187623523149,0.625,4
+tuned_rq2,forecast,itransformer,A cross-channel,held-out uru,content: CGO-OWL2Vec* - shuffled,vpAir,5,13.416446113586426,0.07134933471679653,0.5382631536426571,3.0086455977556517,0.6454452529252943,1.0,2
+tuned_rq2,forecast,itransformer,A cross-channel,held-out uru,content: CGO-OWL2Vec* - shuffled,co2Air,5,10.753418350219727,-0.18836193084716726,-1.7528600719251881,3.17543089905115,0.2001391666376373,0.3125,4
+tuned_rq2,forecast,itransformer,A cross-channel,held-out uru,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,-0.52573237725145,2.8594348749334033,0.6366001187864162,0.625,3
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ven,identity: random - naive,tAir,5,5.090900802612305,-0.2827366828918457,-5.551823831114526,1.054203394679226,0.0001272704158095646,0.0625,5
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ven,identity: random - naive,vpAir,5,8.365237426757812,-0.36784524917602524,-4.394745022728035,1.3138603003378515,0.0007478447815003244,0.0625,5
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ven,identity: random - naive,co2Air,5,10.449921989440918,-0.6773077011108395,-6.480939485665678,1.525172720705832,0.00029539261436071536,0.0625,5
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ven,identity: random - naive,mean of 3,5,,,-5.475836113169413,0.8458469020442941,5.631849824107734e-05,0.0625,5
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ven,content: CGO-RDF2Vec - shuffled,tAir,5,4.814241981506347,-0.03893756866455078,-0.7972961199882425,1.855358896877563,0.298755902486588,0.4375,3
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ven,content: CGO-RDF2Vec - shuffled,vpAir,5,8.005349445343018,-0.07457542419433576,-0.9323443502048139,0.7346528256271199,0.024371356991060696,0.0625,5
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ven,content: CGO-RDF2Vec - shuffled,co2Air,5,9.79996566772461,0.053770065307618256,0.562247495668946,1.9340849735540644,0.4648509639054046,0.625,2
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ven,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,-0.38913099150803676,1.194808659328529,0.4170012522000161,0.3125,3
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ven,CGO-RDF2Vec - random,tAir,5,4.808164119720459,-0.03285970687866211,-0.6726252614088507,2.0102913622063543,0.40548686542542667,0.625,3
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ven,CGO-RDF2Vec - random,vpAir,5,7.997392177581787,-0.06661815643310547,-0.8238545600206549,1.65717092558514,0.23961719833454828,0.3125,3
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ven,CGO-RDF2Vec - random,co2Air,5,9.772614288330079,0.0811214447021488,0.8368585230949712,1.1859454960704363,0.1216676894221693,0.1875,1
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ven,CGO-RDF2Vec - random,mean of 3,5,,,-0.21987376611151155,1.150490678874083,0.6237777149541085,0.8125,2
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ven,content: CGO-OWL2Vec* - shuffled,tAir,5,4.814241981506347,-0.022818851470947265,-0.4587565663587017,2.4873724277413096,0.6355773755567499,0.625,3
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ven,content: CGO-OWL2Vec* - shuffled,vpAir,5,8.005349445343018,-0.02186126708984375,-0.27020341478647325,1.3542279327563298,0.6091067980310766,0.8125,3
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ven,content: CGO-OWL2Vec* - shuffled,co2Air,5,9.79996566772461,-0.025892639160156605,-0.24745635268713856,2.086510674305568,0.7584632684127482,1.0,2
+tuned_rq2,forecast,itransformer,A cross-channel,held-out ven,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,-0.3254721112774379,1.8312160338022787,0.6475449022495003,1.0,2
+tuned_rq2,forecast,timexer,A cross-channel,held-out ams,identity: random - naive,tAir,5,5.122541999816894,-0.20299596786499025,-3.9648425295589447,1.2464739581571758,0.0009073709724736347,0.0625,5
+tuned_rq2,forecast,timexer,A cross-channel,held-out ams,identity: random - naive,vpAir,5,7.5491846084594725,-0.35561704635620117,-4.709185859436976,0.9813771868757499,0.00018349212396907133,0.0625,5
+tuned_rq2,forecast,timexer,A cross-channel,held-out ams,identity: random - naive,co2Air,5,10.721165466308594,-0.5402185440063473,-5.032858499568694,1.6013185878770948,0.0009500574327066828,0.0625,5
+tuned_rq2,forecast,timexer,A cross-channel,held-out ams,identity: random - naive,mean of 3,5,,,-4.5689622961882055,0.8400739868738631,0.00011209928864882653,0.0625,5
+tuned_rq2,forecast,timexer,A cross-channel,held-out ams,content: CGO-RDF2Vec - shuffled,tAir,5,4.881750869750976,-0.00989217758178711,-0.20143495559152855,1.2996109622579197,0.6891214854654674,0.8125,2
+tuned_rq2,forecast,timexer,A cross-channel,held-out ams,content: CGO-RDF2Vec - shuffled,vpAir,5,7.24718074798584,-0.03206567764282227,-0.4388724685018467,0.9206090357697115,0.25621998847702676,0.3125,4
+tuned_rq2,forecast,timexer,A cross-channel,held-out ams,content: CGO-RDF2Vec - shuffled,co2Air,5,10.228671836853028,-0.07870140075683629,-0.7707705485241563,0.7913593116957985,0.053858973759141046,0.125,4
+tuned_rq2,forecast,timexer,A cross-channel,held-out ams,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,-0.47035932420584387,0.6330642077173402,0.10810060205788115,0.125,4
+tuned_rq2,forecast,timexer,A cross-channel,held-out ams,CGO-RDF2Vec - random,tAir,5,4.919546031951905,-0.047687339782714847,-0.9663235117360021,1.1594279301969308,0.08167055588781613,0.125,4
+tuned_rq2,forecast,timexer,A cross-channel,held-out ams,CGO-RDF2Vec - random,vpAir,5,7.193567562103271,0.021547508239746094,0.3035058496835815,0.990964774087667,0.4430360280992273,0.625,2
+tuned_rq2,forecast,timexer,A cross-channel,held-out ams,CGO-RDF2Vec - random,co2Air,5,10.180946922302246,-0.0309764862060554,-0.2962941090040172,1.8634185153984193,0.6816873444337059,1.0,2
+tuned_rq2,forecast,timexer,A cross-channel,held-out ams,CGO-RDF2Vec - random,mean of 3,5,,,-0.3197039236854793,0.908325155210471,0.3837893864962852,0.625,3
+tuned_rq2,forecast,timexer,A cross-channel,held-out ams,content: CGO-OWL2Vec* - shuffled,tAir,5,4.881750869750976,0.03343019485473633,0.6959557939704742,1.9689147585540843,0.3819630534475217,0.625,2
+tuned_rq2,forecast,timexer,A cross-channel,held-out ams,content: CGO-OWL2Vec* - shuffled,vpAir,5,7.24718074798584,-0.058022594451904295,-0.7973780076248758,0.9412880809540585,0.07834704499614834,0.125,4
+tuned_rq2,forecast,timexer,A cross-channel,held-out ams,content: CGO-OWL2Vec* - shuffled,co2Air,5,10.228671836853028,-0.017381095886231178,-0.16781138165470386,1.5936350010860127,0.7845471620934454,1.0,3
+tuned_rq2,forecast,timexer,A cross-channel,held-out ams,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,-0.08974453176970183,1.0210076673763129,0.8192031113314339,0.8125,3
+tuned_rq2,forecast,timexer,A cross-channel,held-out kir,identity: random - naive,tAir,5,5.5556333541870115,-0.24077062606811522,-4.328115318335528,1.57333404120259,0.0015783842413880209,0.0625,5
+tuned_rq2,forecast,timexer,A cross-channel,held-out kir,identity: random - naive,vpAir,5,7.710264396667481,-0.37587699890136717,-4.86249177647384,2.2540168985922913,0.003907530624494527,0.0625,5
+tuned_rq2,forecast,timexer,A cross-channel,held-out kir,identity: random - naive,co2Air,5,6.093653678894043,-0.29872865676879884,-4.771691695589082,7.85351068216943,0.16689222839848344,0.3125,3
+tuned_rq2,forecast,timexer,A cross-channel,held-out kir,identity: random - naive,mean of 3,5,,,-4.654099596799484,3.193560360461916,0.015524046961508373,0.0625,5
+tuned_rq2,forecast,timexer,A cross-channel,held-out kir,content: CGO-RDF2Vec - shuffled,tAir,5,5.299924659729004,0.012550830841064453,0.23703490599152738,1.2399116337796683,0.6236762354604888,0.625,2
+tuned_rq2,forecast,timexer,A cross-channel,held-out kir,content: CGO-RDF2Vec - shuffled,vpAir,5,7.233089542388916,0.06279525756835955,0.8638636434660183,2.0024907949856496,0.29713703280004516,0.4375,1
+tuned_rq2,forecast,timexer,A cross-channel,held-out kir,content: CGO-RDF2Vec - shuffled,co2Air,5,5.597146797180176,0.05330953598022461,1.0175752763655903,4.8787913111555605,0.5935768021036734,0.8125,3
+tuned_rq2,forecast,timexer,A cross-channel,held-out kir,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,0.7061579419410454,2.161272641120463,0.41563273692800523,0.4375,1
+tuned_rq2,forecast,timexer,A cross-channel,held-out kir,CGO-RDF2Vec - random,tAir,5,5.3148627281188965,-0.002387237548828125,-0.039279900109827556,0.9453678782807411,0.9137183732884193,1.0,2
+tuned_rq2,forecast,timexer,A cross-channel,held-out kir,CGO-RDF2Vec - random,vpAir,5,7.334387397766113,-0.03850259780883771,-0.5228679291869576,2.0109243080845145,0.5102939789774685,0.625,3
+tuned_rq2,forecast,timexer,A cross-channel,held-out kir,CGO-RDF2Vec - random,co2Air,5,5.794925022125244,-0.14446868896484374,-2.350013354514457,4.852739863998737,0.24995914385986479,0.3125,4
+tuned_rq2,forecast,timexer,A cross-channel,held-out kir,CGO-RDF2Vec - random,mean of 3,5,,,-0.9707203946037474,1.632475696439253,0.17409129800993356,0.3125,3
+tuned_rq2,forecast,timexer,A cross-channel,held-out kir,content: CGO-OWL2Vec* - shuffled,tAir,5,5.299924659729004,0.04458837509155274,0.8474408190913744,1.5419823811228195,0.2017387380915243,0.3125,2
+tuned_rq2,forecast,timexer,A cross-channel,held-out kir,content: CGO-OWL2Vec* - shuffled,vpAir,5,7.233089542388916,0.11323699951171876,1.568438145016686,1.0353017601121455,0.013627749923666862,0.0625,0
+tuned_rq2,forecast,timexer,A cross-channel,held-out kir,content: CGO-OWL2Vec* - shuffled,co2Air,5,5.597146797180176,0.03426017761230469,0.665848330882541,3.5171736895214596,0.6269439071734425,1.0,2
+tuned_rq2,forecast,timexer,A cross-channel,held-out kir,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,1.027242431663534,1.3856914596170309,0.10866956699270544,0.1875,1
+tuned_rq2,forecast,timexer,A cross-channel,held-out sha,identity: random - naive,tAir,5,5.522367286682129,-0.2610791206359863,-4.716727678931275,1.5754796404744438,0.001144191612613192,0.0625,5
+tuned_rq2,forecast,timexer,A cross-channel,held-out sha,identity: random - naive,vpAir,5,8.451960182189941,-0.4831095695495605,-5.702762616401187,1.7112556819183173,0.0007586266605672293,0.0625,5
+tuned_rq2,forecast,timexer,A cross-channel,held-out sha,identity: random - naive,co2Air,5,14.873420715332031,-0.8588556289672848,-5.766734024131463,1.0397346300080668,0.00010376557251523595,0.0625,5
+tuned_rq2,forecast,timexer,A cross-channel,held-out sha,identity: random - naive,mean of 3,5,,,-5.395408106487975,1.2592195663191323,0.0002859679150245262,0.0625,5
+tuned_rq2,forecast,timexer,A cross-channel,held-out sha,content: CGO-RDF2Vec - shuffled,tAir,5,5.279023170471191,0.029820728302001952,0.5752370712031295,3.210874804654519,0.6450019745235269,0.8125,3
+tuned_rq2,forecast,timexer,A cross-channel,held-out sha,content: CGO-RDF2Vec - shuffled,vpAir,5,8.027040576934814,-0.03152942657470703,-0.3843028159661128,1.9529076306059523,0.6138627539427037,0.4375,4
+tuned_rq2,forecast,timexer,A cross-channel,held-out sha,content: CGO-RDF2Vec - shuffled,co2Air,5,14.085030364990235,-0.07403240203857386,-0.5189543156511719,1.4378573012966895,0.37300886139643846,0.4375,3
+tuned_rq2,forecast,timexer,A cross-channel,held-out sha,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,-0.10934002013805166,2.1038301144904543,0.8922440844034951,0.625,4
+tuned_rq2,forecast,timexer,A cross-channel,held-out sha,CGO-RDF2Vec - random,tAir,5,5.261288166046143,0.047555732727050784,0.9009681202521531,2.407530253764189,0.35747095233335185,0.4375,1
+tuned_rq2,forecast,timexer,A cross-channel,held-out sha,CGO-RDF2Vec - random,vpAir,5,7.968850612640381,0.02666053771972656,0.332790884869859,0.9912670442793814,0.4040428867079646,0.625,2
+tuned_rq2,forecast,timexer,A cross-channel,held-out sha,CGO-RDF2Vec - random,co2Air,5,14.014565086364746,-0.0035671234130862928,-0.013789539327826316,1.2166720697759366,0.9764040756516764,1.0,2
+tuned_rq2,forecast,timexer,A cross-channel,held-out sha,CGO-RDF2Vec - random,mean of 3,5,,,0.4066564885980619,0.9486598070591823,0.29979053215799173,0.3125,2
+tuned_rq2,forecast,timexer,A cross-channel,held-out sha,content: CGO-OWL2Vec* - shuffled,tAir,5,5.279023170471191,-0.010434532165527343,-0.19844282842681013,0.4925608604862091,0.3259591936228424,0.4375,4
+tuned_rq2,forecast,timexer,A cross-channel,held-out sha,content: CGO-OWL2Vec* - shuffled,vpAir,5,8.027040576934814,-0.05796899795532209,-0.7145921284862017,1.2251742170705733,0.18067817873460862,0.1875,4
+tuned_rq2,forecast,timexer,A cross-channel,held-out sha,content: CGO-OWL2Vec* - shuffled,co2Air,5,14.085030364990235,-0.04856109619140554,-0.3312116304637065,2.7050272862293494,0.7509910538327876,0.8125,2
+tuned_rq2,forecast,timexer,A cross-channel,held-out sha,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,-0.4147488624589061,1.2377995913414424,0.40487579840614013,0.8125,2
+tuned_rq2,forecast,timexer,A cross-channel,held-out uru,identity: random - naive,tAir,5,7.147834777832031,-0.30992755889892576,-4.307514479475067,4.1922652093069015,0.04626598187251615,0.125,4
+tuned_rq2,forecast,timexer,A cross-channel,held-out uru,identity: random - naive,vpAir,5,13.437283325195313,-0.2226287841796868,-1.6502182947375281,1.6722023856418606,0.05190852459678565,0.0625,5
+tuned_rq2,forecast,timexer,A cross-channel,held-out uru,identity: random - naive,co2Air,5,10.850260925292968,-0.32541141510009763,-2.9842649853108676,3.6188569682802747,0.08389626143331692,0.125,4
+tuned_rq2,forecast,timexer,A cross-channel,held-out uru,identity: random - naive,mean of 3,5,,,-2.980665919841154,3.0066431776737965,0.051244919352422265,0.125,4
+tuned_rq2,forecast,timexer,A cross-channel,held-out uru,content: CGO-RDF2Vec - shuffled,tAir,5,6.927179622650146,-0.06102266311645508,-0.8773069376389501,3.534218272012515,0.5285914908169824,0.8125,3
+tuned_rq2,forecast,timexer,A cross-channel,held-out uru,content: CGO-RDF2Vec - shuffled,vpAir,5,13.280964469909668,-0.17057838439941336,-1.2728050956827555,1.8149816273793777,0.12337323771078876,0.1875,4
+tuned_rq2,forecast,timexer,A cross-channel,held-out uru,content: CGO-RDF2Vec - shuffled,co2Air,5,10.365923309326172,0.1482769012451172,1.444256875681658,2.8456061233201764,0.23158053348317248,0.3125,1
+tuned_rq2,forecast,timexer,A cross-channel,held-out uru,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,-0.23528505254668247,2.0957523298104888,0.7708358449536269,0.625,4
+tuned_rq2,forecast,timexer,A cross-channel,held-out uru,CGO-RDF2Vec - random,tAir,5,6.837907218933106,0.028249740600585938,0.41010589161094996,0.9776846358892102,0.3088932947930259,0.3125,1
+tuned_rq2,forecast,timexer,A cross-channel,held-out uru,CGO-RDF2Vec - random,vpAir,5,13.214654541015625,-0.10426845550537038,-0.7867703857048542,0.6448397866660311,0.027592417035683256,0.0625,5
+tuned_rq2,forecast,timexer,A cross-channel,held-out uru,CGO-RDF2Vec - random,co2Air,5,10.52484951019287,-0.010649299621582032,-0.0825489196921116,1.2661005649352794,0.8651521735986891,0.8125,2
+tuned_rq2,forecast,timexer,A cross-channel,held-out uru,CGO-RDF2Vec - random,mean of 3,5,,,-0.15307113792867202,0.6239804813157961,0.5331961024813086,0.625,3
+tuned_rq2,forecast,timexer,A cross-channel,held-out uru,content: CGO-OWL2Vec* - shuffled,tAir,5,6.927179622650146,-0.08589849472045899,-1.2352321447528785,2.7026430467784976,0.2732691992042553,0.4375,3
+tuned_rq2,forecast,timexer,A cross-channel,held-out uru,content: CGO-OWL2Vec* - shuffled,vpAir,5,13.280964469909668,-0.1743677139282223,-1.2848631028930992,3.291176736433809,0.33936789984146776,0.4375,3
+tuned_rq2,forecast,timexer,A cross-channel,held-out uru,content: CGO-OWL2Vec* - shuffled,co2Air,5,10.365923309326172,0.06133460998535121,0.6119437492714729,3.833204387442138,0.6805098176697985,1.0,3
+tuned_rq2,forecast,timexer,A cross-channel,held-out uru,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,-0.6360504994581685,2.1247773032832473,0.45263498380245115,0.4375,4
+tuned_rq2,forecast,timexer,A cross-channel,held-out ven,identity: random - naive,tAir,5,5.129951858520508,-0.33538064956665037,-6.473860685652447,4.008546941937282,0.010956154865277198,0.0625,5
+tuned_rq2,forecast,timexer,A cross-channel,held-out ven,identity: random - naive,vpAir,5,8.323244667053222,-0.3544338226318361,-4.250614639335276,1.9126046756651498,0.0035029123400111186,0.0625,5
+tuned_rq2,forecast,timexer,A cross-channel,held-out ven,identity: random - naive,co2Air,5,10.582106399536134,-0.5643943786621091,-5.334002594125538,0.6914624207016992,2.8104176094747498e-05,0.0625,5
+tuned_rq2,forecast,timexer,A cross-channel,held-out ven,identity: random - naive,mean of 3,5,,,-5.352825973037754,1.9988192425924556,0.001747105100504423,0.0625,5
+tuned_rq2,forecast,timexer,A cross-channel,held-out ven,content: CGO-RDF2Vec - shuffled,tAir,5,4.781178283691406,0.04909591674804688,1.0280539207022727,1.5236844769884574,0.13431575913674978,0.1875,1
+tuned_rq2,forecast,timexer,A cross-channel,held-out ven,content: CGO-RDF2Vec - shuffled,vpAir,5,7.975725364685059,0.005405521392822266,0.06672686588005157,0.6214393814818352,0.7804556277211516,1.0,3
+tuned_rq2,forecast,timexer,A cross-channel,held-out ven,content: CGO-RDF2Vec - shuffled,co2Air,5,9.979879760742188,0.037315368652344104,0.3771438752645409,1.6560264275138854,0.5615250573649693,0.8125,2
+tuned_rq2,forecast,timexer,A cross-channel,held-out ven,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,0.490641553948955,0.7475607223045722,0.14250486435349766,0.1875,1
+tuned_rq2,forecast,timexer,A cross-channel,held-out ven,CGO-RDF2Vec - random,tAir,5,4.794571208953857,0.035702991485595706,0.7634928967651193,3.229174917541992,0.5473796216160998,0.625,1
+tuned_rq2,forecast,timexer,A cross-channel,held-out ven,CGO-RDF2Vec - random,vpAir,5,7.9688108444213865,0.012320041656494318,0.15950164937903605,1.1382002805536975,0.7170437283485502,0.8125,2
+tuned_rq2,forecast,timexer,A cross-channel,held-out ven,CGO-RDF2Vec - random,co2Air,5,10.017712020874024,-0.0005168914794925428,-0.005526575363553743,0.6516908552635582,0.9823430913706704,1.0,2
+tuned_rq2,forecast,timexer,A cross-channel,held-out ven,CGO-RDF2Vec - random,mean of 3,5,,,0.3058226569268673,1.560079337070662,0.6151764517921546,0.625,1
+tuned_rq2,forecast,timexer,A cross-channel,held-out ven,content: CGO-OWL2Vec* - shuffled,tAir,5,4.781178283691406,0.008504581451416016,0.17358850801038148,1.2067383916185568,0.7100122520409162,1.0,3
+tuned_rq2,forecast,timexer,A cross-channel,held-out ven,content: CGO-OWL2Vec* - shuffled,vpAir,5,7.975725364685059,0.027552127838134766,0.3470688759219725,1.7745540833104652,0.6159593231257162,1.0,2
+tuned_rq2,forecast,timexer,A cross-channel,held-out ven,content: CGO-OWL2Vec* - shuffled,co2Air,5,9.979879760742188,0.07349929809570348,0.7385394697844438,1.2040701932998732,0.1637809481812405,0.3125,2
+tuned_rq2,forecast,timexer,A cross-channel,held-out ven,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,0.41973228457226597,1.17874163170482,0.37880123040408287,0.625,2
+tuned_rq3,forecast,itransformer,A cross-channel,2 % history,identity: random - naive,tAir,5,7.490153503417969,-0.161700439453125,-2.1582315438797837,1.8234385135751046,0.03032309057313938,0.0625,5
+tuned_rq3,forecast,itransformer,A cross-channel,2 % history,identity: random - naive,vpAir,5,11.390302085876465,-0.13363590240478515,-1.170159363831986,1.214132583925048,0.05546515516468222,0.125,4
+tuned_rq3,forecast,itransformer,A cross-channel,2 % history,identity: random - naive,co2Air,5,18.169477462768555,-0.2606456756591797,-1.4259910248976915,1.0141257637578116,0.017481668937788346,0.0625,5
+tuned_rq3,forecast,itransformer,A cross-channel,2 % history,identity: random - naive,mean of 3,5,,,-1.5847939775364872,0.9267802711724661,0.008985963870781025,0.0625,5
+tuned_rq3,forecast,itransformer,A cross-channel,2 % history,content: CGO-RDF2Vec - shuffled,tAir,5,7.349052429199219,0.007765388488769532,0.12417901336989276,2.164297814036863,0.881151239143907,0.625,4
+tuned_rq3,forecast,itransformer,A cross-channel,2 % history,content: CGO-RDF2Vec - shuffled,vpAir,5,11.23587703704834,0.047647476196288355,0.42625080023294404,0.6990848959030947,0.16573367340152376,0.3125,2
+tuned_rq3,forecast,itransformer,A cross-channel,2 % history,content: CGO-RDF2Vec - shuffled,co2Air,5,17.902176284790038,-0.014002227783203836,-0.0575070442248351,2.073515511995748,0.9423196162678923,1.0,2
+tuned_rq3,forecast,itransformer,A cross-channel,2 % history,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,0.1643075897926673,0.9030438413747447,0.6400026063217488,0.8125,2
+tuned_rq3,forecast,itransformer,A cross-channel,2 % history,CGO-RDF2Vec - random,tAir,5,7.328453063964844,0.02836475372314453,0.4117727301719875,2.7580266925055064,0.6997573764589019,1.0,3
+tuned_rq3,forecast,itransformer,A cross-channel,2 % history,CGO-RDF2Vec - random,vpAir,5,11.25666618347168,0.026858329772948865,0.24784561907145833,1.3469361424119077,0.6363367422419338,0.8125,2
+tuned_rq3,forecast,itransformer,A cross-channel,2 % history,CGO-RDF2Vec - random,co2Air,5,17.908831787109374,-0.020657730102539063,-0.10786022050497435,1.3201887513444133,0.8316715076335357,0.8125,3
+tuned_rq3,forecast,itransformer,A cross-channel,2 % history,CGO-RDF2Vec - random,mean of 3,5,,,0.1839193762461572,0.9756068350232072,0.6283466937851877,0.625,2
+tuned_rq3,forecast,itransformer,A cross-channel,2 % history,content: CGO-OWL2Vec* - shuffled,tAir,5,7.349052429199219,0.06874866485595703,0.9554602954707627,2.536767856283033,0.3547125527485782,0.4375,2
+tuned_rq3,forecast,itransformer,A cross-channel,2 % history,content: CGO-OWL2Vec* - shuffled,vpAir,5,11.23587703704834,0.10374660491943324,0.9260597507416408,1.261153303403553,0.1111036148876322,0.125,1
+tuned_rq3,forecast,itransformer,A cross-channel,2 % history,content: CGO-OWL2Vec* - shuffled,co2Air,5,17.902176284790038,0.029362106323241478,0.18115126150273003,1.7594680650704355,0.7891803081412507,1.0,2
+tuned_rq3,forecast,itransformer,A cross-channel,2 % history,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,0.6875571025717112,1.3107543089894251,0.21900314304694593,0.3125,1
+tuned_rq3,forecast,itransformer,A cross-channel,5 % history,identity: random - naive,tAir,5,6.859017944335937,-0.09156484603881836,-1.3261133974104453,1.987060482683464,0.1375220776353707,0.1875,4
+tuned_rq3,forecast,itransformer,A cross-channel,5 % history,identity: random - naive,vpAir,5,11.001572227478027,-0.23216857910156358,-2.106326335545634,1.075002942644252,0.005542747285916684,0.0625,5
+tuned_rq3,forecast,itransformer,A cross-channel,5 % history,identity: random - naive,co2Air,5,17.61565742492676,-0.2371448516845703,-1.3460774910117292,1.2451808401809168,0.03988609747202654,0.0625,5
+tuned_rq3,forecast,itransformer,A cross-channel,5 % history,identity: random - naive,mean of 3,5,,,-1.5928390746559362,0.7878922430918485,0.0049504307078572585,0.0625,5
+tuned_rq3,forecast,itransformer,A cross-channel,5 % history,content: CGO-RDF2Vec - shuffled,tAir,5,6.55364408493042,0.05159435272216797,0.8324374308759882,4.646411222103405,0.644994239418046,0.4375,1
+tuned_rq3,forecast,itransformer,A cross-channel,5 % history,content: CGO-RDF2Vec - shuffled,vpAir,5,10.730448150634766,0.013571548461914417,0.12645612002059442,0.6204324268018453,0.6017033820063907,0.625,2
+tuned_rq3,forecast,itransformer,A cross-channel,5 % history,content: CGO-RDF2Vec - shuffled,co2Air,5,17.32008171081543,-0.06278495788574219,-0.3566163918285714,1.432862965334306,0.5275673227730588,0.4375,3
+tuned_rq3,forecast,itransformer,A cross-channel,5 % history,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,0.2007590530226704,1.4909446785184886,0.7274848054242616,1.0,3
+tuned_rq3,forecast,itransformer,A cross-channel,5 % history,CGO-RDF2Vec - random,tAir,5,6.7674530982971195,-0.16221466064453124,-2.361794254064183,5.289834387193924,0.282872890452881,0.3125,4
+tuned_rq3,forecast,itransformer,A cross-channel,5 % history,CGO-RDF2Vec - random,vpAir,5,10.769403648376464,-0.02538394927978409,-0.2367637904717686,0.7824037797450569,0.4480928437712034,0.4375,4
+tuned_rq3,forecast,itransformer,A cross-channel,5 % history,CGO-RDF2Vec - random,co2Air,5,17.378512573242187,-0.1212158203125,-0.6840801347161076,1.9261817657764986,0.37993203420233873,0.3125,4
+tuned_rq3,forecast,itransformer,A cross-channel,5 % history,CGO-RDF2Vec - random,mean of 3,5,,,-1.0942127264173531,1.7715065654609339,0.16150444896388524,0.1875,4
+tuned_rq3,forecast,itransformer,A cross-channel,5 % history,content: CGO-OWL2Vec* - shuffled,tAir,5,6.55364408493042,0.004299163818359375,0.15540952592683127,5.42941815470004,0.9404743932221041,1.0,2
+tuned_rq3,forecast,itransformer,A cross-channel,5 % history,content: CGO-OWL2Vec* - shuffled,vpAir,5,10.730448150634766,0.00232696533203125,0.02387658857814503,0.6736247727049803,0.92634034703786,0.625,1
+tuned_rq3,forecast,itransformer,A cross-channel,5 % history,content: CGO-OWL2Vec* - shuffled,co2Air,5,17.32008171081543,-0.04094009399414063,-0.23012946076912666,1.8341406911543756,0.7451314766446863,0.8125,3
+tuned_rq3,forecast,itransformer,A cross-channel,5 % history,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,-0.016947782088050124,1.6796174153286412,0.978992138064788,1.0,3
+tuned_rq3,forecast,itransformer,A cross-channel,10 % history,identity: random - naive,tAir,5,6.769588279724121,-0.48393611907958983,-7.142098866622701,2.1925207743271584,0.0008280840047588653,0.0625,5
+tuned_rq3,forecast,itransformer,A cross-channel,10 % history,identity: random - naive,vpAir,5,10.776162338256835,-0.22380714416503977,-2.0740024871397376,1.022452473339926,0.004890446252740037,0.0625,5
+tuned_rq3,forecast,itransformer,A cross-channel,10 % history,identity: random - naive,co2Air,5,17.201802825927736,-0.5457115173339844,-3.1682292714177587,1.318826215256225,0.0026257094526756,0.0625,5
+tuned_rq3,forecast,itransformer,A cross-channel,10 % history,identity: random - naive,mean of 3,5,,,-4.128110208393399,0.5917044515849872,4.18727723814367e-05,0.0625,5
+tuned_rq3,forecast,itransformer,A cross-channel,10 % history,content: CGO-RDF2Vec - shuffled,tAir,5,6.329053497314453,-0.09761075973510742,-1.5271075133538217,2.739647684336447,0.19662621490938278,0.1875,4
+tuned_rq3,forecast,itransformer,A cross-channel,10 % history,content: CGO-RDF2Vec - shuffled,vpAir,5,10.50816764831543,-0.01680202484130895,-0.15436052082205448,1.6864389046572086,0.8119246929874743,0.625,4
+tuned_rq3,forecast,itransformer,A cross-channel,10 % history,content: CGO-RDF2Vec - shuffled,co2Air,5,16.384569549560545,-0.08680381774902343,-0.5266218875947081,1.504546855877839,0.38617394413818673,0.625,4
+tuned_rq3,forecast,itransformer,A cross-channel,10 % history,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,-0.7360299739235281,1.2487031906850237,0.17706861188815018,0.3125,3
+tuned_rq3,forecast,itransformer,A cross-channel,10 % history,CGO-RDF2Vec - random,tAir,5,6.285652160644531,-0.054209423065185544,-0.7968742602980909,4.282840812250027,0.632689092015271,1.0,3
+tuned_rq3,forecast,itransformer,A cross-channel,10 % history,CGO-RDF2Vec - random,vpAir,5,10.552355194091797,-0.060989570617675425,-0.5676633300610768,2.0751991732930724,0.4898588522929319,0.625,3
+tuned_rq3,forecast,itransformer,A cross-channel,10 % history,CGO-RDF2Vec - random,co2Air,5,16.65609130859375,-0.35832557678222654,-2.1482384588240033,1.4144397983009962,0.01351178972501254,0.0625,5
+tuned_rq3,forecast,itransformer,A cross-channel,10 % history,CGO-RDF2Vec - random,mean of 3,5,,,-1.170925349727724,2.1390244688029703,0.2031778483595773,0.3125,3
+tuned_rq3,forecast,itransformer,A cross-channel,10 % history,content: CGO-OWL2Vec* - shuffled,tAir,5,6.329053497314453,-0.13633928298950196,-2.1376675509327696,1.9226043616353647,0.03668039665870758,0.125,4
+tuned_rq3,forecast,itransformer,A cross-channel,10 % history,content: CGO-OWL2Vec* - shuffled,vpAir,5,10.50816764831543,-0.030044746398926847,-0.28028305256349234,1.7872613362530738,0.6857298023899667,0.625,3
+tuned_rq3,forecast,itransformer,A cross-channel,10 % history,content: CGO-OWL2Vec* - shuffled,co2Air,5,16.384569549560545,0.12182998657226562,0.7505574411259028,2.04909279502419,0.36667377635309556,0.4375,2
+tuned_rq3,forecast,itransformer,A cross-channel,10 % history,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,-0.5557977207901198,1.518288641018611,0.36693063607886395,0.625,4
+tuned_rq3,forecast,itransformer,A cross-channel,33 % history,identity: random - naive,tAir,5,6.9320478439331055,-0.7326505661010743,-10.464970131457703,5.433473446968867,0.005895584574455276,0.0625,5
+tuned_rq3,forecast,itransformer,A cross-channel,33 % history,identity: random - naive,vpAir,5,10.82802963256836,-0.5428319931030284,-5.003005945884489,1.658006221949103,0.0011103284255146095,0.0625,5
+tuned_rq3,forecast,itransformer,A cross-channel,33 % history,identity: random - naive,co2Air,5,16.667932510375977,-0.637336540222168,-3.8135539794002673,1.3917126235592705,0.0016019077461774996,0.0625,5
+tuned_rq3,forecast,itransformer,A cross-channel,33 % history,identity: random - naive,mean of 3,5,,,-6.42717668558082,2.1778652468457724,0.0012086413869266048,0.0625,5
+tuned_rq3,forecast,itransformer,A cross-channel,33 % history,content: CGO-RDF2Vec - shuffled,tAir,5,6.181944561004639,0.02061014175415039,0.3546897013289855,3.8906121448540367,0.8126548874783206,0.8125,2
+tuned_rq3,forecast,itransformer,A cross-channel,33 % history,content: CGO-RDF2Vec - shuffled,vpAir,5,10.31071949005127,0.0012567520141608668,0.027627797673445625,1.572090136831348,0.963423356189781,0.625,4
+tuned_rq3,forecast,itransformer,A cross-channel,33 % history,content: CGO-RDF2Vec - shuffled,co2Air,5,15.97918701171875,0.039091110229492895,0.2566585874436992,1.4383931380646449,0.646290456206963,0.8125,2
+tuned_rq3,forecast,itransformer,A cross-channel,33 % history,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,0.21299202881537674,2.165636933082796,0.7983212587671635,0.8125,2
+tuned_rq3,forecast,itransformer,A cross-channel,33 % history,CGO-RDF2Vec - random,tAir,5,6.199397277832031,0.0031574249267578127,0.09771141720013743,4.33819671243213,0.9531367055424741,0.625,1
+tuned_rq3,forecast,itransformer,A cross-channel,33 % history,CGO-RDF2Vec - random,vpAir,5,10.285197639465332,0.02677860260009801,0.272255247136304,1.4677189712461385,0.6336934832199439,0.8125,2
+tuned_rq3,forecast,itransformer,A cross-channel,33 % history,CGO-RDF2Vec - random,co2Air,5,16.030595970153808,-0.012317848205566407,-0.07612307135496357,1.4711375788430978,0.8927117888925272,0.8125,2
+tuned_rq3,forecast,itransformer,A cross-channel,33 % history,CGO-RDF2Vec - random,mean of 3,5,,,0.0979478643271593,1.9870832564705265,0.8977555782436517,0.625,1
+tuned_rq3,forecast,itransformer,A cross-channel,33 % history,content: CGO-OWL2Vec* - shuffled,tAir,5,6.181944561004639,-0.11965265274047851,-1.9394980226754317,1.4543611281294735,0.020788180964872654,0.0625,5
+tuned_rq3,forecast,itransformer,A cross-channel,33 % history,content: CGO-OWL2Vec* - shuffled,vpAir,5,10.31071949005127,-0.0005458831787095164,0.010463853791971279,1.910657552363095,0.988596497978271,1.0,3
+tuned_rq3,forecast,itransformer,A cross-channel,33 % history,content: CGO-OWL2Vec* - shuffled,co2Air,5,15.97918701171875,0.1433736801147468,0.9383185462041626,3.726289017117001,0.5229846628033081,0.4375,1
+tuned_rq3,forecast,itransformer,A cross-channel,33 % history,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,-0.33023854089309934,1.6650226927431508,0.611163715005858,0.8125,2
+tuned_rq3,forecast,timexer,A cross-channel,2 % history,identity: random - naive,tAir,5,6.80820894241333,-0.0011060714721679687,-0.016406476072150525,0.026104151077388484,0.15592474787331922,0.3125,3
+tuned_rq3,forecast,timexer,A cross-channel,2 % history,identity: random - naive,vpAir,5,10.875957489013672,0.00018386840820383554,0.001712781914049364,0.009513475077114203,0.643417536845184,0.8125,2
+tuned_rq3,forecast,timexer,A cross-channel,2 % history,identity: random - naive,co2Air,5,17.19927062988281,-0.000399017333984375,-0.002354938808351745,0.016139073975941297,0.706116144922869,0.625,3
+tuned_rq3,forecast,timexer,A cross-channel,2 % history,identity: random - naive,mean of 3,5,,,-0.005682877655484303,0.00808956468399614,0.12289532250161302,0.1875,4
+tuned_rq3,forecast,timexer,A cross-channel,2 % history,content: CGO-RDF2Vec - shuffled,tAir,5,6.765826797485351,0.03483371734619141,0.5125262030222383,1.3297136725208782,0.34482725849270046,0.1875,1
+tuned_rq3,forecast,timexer,A cross-channel,2 % history,content: CGO-RDF2Vec - shuffled,vpAir,5,10.885831260681153,-0.006870460510254262,-0.06313179486494451,0.2188408184671985,0.46803237527355357,0.8125,2
+tuned_rq3,forecast,timexer,A cross-channel,2 % history,content: CGO-RDF2Vec - shuffled,co2Air,5,17.181472778320312,0.025037002563476563,0.14684682599102886,0.31114185483676216,0.26024682451308395,0.125,1
+tuned_rq3,forecast,timexer,A cross-channel,2 % history,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,0.1987470780494409,0.47405899681427777,0.3091151339824181,0.0625,0
+tuned_rq3,forecast,timexer,A cross-channel,2 % history,CGO-RDF2Vec - random,tAir,5,6.807102870941162,-0.006442356109619141,-0.09540015487546055,0.25161593548411504,0.35187183525131105,0.625,3
+tuned_rq3,forecast,timexer,A cross-channel,2 % history,CGO-RDF2Vec - random,vpAir,5,10.876141357421876,0.002819442749022727,0.025912624817392278,0.07842058622349343,0.41083098481524805,0.8125,3
+tuned_rq3,forecast,timexer,A cross-channel,2 % history,CGO-RDF2Vec - random,co2Air,5,17.198871612548828,0.007638168334960937,0.04418155974231485,0.10369104704456958,0.3023140720695794,0.3125,2
+tuned_rq3,forecast,timexer,A cross-channel,2 % history,CGO-RDF2Vec - random,mean of 3,5,,,-0.008435323438584472,0.0357678086299198,0.5483480940062413,0.625,3
+tuned_rq3,forecast,timexer,A cross-channel,2 % history,content: CGO-OWL2Vec* - shuffled,tAir,5,6.765826797485351,0.009569072723388672,0.14198883848427654,0.2521700580204599,0.19301555143907095,0.3125,2
+tuned_rq3,forecast,timexer,A cross-channel,2 % history,content: CGO-OWL2Vec* - shuffled,vpAir,5,10.885831260681153,-0.0015396118164055395,-0.014135306903681954,0.08251628116235617,0.6591589081751648,0.625,1
+tuned_rq3,forecast,timexer,A cross-channel,2 % history,content: CGO-OWL2Vec* - shuffled,co2Air,5,17.181472778320312,-0.00093841552734375,-0.005180040365489043,0.10495080675983265,0.8976227020976242,0.8125,2
+tuned_rq3,forecast,timexer,A cross-channel,2 % history,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,0.04089116373836853,0.051406570864093726,0.09177797497849977,0.1875,1
+tuned_rq3,forecast,timexer,A cross-channel,5 % history,identity: random - naive,tAir,5,6.382234001159668,-0.022507095336914064,-0.3562418237385851,0.7008202480345381,0.2309868625896147,0.1875,4
+tuned_rq3,forecast,timexer,A cross-channel,5 % history,identity: random - naive,vpAir,5,10.646154594421386,-0.008674240112304332,-0.08125845028062641,0.3134297024531961,0.5114570388091626,0.8125,3
+tuned_rq3,forecast,timexer,A cross-channel,5 % history,identity: random - naive,co2Air,5,17.05345916748047,0.032538223266601565,0.19535979690123997,1.16501004955945,0.6657357237061055,0.8125,3
+tuned_rq3,forecast,timexer,A cross-channel,5 % history,identity: random - naive,mean of 3,5,,,-0.08071349237265717,0.1758185802924824,0.27146356015016787,0.3125,4
+tuned_rq3,forecast,timexer,A cross-channel,5 % history,content: CGO-RDF2Vec - shuffled,tAir,5,6.359910678863526,0.0006449699401855468,0.011806042851355076,0.1424235110862961,0.8292659013044211,0.8125,3
+tuned_rq3,forecast,timexer,A cross-channel,5 % history,content: CGO-RDF2Vec - shuffled,vpAir,5,10.630895805358886,0.003417968750001066,0.032215911691101363,0.07359059908497445,0.29102483889004077,0.3125,1
+tuned_rq3,forecast,timexer,A cross-channel,5 % history,content: CGO-RDF2Vec - shuffled,co2Air,5,17.0974063873291,0.005224609375,0.02993781283222067,0.20524355107669137,0.7062113333577048,1.0,2
+tuned_rq3,forecast,timexer,A cross-channel,5 % history,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,0.024653255791559033,0.10217942658087405,0.5396174753248283,0.8125,3
+tuned_rq3,forecast,timexer,A cross-channel,5 % history,CGO-RDF2Vec - random,tAir,5,6.359726905822754,0.0008287429809570312,0.014341792530038255,0.10184334351884725,0.7157403682621845,1.0,3
+tuned_rq3,forecast,timexer,A cross-channel,5 % history,CGO-RDF2Vec - random,vpAir,5,10.637480354309082,-0.0031665802001949574,-0.029661101373382577,0.050144814130237136,0.17587410589485836,0.0625,5
+tuned_rq3,forecast,timexer,A cross-channel,5 % history,CGO-RDF2Vec - random,co2Air,5,17.08599739074707,0.01663360595703125,0.09657002456968655,0.18680253350624554,0.22452622402782482,0.125,1
+tuned_rq3,forecast,timexer,A cross-channel,5 % history,CGO-RDF2Vec - random,mean of 3,5,,,0.02708357190878074,0.07753355957719806,0.3870402790933663,0.625,2
+tuned_rq3,forecast,timexer,A cross-channel,5 % history,content: CGO-OWL2Vec* - shuffled,tAir,5,6.359910678863526,0.005564975738525391,0.09056688783602666,0.2512710253822433,0.373588460159265,0.625,2
+tuned_rq3,forecast,timexer,A cross-channel,5 % history,content: CGO-OWL2Vec* - shuffled,vpAir,5,10.630895805358886,0.005217361450195667,0.049180352128867275,0.09712053385590971,0.2324598663346067,0.4375,1
+tuned_rq3,forecast,timexer,A cross-channel,5 % history,content: CGO-OWL2Vec* - shuffled,co2Air,5,17.0974063873291,0.021514129638671876,0.12431922043906732,0.3551188647546885,0.386103459305019,0.4375,1
+tuned_rq3,forecast,timexer,A cross-channel,5 % history,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,0.08802215346798709,0.18242931866658818,0.25141027795217796,0.3125,1
+tuned_rq3,forecast,timexer,A cross-channel,10 % history,identity: random - naive,tAir,5,6.188020801544189,-0.03869924545288086,-0.618910067657864,1.727193917142312,0.3760999587826521,0.625,3
+tuned_rq3,forecast,timexer,A cross-channel,10 % history,identity: random - naive,vpAir,5,10.383715438842774,0.00025653839111292596,0.003231458570249618,0.22811727148427377,0.9705116241421974,0.8125,2
+tuned_rq3,forecast,timexer,A cross-channel,10 % history,identity: random - naive,co2Air,5,16.606818008422852,-0.016660308837890624,-0.10016609016704511,0.7246336342193127,0.7206632058053926,0.8125,3
+tuned_rq3,forecast,timexer,A cross-channel,10 % history,identity: random - naive,mean of 3,5,,,-0.2386148997515532,0.515766014768219,0.26831143326838536,0.3125,4
+tuned_rq3,forecast,timexer,A cross-channel,10 % history,content: CGO-RDF2Vec - shuffled,tAir,5,6.138660717010498,0.013775062561035157,0.22569005456876154,0.3417187715025513,0.14061939476123325,0.3125,2
+tuned_rq3,forecast,timexer,A cross-channel,10 % history,content: CGO-RDF2Vec - shuffled,vpAir,5,10.375142478942871,0.012767982482910157,0.12279251250108345,0.20713769531575774,0.17513094677487742,0.1875,1
+tuned_rq3,forecast,timexer,A cross-channel,10 % history,content: CGO-RDF2Vec - shuffled,co2Air,5,16.612490081787108,0.003924179077148438,0.023554110384815696,0.37313812360403614,0.8693884139293785,1.0,2
+tuned_rq3,forecast,timexer,A cross-channel,10 % history,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,0.12401222581822025,0.20355834147326712,0.16600622179906435,0.1875,1
+tuned_rq3,forecast,timexer,A cross-channel,10 % history,CGO-RDF2Vec - random,tAir,5,6.149321556091309,0.0031142234802246094,0.05014617329494734,0.1582556662481362,0.42866618673121804,0.625,2
+tuned_rq3,forecast,timexer,A cross-channel,10 % history,CGO-RDF2Vec - random,vpAir,5,10.383971977233887,0.003938484191895242,0.03782663155660037,0.0623522336033582,0.16739661965860947,0.125,1
+tuned_rq3,forecast,timexer,A cross-channel,10 % history,CGO-RDF2Vec - random,co2Air,5,16.59015769958496,0.026256561279296875,0.15831387373035385,0.15891139314235686,0.05053743025412206,0.0625,0
+tuned_rq3,forecast,timexer,A cross-channel,10 % history,CGO-RDF2Vec - random,mean of 3,5,,,0.08209555952730052,0.09017030837487695,0.06481519902784535,0.0625,0
+tuned_rq3,forecast,timexer,A cross-channel,10 % history,content: CGO-OWL2Vec* - shuffled,tAir,5,6.138660717010498,0.00996694564819336,0.16270431104700006,0.7634618926648683,0.5858745986868025,0.8125,2
+tuned_rq3,forecast,timexer,A cross-channel,10 % history,content: CGO-OWL2Vec* - shuffled,vpAir,5,10.375142478942871,0.013388252258299715,0.1286096761762511,0.3300850850499386,0.3402115691482789,0.4375,2
+tuned_rq3,forecast,timexer,A cross-channel,10 % history,content: CGO-OWL2Vec* - shuffled,co2Air,5,16.612490081787108,0.012570571899414063,0.076558611135881,0.38295606978819186,0.6084335716800201,0.4375,1
+tuned_rq3,forecast,timexer,A cross-channel,10 % history,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,0.12262419945304406,0.4741318623301921,0.5124203526179839,0.4375,2
+tuned_rq3,forecast,timexer,A cross-channel,33 % history,identity: random - naive,tAir,5,6.426321315765381,0.0816995620727539,1.2184531183317735,5.250203226902568,0.5544386835579248,1.0,3
+tuned_rq3,forecast,timexer,A cross-channel,33 % history,identity: random - naive,vpAir,5,10.500250434875488,-0.022090911865233664,-0.20867923986639556,1.4988689545015694,0.7187725448717074,0.8125,3
+tuned_rq3,forecast,timexer,A cross-channel,33 % history,identity: random - naive,co2Air,5,16.50702781677246,-0.21742401123046876,-1.3232325072956945,0.9089784734665315,0.0155811986548505,0.0625,5
+tuned_rq3,forecast,timexer,A cross-channel,33 % history,identity: random - naive,mean of 3,5,,,-0.10448620961010553,1.899000952453771,0.8859801605062153,0.8125,3
+tuned_rq3,forecast,timexer,A cross-channel,33 % history,content: CGO-RDF2Vec - shuffled,tAir,5,6.4763102531433105,-0.0144622802734375,-0.20802600377225572,1.0006908184028862,0.594750361562127,0.625,4
+tuned_rq3,forecast,timexer,A cross-channel,33 % history,content: CGO-RDF2Vec - shuffled,vpAir,5,10.47668228149414,0.005144882202148438,0.045724359873278296,0.49418367279847797,0.8099358036038189,1.0,2
+tuned_rq3,forecast,timexer,A cross-channel,33 % history,content: CGO-RDF2Vec - shuffled,co2Air,5,16.28372573852539,-0.005157852172851918,-0.03364146908679021,0.6211526357172394,0.8877494662516809,0.8125,3
+tuned_rq3,forecast,timexer,A cross-channel,33 % history,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,-0.06531437099525587,0.38651819813212823,0.6633802325420998,0.8125,3
+tuned_rq3,forecast,timexer,A cross-channel,33 % history,CGO-RDF2Vec - random,tAir,5,6.508020877838135,-0.04617290496826172,-0.6517932732706367,1.5307795258680739,0.302606068365027,0.3125,4
+tuned_rq3,forecast,timexer,A cross-channel,33 % history,CGO-RDF2Vec - random,vpAir,5,10.478159523010254,0.0036676406860344456,0.03657713055934879,0.2602757660533766,0.7162900605257383,0.625,1
+tuned_rq3,forecast,timexer,A cross-channel,33 % history,CGO-RDF2Vec - random,co2Air,5,16.289603805541994,-0.01103591918945348,-0.06741636750073562,0.14100524574565088,0.255052937358965,0.1875,4
+tuned_rq3,forecast,timexer,A cross-channel,33 % history,CGO-RDF2Vec - random,mean of 3,5,,,-0.22754417007067454,0.5088266965669259,0.2822122447960849,0.3125,4
+tuned_rq3,forecast,timexer,A cross-channel,33 % history,content: CGO-OWL2Vec* - shuffled,tAir,5,6.4763102531433105,-0.049372100830078126,-0.7195610222099008,1.6227865554753547,0.2857198826756303,0.3125,4
+tuned_rq3,forecast,timexer,A cross-channel,33 % history,content: CGO-OWL2Vec* - shuffled,vpAir,5,10.47668228149414,-0.0015422821044918321,-0.013622768604727687,0.6643771934827237,0.9573314455859774,1.0,3
+tuned_rq3,forecast,timexer,A cross-channel,33 % history,content: CGO-OWL2Vec* - shuffled,co2Air,5,16.28372573852539,0.027225685119628907,0.1632927090254747,0.9618626473092423,0.6619498644544823,0.8125,2
+tuned_rq3,forecast,timexer,A cross-channel,33 % history,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,-0.18996369392971788,0.9138352602343821,0.5947626159402815,0.8125,3
+tuned_rq3,forecast,itransformer,A cross-channel,100 % history,identity: random - naive,tAir,5,6.418784332275391,-0.10445632934570312,-1.643419411889208,5.359887741776531,0.4425669524671155,0.625,3
+tuned_rq3,forecast,itransformer,A cross-channel,100 % history,identity: random - naive,vpAir,5,10.651589012145996,-0.36429176330566404,-3.408907077648352,2.5561794874563635,0.020787136849804662,0.0625,5
+tuned_rq3,forecast,itransformer,A cross-channel,100 % history,identity: random - naive,co2Air,5,17.00886459350586,-0.9929624557495125,-5.795866654218505,3.7826971581821143,0.013115302384980376,0.0625,5
+tuned_rq3,forecast,itransformer,A cross-channel,100 % history,identity: random - naive,mean of 3,5,,,-3.616064381252022,3.7016105903246546,0.05341121287192778,0.0625,5
+tuned_rq3,forecast,itransformer,A cross-channel,100 % history,content: CGO-RDF2Vec - shuffled,tAir,5,6.200685977935791,0.04653453826904297,0.7369996246713766,5.602308024509607,0.7334191799657837,0.625,2
+tuned_rq3,forecast,itransformer,A cross-channel,100 % history,content: CGO-RDF2Vec - shuffled,vpAir,5,10.33806095123291,-0.06077117919921946,-0.5874286627349791,1.8806878729997327,0.4347499573123442,0.4375,3
+tuned_rq3,forecast,itransformer,A cross-channel,100 % history,content: CGO-RDF2Vec - shuffled,co2Air,5,16.0697265625,-0.19073696136474574,-1.177067783892491,2.101450607308584,0.19488725268280296,0.3125,4
+tuned_rq3,forecast,itransformer,A cross-channel,100 % history,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,-0.3424989406520312,2.2484114465114424,0.6940904493963574,0.625,3
+tuned_rq3,forecast,itransformer,A cross-channel,100 % history,CGO-RDF2Vec - random,tAir,5,6.314328002929687,-0.06710748672485352,-0.8658924572513078,8.713542584697828,0.7962892654055697,0.8125,3
+tuned_rq3,forecast,itransformer,A cross-channel,100 % history,CGO-RDF2Vec - random,vpAir,5,10.287297248840332,-0.010007476806641335,-0.06964649552132744,2.8274517861182047,0.9487573543796995,1.0,3
+tuned_rq3,forecast,itransformer,A cross-channel,100 % history,CGO-RDF2Vec - random,co2Air,5,16.01590213775635,-0.13691253662109268,-0.8182004370872409,3.4297236609430923,0.5439596905263748,0.625,3
+tuned_rq3,forecast,itransformer,A cross-channel,100 % history,CGO-RDF2Vec - random,mean of 3,5,,,-0.5845797966199588,4.560282984446379,0.7398847807271595,0.8125,3
+tuned_rq3,forecast,itransformer,A cross-channel,100 % history,content: CGO-OWL2Vec* - shuffled,tAir,5,6.200685977935791,0.00396261215209961,0.06728884704773849,0.743231517682783,0.8139160323929734,1.0,3
+tuned_rq3,forecast,itransformer,A cross-channel,100 % history,content: CGO-OWL2Vec* - shuffled,vpAir,5,10.33806095123291,-0.06139392852783274,-0.5943637496349023,2.184571374853353,0.4920528728286958,0.4375,4
+tuned_rq3,forecast,itransformer,A cross-channel,100 % history,content: CGO-OWL2Vec* - shuffled,co2Air,5,16.0697265625,-0.1336536407470703,-0.8110405440606836,3.4674387752720834,0.5514759875283456,0.625,3
+tuned_rq3,forecast,itransformer,A cross-channel,100 % history,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,-0.4460384822159491,1.8055306098190498,0.530469058578299,0.4375,4
+tuned_rq3,forecast,timexer,A cross-channel,100 % history,identity: random - naive,tAir,5,6.121495151519776,-0.08885736465454101,-1.3991441409624614,3.6839697377296945,0.3511463998194354,0.3125,3
+tuned_rq3,forecast,timexer,A cross-channel,100 % history,identity: random - naive,vpAir,5,10.183843421936036,-0.10198249816894708,-0.9985953393601263,1.133429903319336,0.0707376092667947,0.125,4
+tuned_rq3,forecast,timexer,A cross-channel,100 % history,identity: random - naive,co2Air,5,16.288239669799804,-0.7423297882080082,-4.550912065349059,1.2722757892029521,0.000577200930361792,0.0625,5
+tuned_rq3,forecast,timexer,A cross-channel,100 % history,identity: random - naive,mean of 3,5,,,-2.3162171818905493,1.0451330028426178,0.003539285814602585,0.0625,5
+tuned_rq3,forecast,timexer,A cross-channel,100 % history,content: CGO-RDF2Vec - shuffled,tAir,5,6.011110115051269,-0.03319559097290039,-0.5638852676852603,2.641208201208614,0.5852310169743545,0.625,3
+tuned_rq3,forecast,timexer,A cross-channel,100 % history,content: CGO-RDF2Vec - shuffled,vpAir,5,10.067901611328125,0.0013202667236331678,0.012130429524996812,1.063574370462021,0.9762552305378572,1.0,2
+tuned_rq3,forecast,timexer,A cross-channel,100 % history,content: CGO-RDF2Vec - shuffled,co2Air,5,15.688780403137207,-0.07388629913330078,-0.4548042105810217,1.7301078889625825,0.5059193843800605,0.625,3
+tuned_rq3,forecast,timexer,A cross-channel,100 % history,content: CGO-RDF2Vec - shuffled,mean of 3,5,,,-0.3355196829137618,0.9597471775872878,0.38669953063818174,0.625,3
+tuned_rq3,forecast,timexer,A cross-channel,100 % history,CGO-RDF2Vec - random,tAir,5,6.0326377868652346,-0.054723262786865234,-0.9022665063511113,3.154119919099699,0.47152111107909866,0.625,3
+tuned_rq3,forecast,timexer,A cross-channel,100 % history,CGO-RDF2Vec - random,vpAir,5,10.08186092376709,-0.012639045715330966,-0.12423857644635636,1.0746031667160716,0.7642860640978553,1.0,2
+tuned_rq3,forecast,timexer,A cross-channel,100 % history,CGO-RDF2Vec - random,co2Air,5,15.545909881591797,0.06898422241210973,0.44487670113700944,0.487338051836908,0.06435349163333458,0.125,1
+tuned_rq3,forecast,timexer,A cross-channel,100 % history,CGO-RDF2Vec - random,mean of 3,5,,,-0.19387612722015274,0.94445265061417,0.5991998284138313,1.0,2
+tuned_rq3,forecast,timexer,A cross-channel,100 % history,content: CGO-OWL2Vec* - shuffled,tAir,5,6.011110115051269,0.04465141296386719,0.7309143933520981,5.439225688812257,0.728008237333423,1.0,2
+tuned_rq3,forecast,timexer,A cross-channel,100 % history,content: CGO-OWL2Vec* - shuffled,vpAir,5,10.067901611328125,-0.00882263183593679,-0.08993208674796893,0.9540618015168146,0.8064658393217811,0.8125,3
+tuned_rq3,forecast,timexer,A cross-channel,100 % history,content: CGO-OWL2Vec* - shuffled,co2Air,5,15.688780403137207,-0.08586559295654332,-0.5380013722745194,1.1300004364359948,0.2567348528146266,0.3125,4
+tuned_rq3,forecast,timexer,A cross-channel,100 % history,content: CGO-OWL2Vec* - shuffled,mean of 3,5,,,0.03432697810986991,1.6423462661294899,0.9565072699571303,1.0,2
+tuned_rq1_yield,yield,dlinear,B channel-independent,4 held-out sites pooled,identity: random - naive,rrmse,20,11.161106491088868,0.07500476837158239,0.793374447122184,2.3922175327227,0.49599021710601027,0.47490501403808594,9
+tuned_rq1_yield,yield,dlinear,B channel-independent,4 held-out sites pooled,content: CGO-RDF2Vec - shuffled,rrmse,20,11.023700189590453,0.17562503814697292,1.8069230104288028,2.6653450630427575,0.17211682467197456,0.069580078125,6
+tuned_rq1_yield,yield,dlinear,B channel-independent,4 held-out sites pooled,CGO-RDF2Vec - random,rrmse,20,11.236111259460449,-0.0367860317230229,-0.3030590095772189,1.9347183762658817,0.746605486382103,0.7011814117431641,10
+tuned_rq1_yield,yield,dlinear,B channel-independent,4 held-out sites pooled,content: CGO-OWL2Vec* - shuffled,rrmse,20,11.023700189590453,0.055017137527466356,0.6381388062603645,2.1001825659535958,0.5323866393128646,0.7285060882568359,9
+tuned_rq1_yield,yield,dlinear,B channel-independent,4 held-out sites pooled,content: CGO-both - shuffled,rrmse,20,11.023700189590453,0.05492472648620659,0.6927802212840704,2.821832898738827,0.613279597141544,0.8694877624511719,12
+tuned_rq1_yield,yield,gru,C absorbable,4 held-out sites pooled,identity: random - naive,rrmse,20,12.104584622383118,1.343253231048584,17.187201022765937,43.86087354739275,0.42229170157496626,0.5958194732666016,11
+tuned_rq1_yield,yield,gru,C absorbable,4 held-out sites pooled,content: CGO-RDF2Vec - shuffled,rrmse,20,11.32666642665863,1.3150032758712773,13.228292382034756,24.942941562258603,0.2808424701902598,0.5458755493164062,10
+tuned_rq1_yield,yield,gru,C absorbable,4 held-out sites pooled,CGO-RDF2Vec - random,rrmse,20,13.447837853431702,-0.8061681509017941,-0.939241666269632,5.0261668125973715,0.7000568623686507,0.40909767150878906,12
+tuned_rq1_yield,yield,gru,C absorbable,4 held-out sites pooled,content: CGO-OWL2Vec* - shuffled,rrmse,20,11.32666642665863,0.17256360054016123,1.7375983903106238,3.688973659740812,0.3365876328945873,0.6476554870605469,8
+tuned_rq1_yield,yield,gru,C absorbable,4 held-out sites pooled,content: CGO-both - shuffled,rrmse,20,11.32666642665863,0.008599376678466797,0.7040971661490932,4.466909397078796,0.7450752316058734,0.4523754119873047,8
+tuned_rq1_yield,yield,itransformer,A cross-channel,4 held-out sites pooled,identity: random - naive,rrmse,20,14.1264319896698,-1.0275989055633545,-4.492456038463137,4.791100049754527,0.06451005505526351,0.058258056640625,15
+tuned_rq1_yield,yield,itransformer,A cross-channel,4 held-out sites pooled,content: CGO-RDF2Vec - shuffled,rrmse,20,13.100605773925782,0.456557059288025,3.315205102127986,3.7633488798039583,0.08086827303361863,0.20244979858398438,7
+tuned_rq1_yield,yield,itransformer,A cross-channel,4 held-out sites pooled,CGO-RDF2Vec - random,rrmse,20,13.098833084106445,0.45832974910736113,2.56205544571696,5.6454809139431825,0.35410788026256185,0.5958194732666016,8
+tuned_rq1_yield,yield,itransformer,A cross-channel,4 held-out sites pooled,content: CGO-OWL2Vec* - shuffled,rrmse,20,13.100605773925782,0.16824033260345442,2.553942489637147,5.413252414024277,0.33581807263073166,0.3117942810058594,7
+tuned_rq1_yield,yield,itransformer,A cross-channel,4 held-out sites pooled,content: CGO-both - shuffled,rrmse,20,13.100605773925782,0.32688157558441155,3.0919956400779327,5.3782615241764855,0.24364260706574128,0.2942523956298828,8
+tuned_rq1_yield,yield,linear,C absorbable,4 held-out sites pooled,identity: random - naive,rrmse,20,11.842802238464355,-0.1602557659149168,-0.876898680152174,4.579437236979042,0.6930495061504726,0.26109886169433594,7
+tuned_rq1_yield,yield,linear,C absorbable,4 held-out sites pooled,content: CGO-RDF2Vec - shuffled,rrmse,20,11.640264844894409,0.07099976539611816,1.207067886316981,4.945980940380668,0.6153730026320304,0.8694877624511719,10
+tuned_rq1_yield,yield,linear,C absorbable,4 held-out sites pooled,CGO-RDF2Vec - random,rrmse,20,11.682546472549438,0.028718137741088688,1.074738798236328,6.200844112609873,0.7207840389335068,0.4523754119873047,12
+tuned_rq1_yield,yield,linear,C absorbable,4 held-out sites pooled,content: CGO-OWL2Vec* - shuffled,rrmse,20,11.640264844894409,-0.019136714935302467,0.5475956032516232,5.847747699207121,0.8466948923500643,0.9854354858398438,9
+tuned_rq1_yield,yield,linear,C absorbable,4 held-out sites pooled,content: CGO-both - shuffled,rrmse,20,11.640264844894409,-0.08191857337951616,-0.274287444673027,4.194101587920635,0.8925653837143808,0.21616744995117188,12
+tuned_rq1_yield,yield,patchtst,B channel-independent,4 held-out sites pooled,identity: random - naive,rrmse,20,13.05968418121338,-0.19822711944580088,-1.2270338740081477,2.6033703780372344,0.3362872496725247,0.5216732025146484,11
+tuned_rq1_yield,yield,patchtst,B channel-independent,4 held-out sites pooled,content: CGO-RDF2Vec - shuffled,rrmse,20,13.129253053665161,-0.2681288719177249,-1.573408318951557,2.7918361952450974,0.25272863764293313,0.15364646911621094,13
+tuned_rq1_yield,yield,patchtst,B channel-independent,4 held-out sites pooled,CGO-RDF2Vec - random,rrmse,20,12.861457061767577,-0.0003328800201417792,-0.004918727434016756,0.9479360159363108,0.9914480085922431,0.4523754119873047,11
+tuned_rq1_yield,yield,patchtst,B channel-independent,4 held-out sites pooled,content: CGO-OWL2Vec* - shuffled,rrmse,20,13.129253053665161,0.011925411224365324,-0.08284896393559923,1.5210478194155632,0.910431030950757,0.34881019592285156,13
+tuned_rq1_yield,yield,patchtst,B channel-independent,4 held-out sites pooled,content: CGO-both - shuffled,rrmse,20,13.129253053665161,-0.22141623497009277,-1.3242574705218288,2.663084155586816,0.3110381393377285,0.47490501403808594,10
+tuned_rq1_yield,yield,timexer,A cross-channel,4 held-out sites pooled,identity: random - naive,rrmse,20,12.806304216384888,0.33624210357666034,2.462598585443307,4.526089162202178,0.2689449217605639,0.9272785186767578,12
+tuned_rq1_yield,yield,timexer,A cross-channel,4 held-out sites pooled,content: CGO-RDF2Vec - shuffled,rrmse,20,13.126437091827393,-0.6186666011810301,-3.628570789695888,3.6083208932517827,0.048850502693776554,0.04844093322753906,14
+tuned_rq1_yield,yield,timexer,A cross-channel,4 held-out sites pooled,CGO-RDF2Vec - random,rrmse,20,13.142546319961548,-0.6347758293151857,-3.9290100397903025,3.4208270423928693,0.026585433863155355,0.04405403137207031,13
+tuned_rq1_yield,yield,timexer,A cross-channel,4 held-out sites pooled,content: CGO-OWL2Vec* - shuffled,rrmse,20,13.126437091827393,-0.2652290344238276,-1.8302982239040637,2.575610791164949,0.1533281578363372,0.20244979858398438,11
+tuned_rq1_yield,yield,timexer,A cross-channel,4 held-out sites pooled,content: CGO-both - shuffled,rrmse,20,13.126437091827393,-0.3070624828338622,-1.924438357253059,2.8921590643742143,0.17979639109031012,0.20244979858398438,12

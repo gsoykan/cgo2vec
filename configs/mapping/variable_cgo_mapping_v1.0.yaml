@@ -1,0 +1,259 @@
+# CGO <-> GreenLight variable mapping, v1.0
+#
+# ⚠️ DRAFT — every IRI below needs review by a CGO-literate reader.
+#
+# Each GreenLight variable maps to CGO concepts in named *roles*. v1.0 has exactly the
+# content of v0.3; only the role names change, to the ones src/data/components/mapping.py
+# uses for the role axis of `concept_ids`, in this order:
+#
+#   Prop   the Observed Property, the main entity        (was `observed_property`)
+#   FoI1   the first Feature of Interest                  (was `feature_of_interest`)
+#   FoI2   a second Feature of Interest, optional         (was `qualifier`, v0.3)
+#
+# e.g. tAir -> (Prop cgo:Temperature, FoI1 cgo:GreenhouseAir), unit om:degreeCelsius.
+# A null role becomes -1, which the lookup maps to a zero vector. Under `sum` pooling the
+# role order does not matter; under `concat` each role has its own projection block, so
+# `FoI2` is projected by a weight block that only the three FoI2 channels use.
+#
+# `FoI2` is set on three channels and breaks the ties v0.1/v0.2 leave: (iGlob, dayRadSum),
+# (uLamp, uIntLamp) and (tSky, tSoOut) would otherwise receive byte-identical priors.
+# All three FoI2 classes already have an RDF2Vec vector; no new class or embedding is
+# needed. isDay / isDaySmooth stay unresolved: CGO has nothing for a derived day/night
+# flag.
+#
+# Open: tSoOut has no FoI1 and its only feature of interest, cgo:Ground, sits in FoI2 as in
+# v0.3. Under `concat` this routes Ground through the FoI2 block; moving it to FoI1 is the
+# alternative.
+#
+# Later role additions are versioned v1.1, v1.2, ... v0.1 - v0.3 keep the old key names and
+# remain readable: mapping.py aliases them to the roles above.
+#
+# `status` records how good the mapping is, per the coverage analysis in
+# paper/report-1/main.tex:
+#   direct      — the CGO term means exactly this
+#   approximate — nearest available CGO term; documented compromise
+#   gap         — CGO has no adequate counterpart; left null on purpose
+#
+# `units` are taken from the CSV's unit header row / the model-struct log, so they can
+# be checked against the ontology's om: unit independently of the concept mapping.
+#
+# Scope: the 23 channels of GT_BASE and SENSOR_CORE, plus the 5 crop-model states of
+# GT_BASE_CROP and the yield target, all defined in src/data/components/channels.py.
+#
+# This file is authored by hand, not generated: it records ontology judgement calls.
+# src/data/components/mapping.py validates every IRI against the Stage A registry, so
+# a wrong term fails loudly, but no tool can invent the right one.
+
+version: v1.0
+namespace: https://www.tno.nl/agrifood/ontology/common-greenhouse-ontology#
+
+variables:
+  # ── Indoor climate: the forecast targets ────────────────────────────────────
+  tAir:
+    Prop: cgo:Temperature
+    FoI1: cgo:GreenhouseAir
+    unit: "°C"
+    status: direct
+    note: The main compartment air, below the screens.
+  vpAir:
+    Prop: cgo:AbsoluteHumidity
+    FoI1: cgo:GreenhouseAir
+    unit: Pa
+    status: approximate
+    note: >
+      CGO has no vapour-pressure property; AbsoluteHumidity is the nearest.
+      A dedicated VapourPressure property is a candidate extension.
+  co2Air:
+    Prop: cgo:CO2
+    FoI1: cgo:GreenhouseAir
+    unit: mg m**-3
+    status: direct
+    note: CGO documents CO2 in ppm, so a unit conversion is needed downstream.
+
+  # ── Outdoor weather ────────────────────────────────────────────────────────
+  iGlob:
+    Prop: cgo:Radiation
+    FoI1: cgo:WeatherCircumstance
+    FoI2: cgo:Sunlight
+    unit: W m**-2
+    status: direct
+    FoI2_note: Instantaneous solar radiation; separates it from dayRadSum, the daily sum.
+  tOut:
+    Prop: cgo:Temperature
+    FoI1: cgo:Air
+    unit: "°C"
+    status: direct
+    note: cgo:Air is the generic (outdoor) air, as distinct from cgo:GreenhouseAir.
+  vpOut:
+    Prop: cgo:AbsoluteHumidity
+    FoI1: cgo:Air
+    unit: Pa
+    status: approximate
+    note: Same vapour-pressure gap as vpAir.
+  co2Out:
+    Prop: cgo:CO2
+    FoI1: cgo:Air
+    unit: mg m**-3
+    status: approximate
+  wind:
+    Prop: cgo:Wind
+    FoI1: cgo:WeatherCircumstance
+    unit: m s**-1
+    status: approximate
+    note: cgo:Wind is itself a WeatherCircumstance rather than a wind-speed property.
+  tSky:
+    Prop: cgo:Temperature
+    FoI1: null
+    unit: "°C"
+    status: gap
+    note: CGO has no Sky feature of interest. Candidate extension cgo:Sky.
+  tSoOut:
+    Prop: cgo:Temperature
+    FoI1: null
+    FoI2: cgo:Ground
+    unit: "°C"
+    status: gap
+    FoI2_note: Outdoor soil temperature; cgo:Ground is the nearest body. Separates it from tSky.
+    note: >
+      No soil *body* feature of interest; cgo:SoilType is a type, not a thing that can
+      be observed. Candidate extension cgo:SoilLayer.
+
+  # ── Derived weather / site ─────────────────────────────────────────────────
+  dayRadSum:
+    Prop: cgo:Radiation
+    FoI1: cgo:WeatherCircumstance
+    unit: MJ m**-2
+    status: approximate
+    note: A daily radiation sum, not an instantaneous observation.
+  hElevation:
+    Prop: cgo:Altitude
+    FoI1: cgo:Greenhouse
+    unit: m
+    status: direct
+    note: Site altitude; static per location.
+  isDay:
+    Prop: null
+    FoI1: null
+    unit: "-"
+    status: gap
+    note: Derived day/night indicator, not an observation.
+  isDaySmooth:
+    Prop: null
+    FoI1: null
+    unit: "-"
+    status: gap
+    note: Smoothed day/night indicator, not an observation.
+  rParGhSun:
+    Prop: cgo:Radiation
+    FoI1: cgo:GreenhouseAir
+    unit: W m**-2
+    status: approximate
+    note: Solar PAR above the canopy, inside the greenhouse.
+
+  # ── Heating ────────────────────────────────────────────────────────────────
+  tPipe:
+    Prop: cgo:Temperature
+    FoI1: cgo:HeatingPipe
+    unit: "°C"
+    status: direct
+  tGroPipe:
+    Prop: cgo:Temperature
+    FoI1: cgo:HeatingPipe
+    unit: "°C"
+    status: approximate
+    note: >
+      The grow-pipe circuit; shares HeatingPipe with tPipe, so the two are
+      indistinguishable to the prior until CGO gains a grow-pipe subclass or the
+      mapping uses two individuals.
+
+  # ── Controls: actuations rather than observations ───────────────────────────
+  # The paper notes these should be modelled as sosa:Actuation. Until that is decided,
+  # each maps to the equipment being actuated, which is the informative half anyway.
+  uShScr:
+    Prop: null
+    FoI1: cgo:ShadeScreen
+    unit: "-"
+    status: approximate
+    note: Shading-screen closure. CGO also has ShadingCurtain and ShadingNet.
+  uBlScr:
+    Prop: null
+    FoI1: cgo:BlackoutCurtain
+    unit: "-"
+    status: approximate
+    note: Blackout-screen closure. Distinct from ThermalScreen / EnergyScreen in CGO.
+  uRoof:
+    Prop: null
+    FoI1: cgo:VentilationWindow
+    unit: "-"
+    status: approximate
+    note: Roof-vent aperture.
+  uLamp:
+    Prop: null
+    FoI1: cgo:LightingSystem
+    unit: "-"
+    status: approximate
+    note: Toplight switch; the reference setting uses HPS or LED per run.
+  uIntLamp:
+    Prop: null
+    FoI1: cgo:LightingSystem
+    FoI2: cgo:Canopy
+    unit: "-"
+    status: approximate
+    FoI2_note: Interlighting hangs inside the canopy; separates it from the toplight uLamp.
+    note: Interlight switch; shares cgo:LightingSystem with uLamp.
+  uExtCo2:
+    Prop: null
+    FoI1: cgo:CO2EnrichmentSystem
+    unit: "-"
+    status: approximate
+    note: External CO2 dosing rate.
+
+  # ── Crop model: the plant side of CGO ──────────────────────────────────────
+  # Dry-matter pools. The feature of interest is the plant part; the observed property is
+  # the quantity being accumulated. CGO models biomass as a class rather than a property,
+  # so this reuses the observation pattern the way the climate entries do.
+  cLeaf:
+    Prop: cgo:Biomass
+    FoI1: cgo:Leaf
+    unit: mg{CH2O} m**-2
+    status: direct
+  cStem:
+    Prop: cgo:Biomass
+    FoI1: cgo:Stem
+    unit: mg{CH2O} m**-2
+    status: direct
+  cFruit:
+    Prop: cgo:Biomass
+    FoI1: cgo:Fruit
+    unit: mg{CH2O} m**-2
+    status: direct
+  cBuf:
+    Prop: cgo:Sugar
+    FoI1: cgo:Canopy
+    unit: mg{CH2O} m**-2
+    status: approximate
+    note: >
+      The carbohydrate buffer that assimilates flow through before being partitioned. CGO
+      has no reserve or storage pool, so Sugar on the Canopy is the nearest available pair.
+      A dedicated cgo:CarbohydrateBuffer is a candidate extension.
+  tCanSum:
+    Prop: cgo:Temperature
+    FoI1: cgo:Canopy
+    unit: degC day
+    status: approximate
+    note: >
+      The canopy temperature sum that drives development. A running sum rather than an
+      instantaneous observation, the same compromise as dayRadSum.
+
+  # ── The yield target ───────────────────────────────────────────────────────
+  mcFruitHar:
+    Prop: cgo:Harvest
+    FoI1: cgo:Fruit
+    unit: mg{CH2O} m**-2 s**-1
+    status: approximate
+    note: >
+      The fruit harvest rate, i.e. the yield task's target. Harvest is a process class in
+      CGO rather than an observed property, so this stretches the observation pattern
+      further than any other entry. The channel is target-only and never reaches the model
+      as an input, so it receives no prior; the entry is here to document the judgement and
+      to keep the mapping a complete description of the variables in play.

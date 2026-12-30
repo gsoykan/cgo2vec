@@ -1,0 +1,18 @@
+# @package _global_
+
+# Ontology-naive linear floor.
+#   uv run python src/train.py experiment=ams_linear_naive
+#
+# Pairs with ams_linear_cgo, which differs only in the model line below.
+
+defaults:
+  - base/ams_short
+  - override /model: linear_forecaster
+
+task_name: "lin_naive"
+
+model:
+  net:
+    # Interpolated so the window size can never drift from the data config.
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}

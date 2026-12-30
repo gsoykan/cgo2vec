@@ -1,0 +1,57 @@
+# PatchTST imputation - the reference implementation from the TimeSeriesLibrary
+# submodule, wrapped by TSLibImputer.
+#
+# The diagnostic arm, not the headline. PatchTST is channel independent: it folds the
+# variate axis into the batch and shares every weight, so it has no channel identity of
+# its own and the prior is its only source of one. That makes it the sharpest measure of
+# what identity alone buys - but it also means it cannot read the other channels at all,
+# so under whole-channel missingness it can do no better than recall the channel's
+# typical shape, and it will not beat a cross-channel ridge. Read it as an ablation.
+#
+# This config is the **ontology-naive** variant (conditioner: null).
+#
+# Requires: git submodule update --init --recursive
+#           uv sync --extra tslib
+
+_target_: src.models.imputation_module.ImputationModule
+
+net:
+  _target_: src.models.components.tslib_backbone.TSLibImputer
+  model_name: PatchTST
+
+  num_channels: 18 # data.channels=sensor_core
+  lookback: 192 # must match data.lookback; the reconstruction is this wide
+  horizon: 1 # accepted and ignored: their pred_len is 0 for this task
+  n_time_features: 4
+
+  # Passed to their constructor.
+  model_kwargs:
+    patch_len: 16
+    stride: 8
+
+  # Their architecture knobs, passed through to configs.
+  d_model: 64
+  n_heads: 4
+  e_layers: 2
+  d_ff: 128
+  factor: 1
+  dropout: 0.1
+  activation: gelu
+
+  # null = ontology-naive baseline.
+  conditioner: null
+
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 0.0005
+  weight_decay: 0.01
+
+scheduler:
+  _target_: torch.optim.lr_scheduler.ReduceLROnPlateau
+  _partial_: true
+  mode: min
+  factor: 0.5
+  patience: 5
+
+compile: false

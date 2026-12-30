@@ -1,0 +1,69 @@
+# Stage B config — official pyRDF2Vec (predict-idlab), py3.10 sidecar.
+# Instantiated via hydra.utils.instantiate(cfg.embeddings).
+
+_target_: src.embeddings.rdf2vec.RDF2VecRunner
+
+# Pinned sidecar virtualenv (see envs/pyrdf2vec/README.md). The worker script is
+# resolved as <sidecar_venv>/../worker.py.
+sidecar_venv: ${paths.root_dir}/envs/pyrdf2vec/.venv
+
+# Inputs: the raw CGO Turtle (pyRDF2Vec's KG reads it directly) + Stage A registry.
+ontology_path: ${paths.data_dir}/cgo/cgo.ttl
+registry_path: ${paths.data_dir}/artifacts/ontology/${version}/entities.parquet
+namespace: "https://www.tno.nl/agrifood/ontology/common-greenhouse-ontology#"
+
+# Imported ontologies merged into the graph before walking (see
+# SidecarRunner._prepare). CGO declares seven owl:imports but nothing resolves
+# them, so 81 of the 105 externally referenced IRIs arrive as bare dead ends and a
+# walk that reaches one stops there. Merging these three gives those terms their
+# own structure. Measured on CGO v2.4: the mean cosine between the 22 channel
+# priors falls 0.657 -> 0.599, the effective rank rises 6.2 -> 7.1, and
+# cgo:Temperature separates from cgo:AbsoluteHumidity (0.959 -> 0.756), because
+# sosa:ActuatableProperty finally has a definition to distinguish them by.
+#
+# The declared imports also include OM, time and dash. OM and time are left out:
+# 28k triples of unit vocabulary that we never reach (the mapping's unit leg is
+# not embedded) and that cost a little on every metric. dash is SHACL validation
+# shapes, not domain concepts.
+#
+# Populate with:  uv run python scripts/get_cgo.py
+# Set to [] to reproduce the runs made before this was added, including Report 2.
+imports:
+  - ${paths.data_dir}/cgo/imports/sosa.ttl
+  - ${paths.data_dir}/cgo/imports/ssn.ttl
+  - ${paths.data_dir}/cgo/imports/dul.owl
+
+# Output.
+output_dir: ${paths.data_dir}/artifacts/embeddings/rdf2vec/${version}
+version: ${version}
+
+# pyRDF2Vec RandomWalker + Word2Vec params (from the feasibility spike).
+params:
+  max_depth: 4
+  max_walks: 200
+  vector_size: 100
+  window: 5
+  sg: 1
+  epochs: 20
+  seed: ${seed}
+
+  # Predicates dropped from the graph before walking (pyRDF2Vec KG.skip_predicates).
+  #
+  # Empty on purpose, and measured twice.
+  #
+  # The idea was that RDF2Vec treats a literal as one opaque token, and that only 15 of
+  # CGO's 1738 distinct label/comment strings are shared by two entities, so those edges
+  # cannot make two entities similar and only burn the walk budget. That reasoning was
+  # wrong about how the tokens are used: pyRDF2Vec md5-hashes every non-root entity
+  # position, so a label reached through a neighbour acts as a second identifier for the
+  # entity it belongs to. 81% of the walks lost to this filter are ones where the label
+  # sits at depth, in some other entity's walk, not the owner's own three-token one.
+  #
+  # On the CGO-only graph it hurt everything. With the imports merged the damage to the
+  # channel priors disappears (mean cosine 0.623 -> 0.622, inside the seed range), but
+  # subClassOf retrieval still degrades well beyond noise: Hits@10 -8.6 points against a
+  # seed-to-seed range of 1.3, MRR -0.020 against 0.006, structure gap -0.014 against
+  # 0.003. No metric favours the filter; one is firmly against it.
+  #
+  # Keep at [] unless a measurement says otherwise.
+  skip_predicates: []

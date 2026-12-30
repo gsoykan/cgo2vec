@@ -1,0 +1,35 @@
+# Frozen by scripts/hpo.py freeze: dlinear, trial 301 of 16, best mean over 2 seeds.
+model: dlinear
+trial: 301
+chosen_by: best mean over 2 seeds
+objective:
+  val/phys/rrmse_tAir: 8.524710655212402
+n_trials: 16
+seeds:
+  1: 8.524710655212402
+  2: 8.544099807739258
+mean: 8.53440523147583
+sd: 0.013710201233199784
+params:
+  lr: 0.009338000229587574
+  moving_avg: 13
+protocol:
+- data.split_strategy=chronological
+- data.train_limit=1
+- data.stride=12
+- data.val_limit=0.25
+- data.num_workers=6
+- data.pin_memory=true
+- data.persistent_workers=true
+- data.batch_size=128
+- model.optimizer.weight_decay=0.01
+- ++trainer.gradient_clip_val=0.5
+- callbacks.model_checkpoint=null
+- ++trainer.enable_checkpointing=false
+- test=false
+- model.scheduler={_target_:torch.optim.lr_scheduler.ReduceLROnPlateau,_partial_:true,mode:min,factor:0.5,patience:3}
+- trainer.max_epochs=50
+- callbacks.early_stopping.patience=15
+overrides:
+- model.optimizer.lr=0.009338
+- model.net.moving_avg=13

@@ -1,0 +1,87 @@
+# GreenLight yield prediction on Stage D simulation data.
+#
+# The task: from a week of climate, control and crop-state history, predict how much
+# fruit the crop will yield over the *following* week. That is the quantity a grower
+# actually forecasts, and it is what makes this a forecasting problem rather than an
+# algebraic one — see "Why a week" below.
+#
+# `mcFruitHar` is both an input (the past harvest over the lookback) and the target (its
+# mean over the horizon), as in the standard yield-forecasting setup. Instantiated via
+# hydra.utils.instantiate(cfg.data). Protocol and diagnosis: docs/yield-task.md.
+
+defaults:
+  - greenlight
+  - _self_
+
+task: yield
+
+# The eight sites whose simulated crop harvests to the end of the season (daily mean tAir
+# at or below 27 degC, LAI above 2.2 all season). At bei, che, sha, tok and ven the crop
+# collapses in summer and at uru and win it declines: the reference control setting cannot
+# keep those climates cool enough, so they are out of the yield task (docs/yield-task.md).
+csv_paths:
+  - ${paths.data_dir}/world-sim/referenceSetting/ams_hps_referenceSetting.csv
+  - ${paths.data_dir}/world-sim/referenceSetting/anc_hps_referenceSetting.csv
+  - ${paths.data_dir}/world-sim/referenceSetting/ark_hps_referenceSetting.csv
+  - ${paths.data_dir}/world-sim/referenceSetting/cal_hps_referenceSetting.csv
+  - ${paths.data_dir}/world-sim/referenceSetting/kir_hps_referenceSetting.csv
+  - ${paths.data_dir}/world-sim/referenceSetting/mos_hps_referenceSetting.csv
+  - ${paths.data_dir}/world-sim/referenceSetting/sam_hps_referenceSetting.csv
+  - ${paths.data_dir}/world-sim/referenceSetting/stp_hps_referenceSetting.csv
+
+# 22 climate/control channels, the 5 crop-model states and the past harvest rate (28).
+# The crop states stay in: over a week-long horizon, knowing the current fruit load is
+# legitimate information (a grower knows it too) and it does not give the answer away —
+# see "Why a week". The past harvest is the input every yield forecaster has; without it
+# the fast-pass models could not match persistence. `gt_base_crop` (27) is the
+# crop-state-only ablation; the datamodule then keeps the target out of x.
+channels: gt_base_crop_harvest
+targets: [mcFruitHar]
+
+# Hourly. Harvest over a few 5-minute steps is dominated by the integrator's noise, and a
+# week-long window at 5-minute resolution would be 2016 steps of mostly redundant detail.
+time_step_minutes: 60
+
+lookback: 168 # 7 days of history — the crop's trajectory, not a snapshot
+horizon: 168 # 7 days ahead; the span aggregated into one number, NOT the model's width
+
+# The horizon collapses to the mean harvest *rate* over the week. Cumulative yield is a
+# fixed rescaling of it:
+#
+#   yield [mg{CH2O} m**-2 / week] = mean_rate * horizon * dt_seconds = mean_rate * 604800
+#
+# so RMSE converts by the same factor (divide by 1000 for g m**-2) and the ranking of two
+# models is identical either way.
+#
+# `sum` would give the cumulative figure directly but is worse to train on: it sums 168
+# normalised values, so the target lands around 80 instead of around 0.5 and the MSE scale
+# jumps by ~10^4. `mean` also inverts exactly through ChannelNormalizer for any channel,
+# not only ones whose lower bound is zero. See YieldDataset for the derivation.
+yield_aggregate: mean
+
+# Why a week, and why this is not circular. In GreenLight the instantaneous harvest rate
+# is an algebraic function of the fruit carbon pool at the *same* timestep: a nonparametric
+# 1-D fit of `mcFruitHar` on `cFruit` explains R2 = 0.9999 of it. So a short horizon makes
+# the task "apply that function to a channel you were handed" — `cFruit` barely moves in
+# six hours, and a 1-D fit on it alone scored test R2 = 0.9968 on the 6 h framing this
+# config used to define. Over a week the fruit pool moves a long way, and how far it moves
+# depends on future light, temperature, CO2 and the control decisions, none of which is in
+# the lookback. That is the part a model has to actually forecast.
+#
+# Keep the guard rather than trusting the reasoning: report the `f(cFruit_last)` 1-D
+# baseline next to every model. If a model cannot beat it, the framing is circular again.
+
+# On. The previous framing disabled these because a time-of-day table alone reached
+# R2 = 0.84 — a symptom of the degenerate reference run described below, not of the task.
+# Seasonal position is first-order information for a weekly yield forecast, and it reaches
+# both variants of a pair identically, so it cannot confound the naive-vs-aware comparison.
+with_time_features: true
+
+# The chronological test window (the last 15 % of every season) is the harvest plateau:
+# the weekly mean is constant there to within 0.02, so no model can be told from
+# persistence on it. The grid evaluates yield by held-out site (scripts/grid.py
+# tuned_rq1_yield), where a test season has its ramp-up and its full trajectory.
+split_strategy: chronological
+
+# v1.1 covers the crop channels and the harvest rate.
+mapping_path: ${paths.root_dir}/configs/mapping/variable_cgo_mapping_v1.1.yaml

@@ -1,0 +1,18 @@
+# Independent cells: the literature setting, and here only a triviality guard.
+#
+# This is what Time-Series-Library's imputation task does (a per-cell Bernoulli mask at
+# --mask_rate). On 5-minute greenhouse data it is a solved problem: linear interpolation
+# reaches pooled normalised RMSE 0.0185 against 0.2276 for the channel mean, i.e. it is
+# twelve times better than the no-information reference, and 0.023 degC on tAir. No
+# three-arm comparison can resolve anything there.
+#
+# Raising the rate does not rescue it: a Bernoulli(p) mask has mean gap length 1/(1-p),
+# which is still only 10 steps at p = 0.9. Gap length is the knob, not rate. Report this
+# regime once, labelled as the one arithmetic wins.
+
+defaults:
+  - greenlight_imputation
+  - _self_
+
+missing_pattern: point
+missing_rate: 0.2

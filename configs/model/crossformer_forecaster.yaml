@@ -1,0 +1,63 @@
+# Crossformer (Zhang & Yan, ICLR 2023) — the reference implementation from the
+# TimeSeriesLibrary submodule, wrapped by TSLibBackbone.
+#
+# Segments each channel's lookback into tokens (seg_len is hard-coded to 12 upstream),
+# then runs two-stage attention: across time within a channel, then across channels
+# through a small set of router tokens. The second cross-variate architecture here, so it
+# tests whether iTransformer's gain over channel-independent models replicates with a
+# different attention layout.
+#
+# This config is the **ontology-naive** variant (conditioner: null). For the aware
+# variant, use model=crossformer_forecaster_cgo; the two differ only in that one key.
+# Read that pair like the GRU's, not like PatchTST's: Crossformer already carries a free
+# learned per-variate embedding (enc_pos_embedding), so the additive CGO prior folds into
+# that parameter exactly and any gap is an optimisation effect. Naive Crossformer is
+# therefore already the "free identity" variant: compare it with patchtst_ctrl.
+#
+# Requires: git submodule update --init --recursive
+#           uv sync --extra tslib
+#
+# Known issue: the backward pass fails on the MPS backend (see ams_crossformer_naive.yaml).
+# Use trainer=cpu on Apple silicon.
+
+_target_: src.models.forecasting_module.ForecastingModule
+
+net:
+  _target_: src.models.components.tslib_backbone.TSLibBackbone
+  model_name: Crossformer
+
+  num_channels: 22 # data.channels=gt_base
+  target_indices: [8, 19, 0] # tAir, vpAir, co2Air within gt_base
+  lookback: 192 # must match data.lookback; padded up to a multiple of seg_len=12
+  horizon: 96 # must match data.horizon
+  n_time_features: 4 # accepted by the adapter; Crossformer ignores time features
+
+  # Their architecture knobs, passed through to configs. e_layers also sets how many
+  # times the segment axis is halved (win_size=2), so keep it small for short lookbacks.
+  d_model: 64
+  n_heads: 4
+  e_layers: 2
+  d_ff: 128
+  factor: 1 # number of router tokens in the cross-variate stage
+  dropout: 0.1
+  activation: gelu
+
+  # null = ontology-naive baseline.
+  conditioner: null
+
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 0.0005
+  weight_decay: 0.01
+
+scheduler:
+  _target_: torch.optim.lr_scheduler.ReduceLROnPlateau
+  _partial_: true
+  mode: min
+  factor: 0.5
+  patience: 5
+
+target_names: [tAir, vpAir, co2Air]
+
+compile: false

@@ -1,0 +1,42 @@
+# TCN yield regressor - per-variate embedding, dilated causal convolutions, MLP head
+# emitting one number. The ontology-naive variant; see tcn_yield_cgo / tcn_yield_ctrl.
+#
+# Read its pair like the GRU's: the prior is constant over time and enters before an
+# affine convolution, so it can only act as a fixed per-channel offset.
+
+_target_: src.models.forecasting_module.ForecastingModule
+
+net:
+  _target_: src.models.components.tcn_forecaster.TCNForecaster
+
+  num_channels: 28 # data.channels=gt_base_crop_harvest
+  target_indices: [11] # mcFruitHar within gt_base_crop_harvest (sorted; an input too)
+  horizon: 1 # one aggregate per window
+  n_time_features: 4
+
+  value_dim: 8
+  d_model: 64
+  num_layers: 4 # dilations 1, 2, 4, 8
+  kernel_size: 3
+  dropout: 0.1
+  use_weight_norm: true
+  decoder_hidden: 128
+
+  conditioner: null
+
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 0.001
+  weight_decay: 0.01
+
+scheduler:
+  _target_: torch.optim.lr_scheduler.ReduceLROnPlateau
+  _partial_: true
+  mode: min
+  factor: 0.5
+  patience: 5
+
+target_names: [mcFruitHar]
+
+compile: false

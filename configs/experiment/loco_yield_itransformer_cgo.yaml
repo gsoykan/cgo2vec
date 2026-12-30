@@ -1,0 +1,16 @@
+# @package _global_
+
+# Grid cell: yield / itransformer / cgo - conditioned on frozen CGO embeddings.
+#   uv run python src/train.py experiment=loco_yield_itransformer_cgo data.holdout_locations=[cal] seed=1
+# Run through scripts/run_grid.py, which also sets the embedding variant and the
+# random / shuffled controls for the conditioned arms.
+
+defaults:
+  - base/loco_yield
+  - override /model: itransformer_yield_cgo
+
+task_name: "loco_yield_itransformer_cgo"
+
+model:
+  net:
+    lookback: ${data.lookback}

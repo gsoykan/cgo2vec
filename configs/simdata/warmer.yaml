@@ -1,0 +1,12 @@
+# Stage D scenario — temperature setpoints raised by 2 C.
+
+defaults:
+  - base
+  - _self_
+
+label: warmer
+locations: [cal, ams, che]
+
+param_overrides:
+  tSpNight: "20.5"
+  tSpDay: "21.5"

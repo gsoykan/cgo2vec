@@ -1,0 +1,17 @@
+# @package _global_
+
+# Ontology-naive iTransformer, the reference implementation from the submodule.
+#   uv run python src/train.py experiment=ams_itransformer_naive
+#
+# Pairs with ams_itransformer_cgo, which differs only in the model line below.
+
+defaults:
+  - base/ams_short
+  - override /model: itransformer_forecaster
+
+task_name: "itransformer_naive"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}

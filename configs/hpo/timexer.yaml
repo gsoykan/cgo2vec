@@ -1,0 +1,43 @@
+# Frozen by scripts/hpo.py freeze: timexer, trial 501 of 16, best mean over 2 seeds.
+model: timexer
+trial: 501
+chosen_by: best mean over 2 seeds
+objective:
+  val/phys/rrmse_tAir: 6.244016170501709
+n_trials: 16
+seeds:
+  1: 6.244016170501709
+  2: 6.58221435546875
+mean: 6.4131152629852295
+sd: 0.239142229975177
+params:
+  lr: 0.000158698520298554
+  d_model: 256
+  d_ff_mult: 4
+  e_layers: 3
+  patch_len: 24
+protocol:
+- data.split_strategy=chronological
+- data.train_limit=1
+- data.stride=12
+- data.val_limit=0.25
+- data.num_workers=6
+- data.pin_memory=true
+- data.persistent_workers=true
+- data.batch_size=128
+- model.optimizer.weight_decay=0.01
+- ++trainer.gradient_clip_val=0.5
+- callbacks.model_checkpoint=null
+- ++trainer.enable_checkpointing=false
+- test=false
+- model.scheduler={_target_:torch.optim.lr_scheduler.ReduceLROnPlateau,_partial_:true,mode:min,factor:0.5,patience:3}
+- trainer.max_epochs=30
+- callbacks.early_stopping.patience=10
+overrides:
+- model.optimizer.lr=0.000158699
+- model.net.d_model=256
+- model.net.d_ff=1024
+- model.net.n_heads=8
+- model.net.e_layers=3
+- model.net.dropout=0
+- model.net.patch_len=24

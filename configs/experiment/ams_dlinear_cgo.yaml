@@ -1,0 +1,22 @@
+# @package _global_
+
+# Ontology-aware DLinear, conditioned inside the fork at the forecast.
+#   uv run python src/train.py experiment=ams_dlinear_cgo
+#
+# Requires Stage B:  uv run python src/build_embeddings.py embeddings=rdf2vec
+#
+# Pairs with ams_dlinear_naive, which differs only in the model line below. Read the
+# result as a fact about per-channel forecast offsets, not about CGO relations: DLinear is
+# channel independent, so relational content has no path to the forecast. See
+# configs/model/dlinear_forecaster_cgo.yaml.
+
+defaults:
+  - base/ams_short
+  - override /model: dlinear_forecaster_cgo
+
+task_name: "dlinear_cgo"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}

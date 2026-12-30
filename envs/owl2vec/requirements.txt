@@ -1,0 +1,16 @@
+# Pinned sidecar env for OFFICIAL owl2vec-star (KRR-Oxford), Python 3.8.
+# owl2vec-star declares python_requires >=3.7,<3.9, so this cannot live in the
+# main env. Install owl2vec-star SEPARATELY with --no-deps (see README.md) because
+# its metadata pins the broken old stack; these are the fixed versions that work.
+#
+# Key fix: owlready2 0.25 crashes parsing CGO's integer-bearing
+# RDF lists; 0.46 fixes it. rdflib bumped to 6.3.2 for as_rdflib_graph() compat.
+owlready2==0.46
+rdflib==6.3.2
+gensim==4.3.2
+nltk==3.5
+numpy==1.24.4
+scipy==1.10.1
+smart-open==6.4.0
+# owl2vec-star's walk code imports scikit-learn (joblib/threadpoolctl come with it).
+scikit-learn==1.3.2

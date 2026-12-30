@@ -1,0 +1,46 @@
+# TimesNet forecasting - naive only, the absolute-level calibration.
+#
+# TimesNet has no conditioning site in PRIOR_SITES, so it cannot be paired with a CGO
+# variant and the adapter refuses a conditioner outright. It is in the grid so the
+# baselines' absolute level can be read against the model the literature reports.
+#
+# Slower than the rest (an FFT plus 2-D convolutions per block); keep e_layers small.
+
+_target_: src.models.forecasting_module.ForecastingModule
+
+net:
+  _target_: src.models.components.tslib_backbone.TSLibBackbone
+  model_name: TimesNet
+
+  num_channels: 22 # data.channels=gt_base
+  target_indices: [8, 19, 0] # tAir, vpAir, co2Air within gt_base
+  lookback: 192 # must match data.lookback
+  horizon: 96 # must match data.horizon
+  n_time_features: 4
+
+  d_model: 16
+  d_ff: 32
+  e_layers: 2
+  top_k: 3
+  num_kernels: 6
+  dropout: 0.1
+  activation: gelu
+
+  conditioner: null # TimesNet has no prior site; the adapter enforces this
+
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 0.001
+  weight_decay: 0.01
+
+scheduler:
+  _target_: torch.optim.lr_scheduler.ReduceLROnPlateau
+  _partial_: true
+  mode: min
+  factor: 0.5
+  patience: 5
+
+target_names: [tAir, vpAir, co2Air]
+
+compile: false

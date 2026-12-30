@@ -1,0 +1,50 @@
+# Stage B config — official owl2vec-star (KRR-Oxford), py3.8 sidecar.
+# Instantiated via hydra.utils.instantiate(cfg.embeddings).
+
+_target_: src.embeddings.owl2vec.OWL2VecRunner
+
+# Pinned sidecar virtualenv (see envs/owl2vec/README.md). Worker resolved as
+# <sidecar_venv>/../worker.py.
+sidecar_venv: ${paths.root_dir}/envs/owl2vec/.venv
+
+# Inputs: the raw CGO Turtle. The runner strips owl:imports into an RDF/XML copy
+# under cache_dir (owlready2-friendly) before invoking the worker.
+ontology_path: ${paths.data_dir}/cgo/cgo.ttl
+registry_path: ${paths.data_dir}/artifacts/ontology/${version}/entities.parquet
+namespace: "https://www.tno.nl/agrifood/ontology/common-greenhouse-ontology#"
+
+# Imported ontologies merged into the graph before walking (see
+# SidecarRunner._prepare). CGO declares seven owl:imports but nothing resolves
+# them, so 81 of the 105 externally referenced IRIs arrive as bare dead ends and a
+# walk that reaches one stops there. Merging these three gives those terms their
+# own structure. Measured on CGO v2.4: the mean cosine between the 22 channel
+# priors falls 0.657 -> 0.599, the effective rank rises 6.2 -> 7.1, and
+# cgo:Temperature separates from cgo:AbsoluteHumidity (0.959 -> 0.756), because
+# sosa:ActuatableProperty finally has a definition to distinguish them by.
+#
+# The declared imports also include OM, time and dash. OM and time are left out:
+# 28k triples of unit vocabulary that we never reach (the mapping's unit leg is
+# not embedded) and that cost a little on every metric. dash is SHACL validation
+# shapes, not domain concepts.
+#
+# Populate with:  uv run python scripts/get_cgo.py
+# Set to [] to reproduce the runs made before this was added, including Report 2.
+imports:
+  - ${paths.data_dir}/cgo/imports/sosa.ttl
+  - ${paths.data_dir}/cgo/imports/ssn.ttl
+  - ${paths.data_dir}/cgo/imports/dul.owl
+
+# Output + preprocessing cache.
+output_dir: ${paths.data_dir}/artifacts/embeddings/owl2vec/${version}
+cache_dir: ${paths.data_dir}/artifacts/embeddings/owl2vec/${version}/_cache
+version: ${version}
+
+# owl2vec-star projection + walks + lexical params, gensim-4 Word2Vec (spike).
+params:
+  walk_depth: 4
+  embed_size: 100
+  window: 5
+  epochs: 20
+  negative: 25
+  min_count: 1
+  seed: ${seed}

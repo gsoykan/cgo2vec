@@ -1,0 +1,61 @@
+# PatchTST (Nie et al., ICLR 2023) — the reference implementation from the
+# TimeSeriesLibrary submodule, wrapped by TSLibBackbone.
+#
+# Channel independent: every channel is patched, embedded and attended over *time* with
+# weights shared across channels, the channel axis folded into the batch. The strong
+# channel-independent transformer baseline, and the controlled comparison for
+# iTransformer: same instance normalisation, no cross-variate attention.
+#
+# This config is the **ontology-naive** variant (conditioner: null), in which the model
+# cannot tell channels apart at all. patchtst_forecaster_cgo adds the CGO prior to each
+# channel's patch tokens; patchtst_forecaster_ctrl adds a free learned channel embedding
+# instead, the control that separates ontology content from mere channel identity.
+#
+# Requires: git submodule update --init --recursive
+#           uv sync --extra tslib
+
+_target_: src.models.forecasting_module.ForecastingModule
+
+net:
+  _target_: src.models.components.tslib_backbone.TSLibBackbone
+  model_name: PatchTST
+
+  num_channels: 22 # data.channels=gt_base
+  target_indices: [8, 19, 0] # tAir, vpAir, co2Air within gt_base
+  lookback: 192 # must match data.lookback
+  horizon: 96 # must match data.horizon
+  n_time_features: 4 # accepted by the adapter; PatchTST ignores time features
+
+  # Passed to their constructor.
+  model_kwargs:
+    patch_len: 16
+    stride: 8
+
+  # Their architecture knobs, passed through to configs.
+  d_model: 64
+  n_heads: 4
+  e_layers: 2
+  d_ff: 128
+  factor: 1
+  dropout: 0.1
+  activation: gelu
+
+  # null = ontology-naive baseline.
+  conditioner: null
+
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 0.0005
+  weight_decay: 0.01
+
+scheduler:
+  _target_: torch.optim.lr_scheduler.ReduceLROnPlateau
+  _partial_: true
+  mode: min
+  factor: 0.5
+  patience: 5
+
+target_names: [tAir, vpAir, co2Air]
+
+compile: false

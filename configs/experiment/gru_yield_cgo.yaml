@@ -1,0 +1,18 @@
+# @package _global_
+
+# Ontology-aware GRU: the CGO prior is added to each channel's value embedding.
+#   uv run python src/train.py experiment=gru_yield_cgo
+#
+# Requires Stage B:  uv run python src/build_embeddings.py embeddings=rdf2vec
+#
+# The informative pair of the four. The prior enters before the recurrence and the decoder
+# nonlinearity, so it can add expressivity rather than being reparameterised away as it is in
+# the linear variant. This is also the first task whose channels reach the plant side of CGO,
+# where Leaf, Stem and Fruit sit almost on top of each other in the embedding — so watch
+# train/gate_alpha as much as the error.
+
+defaults:
+  - base/yield_short
+  - override /model: gru_yield_cgo
+
+task_name: "gru_yield_cgo"

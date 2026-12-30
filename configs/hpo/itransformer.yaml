@@ -1,0 +1,41 @@
+# Frozen by scripts/hpo.py freeze: itransformer, trial 3 of 14, best mean over 2 seeds.
+model: itransformer
+trial: 3
+chosen_by: best mean over 2 seeds
+objective:
+  val/phys/rrmse_tAir: 6.275221824645996
+n_trials: 14
+seeds:
+  1: 6.275221824645996
+  2: 6.344888210296631
+mean: 6.3100550174713135
+sd: 0.04926157371432103
+params:
+  lr: 0.0029658677304017634
+  d_model: 64
+  d_ff_mult: 2
+  e_layers: 4
+protocol:
+- data.split_strategy=chronological
+- data.train_limit=1
+- data.stride=12
+- data.val_limit=0.25
+- data.num_workers=6
+- data.pin_memory=true
+- data.persistent_workers=true
+- data.batch_size=128
+- model.optimizer.weight_decay=0.01
+- ++trainer.gradient_clip_val=0.5
+- callbacks.model_checkpoint=null
+- ++trainer.enable_checkpointing=false
+- test=false
+- model.scheduler={_target_:torch.optim.lr_scheduler.ReduceLROnPlateau,_partial_:true,mode:min,factor:0.5,patience:3}
+- trainer.max_epochs=50
+- callbacks.early_stopping.patience=15
+overrides:
+- model.optimizer.lr=0.00296587
+- model.net.d_model=64
+- model.net.d_ff=128
+- model.net.n_heads=4
+- model.net.e_layers=4
+- model.net.dropout=0

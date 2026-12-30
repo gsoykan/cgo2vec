@@ -1,0 +1,12 @@
+# Stage D scenario — temperature setpoints lowered by 2 C.
+
+defaults:
+  - base
+  - _self_
+
+label: colder
+locations: [cal, ams, che]
+
+param_overrides:
+  tSpNight: "16.5"
+  tSpDay: "17.5"

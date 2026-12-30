@@ -1,0 +1,49 @@
+# Crossformer conditioned on frozen CGO embeddings — the ontology-aware variant.
+#
+# Identical to crossformer_forecaster except for net.conditioner. The gate starts at zero,
+# so this model begins training numerically identical to the naive one.
+#
+# Where the prior enters: inside the fork's Crossformer, added to every segment token of
+# channel n after the positional embedding and before pre_norm, so before both attention
+# stages. out_dim therefore equals d_model.
+#
+# How to read this pair. Crossformer's enc_pos_embedding is a free parameter with a
+# variate axis, so this prior is exactly representable by a shift of that parameter: the
+# aware model has the same function class as the naive one (pinned down by
+# test_crossformer_token_prior_is_absorbable_into_enc_pos_embedding). As with the GRU,
+# any difference is an optimisation effect, never added information. The pair exists so
+# every backbone has one; it is not the experiment that can show the ontology's content
+# matters. For that, see the PatchTST triple and the low-data regime.
+#
+# Requires Stage B:  uv run python src/build_embeddings.py embeddings=rdf2vec
+
+defaults:
+  - crossformer_forecaster
+  - _self_
+
+net:
+  conditioner:
+    _target_: src.models.components.ontology_conditioner.OntologyConditioner
+
+    lookup:
+      _target_: src.models.components.cgo2vec_lookup.CGO2VecLookup.from_artifacts
+      embeddings_dir: ${paths.data_dir}/artifacts/embeddings
+      ontology_dir: ${paths.data_dir}/artifacts/ontology/cgo-v2.4
+      version: cgo-v2.4
+      methods: [rdf2vec]
+      mode: single
+      oov_fill: zero
+      normalize: true
+      trainable: false # the prior is a fixed input, not a parameter
+      add_padding_row: true
+      dtype: float32
+
+    # Must equal net.d_model: one vector per channel, broadcast over its segments.
+    out_dim: ${model.net.d_model}
+    # The standard CGO prior, the final design of the Phase 2 experiments: the
+    # (Prop, FoI1, FoI2, Actuator) roles concatenated, one projection block each, after
+    # centring. `sum` and `center: false` give the prior of the fast pass (Phase 2 cell 4).
+    role_reduction: concat # sum | mean | concat
+    center: true # subtract the mean over mapped channels, renormalise (ontology_conditioner.center_rows)
+    gate_init: 0.0 # 0 = start identical to the naive baseline
+    layer_norm: true # required by the adapter: this is the scale control

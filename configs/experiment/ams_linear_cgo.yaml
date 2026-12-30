@@ -1,0 +1,23 @@
+# @package _global_
+
+# Ontology-aware linear floor: per-channel gains predicted from frozen CGO vectors.
+#   uv run python src/train.py experiment=ams_linear_cgo
+#
+# Requires Stage B:  uv run python src/build_embeddings.py embeddings=rdf2vec
+#
+# Read the result with the caveat in linear_forecaster.py in mind. A per-channel gain
+# is absorbable into the linear map's weights, so this variant has exactly the same
+# function class as the naive one and cannot gain expressivity from the prior. Any
+# difference here is an optimisation effect. The random-embedding control is what
+# separates that from genuine semantic content.
+
+defaults:
+  - base/ams_short
+  - override /model: linear_forecaster_cgo
+
+task_name: "lin_cgo"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}

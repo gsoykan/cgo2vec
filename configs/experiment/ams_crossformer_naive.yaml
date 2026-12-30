@@ -1,0 +1,24 @@
+# @package _global_
+
+# Crossformer, the reference implementation from the submodule. Naive only: the model
+# already carries a free per-variate embedding, so read it against patchtst_ctrl and
+# itransformer_naive. See configs/model/crossformer_forecaster.yaml.
+#   uv run python src/train.py experiment=ams_crossformer_naive
+#
+# Runs on CPU, unlike the rest of the ams_* set. Crossformer's backward pass fails on the
+# MPS backend with "required rank 4 tensor to use channels_last format" (PyTorch MPS
+# autograd bug on its 4-D/5-D tensor ops; fp32 fails the same way, CPU is fine). The
+# device is a confound when comparing against the MPS runs; naive GRU reproduced to every
+# digit across the two devices, so it is expected to be small, but it is recorded here.
+
+defaults:
+  - base/ams_short
+  - override /trainer: cpu
+  - override /model: crossformer_forecaster
+
+task_name: "crossformer_naive"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}

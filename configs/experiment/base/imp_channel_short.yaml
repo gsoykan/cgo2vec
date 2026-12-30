@@ -1,0 +1,45 @@
+# @package _global_
+
+# Shared settings for the short single-location imputation comparison.
+#
+# Not runnable on its own: it deliberately picks no model, so every runnable experiment
+# differs from its counterpart in exactly one line. Everything that could otherwise
+# confound the comparison - the data, the regime, the split, the seed and the epoch
+# budget - lives here and is therefore identical across the arms by construction rather
+# than by discipline.
+#
+# One location and one seed. This sizing is for a fast signal check, not for a result:
+# use several seeds for a result, and run
+# scripts/imputation_baselines.py before quoting any model number, because a channel
+# whose classical bar the model cannot clear has not been learned at all.
+
+defaults:
+  - override /data: greenlight_imputation_channel
+  - override /trainer: cpu
+  - override /logger: csv
+
+tags: ["greenlight", "ams", "short", "imputation", "channel"]
+
+seed: 42
+test: true
+
+# 15, not 10: the plateau scheduler (patience 5) needs room to act at least once, and
+# the 10-epoch runs were cut by the budget rather than by convergence. Still a signal
+# check; the full protocol lives in base/imp_full.yaml.
+trainer:
+  max_epochs: 15
+
+data:
+  # Amsterdam only, so a run finishes in minutes on CPU.
+  csv_paths:
+    - ${paths.data_dir}/world-sim/referenceSetting/ams_hps_referenceSetting.csv
+
+  # At 5-minute data: 4 h of window. Short so the check is fast; the full protocol uses
+  # the 192-step (16 h) window the data configs declare.
+  lookback: 48
+  horizon: 1
+  purge_gap: 48
+
+  # Take every 6th window. Neighbouring windows overlap by 47 of 48 steps, so this cuts
+  # the epoch about sixfold while barely reducing the information seen.
+  stride: 6

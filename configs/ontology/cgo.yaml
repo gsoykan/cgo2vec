@@ -1,0 +1,36 @@
+# Stage A config — CGO ontology processing.
+#
+# Composed via `ontology=cgo`. Instantiated by src/build_ontology.py through
+# hydra.utils.instantiate(cfg.ontology).
+
+_target_: src.ontology.pipeline.OntologyBuilder
+
+# Path to the CGO source (.owl / .ttl / .rdf / .nt).
+source_path: ${paths.data_dir}/cgo/cgo.ttl
+
+# Versioned output directory for the artifact set + provenance.
+output_dir: ${paths.data_dir}/artifacts/ontology/${version}
+
+# Dataset version tag (threaded from the root config so downstream stages align).
+version: ${version}
+
+# Namespace prefix of the entities to embed (CGO IRI base). Entities outside
+# this namespace (imported SOSA/SSN/OM classes, etc.) are excluded from the
+# registry.
+namespace: "https://www.tno.nl/agrifood/ontology/common-greenhouse-ontology#"
+
+# Run RDFS/OWL-RL closure to materialize inferred subclass edges before
+# extraction (deeper hierarchy -> richer Poincaré input).
+materialize_inference: false
+
+# Relation-name normalization: map full IRIs / local names to the short
+# relation vocabulary used across the pipeline (see requirements doc §8.1).
+# Empty -> relations keep their local name. Example:
+# relation_map:
+#   "http://www.w3.org/2000/01/rdf-schema#subClassOf": subClassOf
+#   "https://www.tno.nl/agrifood/ontology/common-greenhouse-ontology#partOf": partOf
+relation_map: {}
+
+# Edge types treated as hierarchy edges for the Poincaré artifact (matched
+# against the normalized relation names above).
+hierarchy_relations: [subClassOf, partOf, hasPart]

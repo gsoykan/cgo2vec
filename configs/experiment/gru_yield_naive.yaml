@@ -1,0 +1,12 @@
+# @package _global_
+
+# Ontology-naive GRU for the yield task.
+#   uv run python src/train.py experiment=gru_yield_naive
+#
+# Pairs with gru_yield_cgo, which differs only in the model line below.
+
+defaults:
+  - base/yield_short
+  - override /model: gru_yield
+
+task_name: "gru_yield_naive"

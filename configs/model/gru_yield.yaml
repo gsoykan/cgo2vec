@@ -1,0 +1,53 @@
+# GRU yield regressor — per-variate embedding, GRU encoder, MLP head emitting one number.
+# Instantiated via hydra.utils.instantiate(cfg.model).
+#
+# This config is the **ontology-naive** variant (conditioner: null). For the ontology-aware
+# variant, use model=gru_yield_cgo — the two differ only in that one key, which is what makes
+# the comparison controlled.
+#
+# This is the pair to watch. The linear pair cannot show much here: a per-channel gain is
+# absorbable into an affine map's weights. In the GRU the prior enters before the recurrence
+# and the decoder nonlinearity, so it can add expressivity rather than being reparameterised
+# away.
+#
+# The floor to clear is not the naive variant, it is `f(cFruit_last)` — a 1-D fit of the
+# target on a single input channel. Report it alongside every run: if a model cannot beat
+# it, the task has collapsed back into inverting the simulator's harvest equation.
+
+_target_: src.models.forecasting_module.ForecastingModule
+
+net:
+  _target_: src.models.components.gru_forecaster.GRUForecaster
+
+  # Must agree with the datamodule; setup() validates and names the override to write.
+  num_channels: 28 # data.channels=gt_base_crop_harvest
+  target_indices: [11] # mcFruitHar within gt_base_crop_harvest (sorted; an input too)
+  horizon: 1 # one aggregate per window, not a trajectory
+  n_time_features: 4 # data.with_time_features=true
+
+  # Width of the per-channel value embedding; the ontology prior is added at this width.
+  value_dim: 8
+  d_model: 128
+  num_layers: 1
+  dropout: 0.1
+  decoder_hidden: 128
+
+  # null = ontology-naive baseline.
+  conditioner: null
+
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 0.001
+  weight_decay: 0.01
+
+scheduler:
+  _target_: torch.optim.lr_scheduler.ReduceLROnPlateau
+  _partial_: true
+  mode: min
+  factor: 0.5
+  patience: 5
+
+target_names: [mcFruitHar]
+
+compile: false

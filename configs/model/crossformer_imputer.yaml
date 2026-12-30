@@ -1,0 +1,50 @@
+# Crossformer imputation - the reference implementation from the TimeSeriesLibrary
+# submodule, wrapped by TSLibImputer.
+#
+# The negative-control backbone. Crossformer is cross-variate, so it can route between
+# channels the way iTransformer does - but it already owns a free learned per-variate
+# parameter (enc_pos_embedding), into which the additive CGO prior folds exactly
+# (verified to 1e-6 in the forecasting tests). A CGO gain here of the same size as
+# iTransformer's is therefore evidence that the gain is an optimisation effect rather
+# than added capability. Run it for that comparison, not for its own number.
+#
+# Requires: git submodule update --init --recursive
+#           uv sync --extra tslib
+
+_target_: src.models.imputation_module.ImputationModule
+
+net:
+  _target_: src.models.components.tslib_backbone.TSLibImputer
+  model_name: Crossformer
+
+  num_channels: 18 # data.channels=sensor_core
+  lookback: 192 # must match data.lookback; the reconstruction is this wide
+  horizon: 1 # accepted and ignored: their pred_len is 0 for this task
+  n_time_features: 4
+
+  # Their architecture knobs, passed through to configs.
+  d_model: 64
+  n_heads: 4
+  e_layers: 2
+  d_ff: 128
+  factor: 1
+  dropout: 0.1
+  activation: gelu
+
+  # null = ontology-naive baseline.
+  conditioner: null
+
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 0.0005
+  weight_decay: 0.01
+
+scheduler:
+  _target_: torch.optim.lr_scheduler.ReduceLROnPlateau
+  _partial_: true
+  mode: min
+  factor: 0.5
+  patience: 5
+
+compile: false

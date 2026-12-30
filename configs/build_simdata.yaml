@@ -1,0 +1,25 @@
+# @package _global_
+
+defaults:
+  - _self_
+  - simdata: reference
+  - paths: default
+  - extras: default
+  - hydra: default
+
+  # optional machine-specific overrides (e.g. data/log paths); gitignored
+  - optional local: default
+
+# task name, determines output directory path (logs/<task_name>/runs/...)
+task_name: "build_simdata"
+
+# tags to help you identify your runs
+tags: ["simdata"]
+
+# dataset version tag; recorded in provenance.json (the output layout is flat, so
+# it does not appear in the artifact paths)
+version: "world-sim-v1"
+
+# recorded in the provenance for parity with the other stages; the GreenLight
+# solver is deterministic, so this does not affect the outputs
+seed: 42

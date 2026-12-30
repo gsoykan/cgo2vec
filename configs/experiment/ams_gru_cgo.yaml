@@ -1,0 +1,22 @@
+# @package _global_
+
+# Ontology-aware GRU: the CGO prior is added to each channel's value embedding.
+#   uv run python src/train.py experiment=ams_gru_cgo
+#
+# Requires Stage B:  uv run python src/build_embeddings.py embeddings=rdf2vec
+#
+# The prior here adds **no expressivity**, despite entering before the recurrence: the
+# GRU's first operation is affine, so a prior that is constant in batch and time folds
+# into encoder.bias_ih_l0. See test_gru_prior_is_absorbable_into_the_input_bias. Any
+# difference against the naive run is therefore an optimisation effect, not information.
+# For a backbone where the prior is not absorbable, see ams_dlinear_cgo.
+
+defaults:
+  - base/ams_short
+  - override /model: gru_forecaster_cgo
+
+task_name: "gru_cgo"
+
+model:
+  net:
+    horizon: ${data.horizon}

@@ -1,0 +1,28 @@
+# Stage D scenario — lamp intensity reduced to 100 umol m-2 s-1 PPFD.
+# thetaLampMax is PPFD divided by the lamp's efficacy (1.8 for HPS, 3 for LED),
+# so the two lamp types need different values for the same light level.
+
+defaults:
+  - base
+  - _self_
+
+label: ppfd100
+locations: [cal, ams, che]
+
+param_overrides_hps:
+  tauLampPar: "0.99"
+  tauLampNir: "0.99"
+  tauLampFir: "0.99"
+  aLamp: "0.01"
+  thetaLampMax: "55.55555555555556"   # 100 / 1.8
+  capLamp: "50"
+  cHecLampAir: "0.045"
+
+param_overrides_led:
+  tauLampPar: "0.99"
+  tauLampNir: "0.99"
+  tauLampFir: "0.99"
+  aLamp: "0.01"
+  thetaLampMax: "33.333333333333336"  # 100 / 3
+  capLamp: "5"
+  cHecLampAir: "1.15"

@@ -1,0 +1,17 @@
+# @package _global_
+
+# Ontology-aware patchtst imputation - the diagnostic arm: channel independent, so the prior is its only source of variate identity.
+#   uv run python src/train.py experiment=imp_patchtst_cgo
+#
+# Requires Stage B:  uv run python src/build_embeddings.py embeddings=rdf2vec
+
+defaults:
+  - base/imp_short
+  - override /model: patchtst_imputer_cgo
+
+task_name: "imp_patchtst_cgo"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}

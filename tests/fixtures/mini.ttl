@@ -1,0 +1,49 @@
+# Tiny CGO-namespaced ontology for fast Stage A / Stage C tests.
+@prefix cgo: <https://www.tno.nl/agrifood/ontology/common-greenhouse-ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+cgo: a owl:Ontology .
+
+cgo:Device a owl:Class ;
+  rdfs:label "Device"@en .
+
+cgo:HeatExchanger a owl:Class ;
+  rdfs:label "Heat Exchanger"@en ;
+  rdfs:subClassOf cgo:Device .
+
+cgo:AirHeater a owl:Class ;
+  rdfs:label "Air Heater"@en , "Luchtverwarmer"@nl ;
+  rdfs:comment "Device which heats the air."@en ;
+  rdfs:subClassOf cgo:HeatExchanger .
+
+cgo:Boiler a owl:Class ;
+  rdfs:label "Boiler"@en ;
+  rdfs:subClassOf cgo:Device .
+
+cgo:Sensor a owl:Class ;
+  rdfs:label "Sensor"@en .
+
+cgo:AirTemperature a owl:Class ;
+  rdfs:label "Air Temperature"@en .
+
+cgo:TemperatureSensor a owl:Class ;
+  rdfs:label "Temperature Sensor"@en ;
+  skos:definition "A sensor that measures air temperature." ;
+  rdfs:subClassOf cgo:Sensor ;
+  rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty cgo:measures ;
+    owl:someValuesFrom cgo:AirTemperature
+  ] .
+
+cgo:measures a owl:ObjectProperty ;
+  rdfs:label "measures"@en .
+
+cgo:hasValue a owl:DatatypeProperty ;
+  rdfs:label "has value"@en .
+
+cgo:greenhouse1 a owl:NamedIndividual , cgo:Device ;
+  rdfs:label "Greenhouse 1"@en .

@@ -1,0 +1,19 @@
+# @package _global_
+
+# Ontology-aware Transformer: the CGO prior is added inside the per-variate embedding of
+# both encoder and decoder. Pairs with ams_transformer_naive.
+#
+# Requires Stage B:  uv run python src/build_embeddings.py embeddings=rdf2vec
+#   uv run python src/train.py experiment=ams_transformer_cgo
+
+defaults:
+  - base/ams_short
+  - override /model: transformer_forecaster_cgo
+
+task_name: "transformer_cgo"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}
+    label_len: 24 # lookback / 2

@@ -1,0 +1,18 @@
+# Whole-channel missingness: the stress version of LOCO.
+#
+# Each droppable channel is hidden independently with probability `missing_rate`, so
+# ~2.5 of the 10 droppable channels go per window at 0.25 and the model must reconstruct
+# from a degraded sibling set — closer to a real multi-sensor failure than LOCO, at the
+# cost of mixing "which channel was dropped" with "how many others went too".
+#
+# Only runnable because of the fork's zero-observation guard: a fully hidden channel has
+# no observed entry to take instance statistics from, and upstream divided by that count.
+# At 18 channels and rate 0.2 the probability of at least one fully hidden channel per
+# window is 0.982, so effectively every batch hit it.
+
+defaults:
+  - greenlight_imputation
+  - _self_
+
+missing_pattern: channel
+missing_rate: 0.25

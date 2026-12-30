@@ -1,0 +1,20 @@
+# Stage D scenario — reproduces the released world-sim reference dataset.
+#
+# Identical to `reference`, but at the study's 5-minute output resolution instead of
+# the 1-hour default. This is the exact configuration behind the existing
+# world-sim/referenceSetting dataset, verified against its model-structure logs: t_end 30,240,000 s (350 days), output_step 300 s, no
+# parameter overrides, 15 locations x 2 lamp types = 30 season-long simulations,
+# 100,800 output steps per run.
+#
+# This is a long, large job: roughly 450 MB per CSV and ~13 GB in total. Set the
+# worker count to the cores available, and resume with skip_existing if interrupted:
+#
+#   uv run python src/build_simdata.py simdata=reference_5min simdata.workers=8
+#   uv run python src/build_simdata.py simdata=reference_5min simdata.skip_existing=true
+
+defaults:
+  - reference
+  - _self_
+
+# 300 s = 5 min (the base default is 3600 s = 1 h, for faster generation).
+output_step: 300

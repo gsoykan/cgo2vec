@@ -1,0 +1,15 @@
+# @package _global_
+
+# Ontology-naive TCN. Pairs with ams_tcn_cgo, which differs only in the model line below.
+#   uv run python src/train.py experiment=ams_tcn_naive
+
+defaults:
+  - base/ams_short
+  - override /model: tcn_forecaster
+
+task_name: "tcn_naive"
+
+model:
+  net:
+    # No lookback key: the convolutions consume a window of any length.
+    horizon: ${data.horizon}

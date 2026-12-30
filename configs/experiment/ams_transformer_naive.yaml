@@ -1,0 +1,18 @@
+# @package _global_
+
+# Ontology-naive Transformer. Pairs with ams_transformer_cgo, which differs only in the
+# model line below.
+# See configs/model/transformer_forecaster.yaml.
+#   uv run python src/train.py experiment=ams_transformer_naive
+
+defaults:
+  - base/ams_short
+  - override /model: transformer_forecaster
+
+task_name: "transformer_naive"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}
+    label_len: 24 # lookback / 2

@@ -1,0 +1,39 @@
+# @package _global_
+
+# The tuned training protocol of the forecast grid,
+# shared by every backbone and every arm. Layered on top of a loco_forecast_<model>_<arm>
+# experiment by configs/experiment/optimized/forecast_<model>_<arm>.yaml, which adds the
+# backbone's tuned learning rate and capacity from configs/hpo/<model>.yaml.
+#
+# Not runnable on its own. Nothing here touches the split: the driver still sets
+# data.holdout_locations or data.split_strategy per run, and data.train_limit for RQ3.
+
+trainer:
+  max_epochs: 50
+  gradient_clip_val: 0.5
+  # bf16 keeps fp32's range: under fp16 the tuned iTransformer (lr 3e-3) overflowed to NaN
+  # in the search and in the epoch-budget runs; TimeXer is unchanged to two decimals under bf16.
+  precision: bf16-mixed
+
+callbacks:
+  early_stopping:
+    patience: 15
+
+data:
+  stride: 12
+  val_limit: 0.25 # an evenly spaced quarter of the validation windows: speed only
+  batch_size: 128
+  num_workers: 6
+  pin_memory: true
+  persistent_workers: true
+
+model:
+  optimizer:
+    weight_decay: 0.01
+  # One schedule for every backbone (the DLinear model config has none).
+  scheduler:
+    _target_: torch.optim.lr_scheduler.ReduceLROnPlateau
+    _partial_: true
+    mode: min
+    factor: 0.5
+    patience: 3

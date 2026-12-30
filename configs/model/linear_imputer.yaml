@@ -1,0 +1,39 @@
+# Cross-channel lagged linear imputer - the DIAGNOSTIC PROBE, not an arm.
+#
+# The classical bar's lagged ridge re-expressed as a torch model and trained inside the
+# pipeline: same dataloader, same fill, same masks, same loss as the deep arms. Compare
+# it against the ridge bar from scripts/imputation_baselines.py, never against the deep
+# arms in a results table:
+#   probe ~ ridge bar   -> the pipeline representation is sound; a deep arm's deficit is
+#                          the deep model's own (capacity, budget, inductive bias).
+#   probe ~ deep arm    -> the pipeline leaks performance before any model sees the data
+#                          (fill semantics, loss weighting, mask freezing).
+
+_target_: src.models.imputation_module.ImputationModule
+
+net:
+  _target_: src.models.components.linear_imputer.LinearImputer
+
+  num_channels: 18 # data.channels=sensor_core
+  lookback: 192 # must match data.lookback
+  horizon: 1 # accepted and ignored
+  n_time_features: 4 # first two (sin/cos time-of-day) join the regressors
+
+  # 'zero' for the default diet; 'keep' when running under data.fill=interp to give the
+  # probe exactly the ridge's information diet.
+  hidden_fill: zero
+
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 0.0005
+  weight_decay: 0.01
+
+scheduler:
+  _target_: torch.optim.lr_scheduler.ReduceLROnPlateau
+  _partial_: true
+  mode: min
+  factor: 0.5
+  patience: 5
+
+compile: false

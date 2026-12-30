@@ -1,0 +1,44 @@
+# iTransformer imputation conditioned on frozen CGO embeddings - the ontology-aware
+# variant.
+#
+# Identical to itransformer_imputer except for net.conditioner, so a difference in
+# results is attributable to the ontology rather than to a different architecture or
+# initialisation. The gate starts at zero, so this model begins training numerically
+# identical to the naive one.
+#
+# Where the prior enters: inside the fork's iTransformer, added to the N variate tokens
+# right after the inverted embedding and before cross-variate attention. The time-feature
+# tokens the embedding appends after the variates are left untouched, so out_dim equals
+# d_model.
+#
+# Requires Stage B:  uv run python src/build_embeddings.py embeddings=rdf2vec
+
+defaults:
+  - itransformer_imputer
+  - _self_
+
+net:
+  conditioner:
+    _target_: src.models.components.ontology_conditioner.OntologyConditioner
+
+    lookup:
+      _target_: src.models.components.cgo2vec_lookup.CGO2VecLookup.from_artifacts
+      embeddings_dir: ${paths.data_dir}/artifacts/embeddings
+      ontology_dir: ${paths.data_dir}/artifacts/ontology/cgo-v2.4
+      version: cgo-v2.4
+      methods: [rdf2vec]
+      mode: single
+      oov_fill: zero
+      normalize: true
+      trainable: false # the prior is a fixed input, not a parameter
+      add_padding_row: true
+      dtype: float32
+    # Must equal net.d_model: one vector per variate token.
+    out_dim: ${model.net.d_model}
+    # The standard CGO prior, the final design of the Phase 2 experiments: the
+    # (Prop, FoI1, FoI2, Actuator) roles concatenated, one projection block each, after
+    # centring. `sum` and `center: false` give the prior of the fast pass (Phase 2 cell 4).
+    role_reduction: concat # sum | mean | concat
+    center: true # subtract the mean over mapped channels, renormalise (ontology_conditioner.center_rows)
+    gate_init: 0.0 # 0 = start identical to the naive baseline
+    layer_norm: true # required by the adapter: this is the scale control

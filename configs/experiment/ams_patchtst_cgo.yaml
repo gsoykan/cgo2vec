@@ -1,0 +1,18 @@
+# @package _global_
+
+# Ontology-aware PatchTST: the CGO prior is added to each channel's patch tokens inside the fork, the model's only source of channel identity.
+#   uv run python src/train.py experiment=ams_patchtst_cgo
+#
+# Triple: ams_patchtst_naive / ams_patchtst_ctrl / ams_patchtst_cgo differ only in the
+# model line below. See configs/model/patchtst_forecaster_cgo.yaml for how to read them.
+
+defaults:
+  - base/ams_short
+  - override /model: patchtst_forecaster_cgo
+
+task_name: "patchtst_cgo"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}

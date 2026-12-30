@@ -1,0 +1,16 @@
+# @package _global_
+
+# Ontology-naive crossformer imputation - the negative-control backbone: its enc_pos_embedding can already represent the prior exactly.
+#   uv run python src/train.py experiment=imp_crossformer_naive
+#
+
+defaults:
+  - base/imp_short
+  - override /model: crossformer_imputer
+
+task_name: "imp_crossformer_naive"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}

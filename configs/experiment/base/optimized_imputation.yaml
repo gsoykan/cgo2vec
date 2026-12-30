@@ -1,0 +1,37 @@
+# @package _global_
+
+# The tuned training protocol for the imputation task, shared by every backbone and arm:
+# the forecast search's protocol carried over. Layered
+# on top of a loco_imputation_<model>_<arm> experiment by
+# configs/experiment/optimized/imputation_<model>_<arm>.yaml, which adds the backbone's
+# tuned learning rate and capacity from configs/hpo/<model>.yaml (imputation was not tuned
+# on its own; the forecast settings are used as they are).
+#
+# Not runnable on its own. Nothing here touches the split or the masking.
+
+trainer:
+  max_epochs: 50
+  gradient_clip_val: 0.5
+  precision: bf16-mixed
+
+callbacks:
+  early_stopping:
+    patience: 15
+
+data:
+  stride: 12 # 5-minute data: one window start per hour
+  val_limit: 0.25
+  batch_size: 128
+  num_workers: 6
+  pin_memory: true
+  persistent_workers: true
+
+model:
+  optimizer:
+    weight_decay: 0.01
+  scheduler:
+    _target_: torch.optim.lr_scheduler.ReduceLROnPlateau
+    _partial_: true
+    mode: min
+    factor: 0.5
+    patience: 3

@@ -1,0 +1,27 @@
+# @package _global_
+
+# Interp-fill ablation: identical to imp_itransformer_naive except that the model's
+# input carries the SAME information diet the classical bar's ridge gets — hidden
+# entries two-sided linearly interpolated, a fully hidden channel filled with the train
+# diurnal mean (the exact substitution scripts/imputation_baselines.py makes for the
+# ridge's regressors).
+#   uv run python src/train.py experiment=imp_itransformer_interpfill
+#
+# hidden_fill=keep hands the fork an all-observed mask so it cannot re-zero the filled
+# entries (its imputation paths do masked_fill(mask==0, 0)). The loss and the metrics
+# still use the true mask; only what the model sees changes. Report as an ablation.
+
+defaults:
+  - base/imp_short
+  - override /model: itransformer_imputer
+
+task_name: "imp_itransformer_interpfill"
+
+data:
+  fill: interp
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}
+    hidden_fill: keep

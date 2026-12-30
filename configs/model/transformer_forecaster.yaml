@@ -1,0 +1,60 @@
+# Vanilla Transformer (Vaswani et al., 2017) as a forecaster — the reference
+# implementation from the TimeSeriesLibrary submodule, wrapped by TSLibBackbone.
+#
+# Encoder-decoder over per-timestep tokens, exactly as upstream. The fork's DataEmbedding
+# additionally accepts a per-variate prior: each channel's prior row, weighted by that
+# channel's value, is added to the timestep token. transformer_forecaster_cgo uses it;
+# this config passes none, so the model is upstream byte for byte.
+#
+# This config is the **ontology-naive** variant (conditioner: null). For the aware
+# variant, use model=transformer_forecaster_cgo; the two differ only in that one key.
+#
+# The decoder needs a teacher-forcing prefix: label_len steps of real history followed
+# by zeros for the horizon (TSLib convention, label_len = lookback / 2). The adapter
+# builds it from the lookback, so nothing from the horizon can leak in.
+#
+# Requires: git submodule update --init --recursive
+#           uv sync --extra tslib
+
+_target_: src.models.forecasting_module.ForecastingModule
+
+net:
+  _target_: src.models.components.tslib_backbone.TSLibBackbone
+  model_name: Transformer
+
+  num_channels: 22 # data.channels=gt_base
+  target_indices: [8, 19, 0] # tAir, vpAir, co2Air within gt_base
+  lookback: 192 # must match data.lookback
+  horizon: 96 # must match data.horizon
+  label_len: 96 # decoder prefix, lookback / 2
+  n_time_features: 4
+
+  # Passed through to their configs.
+  d_model: 64
+  n_heads: 4
+  e_layers: 2
+  d_layers: 1
+  d_ff: 128
+  factor: 1
+  dropout: 0.1
+  activation: gelu
+
+  # null = ontology-naive baseline.
+  conditioner: null
+
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 0.0005
+  weight_decay: 0.01
+
+scheduler:
+  _target_: torch.optim.lr_scheduler.ReduceLROnPlateau
+  _partial_: true
+  mode: min
+  factor: 0.5
+  patience: 5
+
+target_names: [tAir, vpAir, co2Air]
+
+compile: false

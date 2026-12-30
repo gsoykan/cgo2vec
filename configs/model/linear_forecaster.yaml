@@ -1,0 +1,33 @@
+# Linear forecaster — flatten the lookback, one Linear, reshape to the horizon.
+#
+# The ontology-naive performance floor. Linear baselines are hard to beat on
+# multivariate forecasting, so if a heavier model does not clear this, the extra
+# capacity is not paying for itself.
+#
+# For the ontology-aware counterpart, use model=linear_forecaster_cgo.
+
+_target_: src.models.forecasting_module.ForecastingModule
+
+net:
+  _target_: src.models.components.linear_forecaster.LinearForecaster
+  num_channels: 22 # data.channels=gt_base
+  target_indices: [8, 19, 0] # tAir, vpAir, co2Air within gt_base
+  lookback: 192 # must match data.lookback
+  horizon: 96 # must match data.horizon
+  n_time_features: 4 # accepted and ignored
+
+  # null = ontology-naive baseline. The aware variant fills this with a conditioner
+  # whose out_dim is 1, giving one CGO-derived gain per channel.
+  conditioner: null
+
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 0.001
+  weight_decay: 0.01
+
+scheduler: null
+
+target_names: [tAir, vpAir, co2Air]
+
+compile: false

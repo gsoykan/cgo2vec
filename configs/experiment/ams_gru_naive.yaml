@@ -1,0 +1,17 @@
+# @package _global_
+
+# Ontology-naive GRU.
+#   uv run python src/train.py experiment=ams_gru_naive
+#
+# Pairs with ams_gru_cgo, which differs only in the model line below.
+
+defaults:
+  - base/ams_short
+  - override /model: gru_forecaster
+
+task_name: "gru_naive"
+
+model:
+  net:
+    # No lookback key: the recurrence consumes a window of any length.
+    horizon: ${data.horizon}

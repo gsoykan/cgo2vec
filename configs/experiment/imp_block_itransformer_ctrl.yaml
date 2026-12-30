@@ -1,0 +1,19 @@
+# @package _global_
+
+# Learned-identity control itransformer imputation on the short block regime - the
+# identity-without-structure arm: a free nn.Embedding per channel, no ontology.
+#   uv run python src/train.py experiment=imp_block_itransformer_ctrl
+#
+# Read against imp_block_itransformer_naive and _cgo: ctrl > naive says channel identity
+# alone helps; cgo > ctrl says the ontology's structure adds something identity did not.
+
+defaults:
+  - base/imp_block_short
+  - override /model: itransformer_imputer_ctrl
+
+task_name: "imp_block_itransformer_ctrl"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}

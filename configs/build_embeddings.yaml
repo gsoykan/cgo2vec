@@ -1,0 +1,24 @@
+# @package _global_
+
+defaults:
+  - _self_
+  - embeddings: rdf2vec
+  - paths: default
+  - extras: default
+  - hydra: default
+
+  # optional machine-specific overrides (e.g. data/log paths); gitignored
+  - optional local: default
+
+# task name, determines output directory path (logs/<task_name>/runs/...)
+task_name: "build_embeddings"
+
+# tags to help you identify your runs
+tags: ["embeddings"]
+
+# dataset version tag; reads Stage A artifacts from data/artifacts/ontology/${version}
+# and writes to data/artifacts/embeddings/<method>/${version}.
+version: "cgo-v2.4"
+
+# seed for reproducibility (also forwarded into each method's params)
+seed: 42

@@ -1,0 +1,21 @@
+# @package _global_
+
+# Ontology-aware TimeXer: the CGO prior is added to the variate tokens and the patch
+# tokens inside the fork.
+#   uv run python src/train.py experiment=ams_timexer_cgo
+#
+# Requires Stage B:  uv run python src/build_embeddings.py embeddings=rdf2vec
+#
+# See configs/model/timexer_forecaster_cgo.yaml.
+
+defaults:
+  - base/ams_short
+  - override /model: timexer_forecaster_cgo
+
+task_name: "timexer_cgo"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}
+    patch_len: 12

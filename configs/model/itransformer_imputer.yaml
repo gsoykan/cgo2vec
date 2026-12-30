@@ -1,0 +1,52 @@
+# iTransformer imputation - the reference implementation from the TimeSeriesLibrary
+# submodule, wrapped by TSLibImputer.
+#
+# The primary backbone for this task. Each channel's whole window is one token and
+# attention runs *across* channels, so the model decides which channel reads from which.
+# That is the only computation here the ontology's relational content can change, and it
+# is exactly the computation the task needs: with a channel gone outright, the
+# reconstruction can only come from its relatives.
+#
+# This config is the **ontology-naive** variant (conditioner: null). For the aware
+# variant use model=itransformer_imputer_cgo; the two differ only in that one key.
+#
+# Requires: git submodule update --init --recursive
+#           uv sync --extra tslib
+
+_target_: src.models.imputation_module.ImputationModule
+
+net:
+  _target_: src.models.components.tslib_backbone.TSLibImputer
+  model_name: iTransformer
+
+  num_channels: 18 # data.channels=sensor_core
+  lookback: 192 # must match data.lookback; the reconstruction is this wide
+  horizon: 1 # accepted and ignored: their pred_len is 0 for this task
+  n_time_features: 4
+
+  # Their architecture knobs, passed through to configs.
+  d_model: 64
+  n_heads: 4
+  e_layers: 2
+  d_ff: 128
+  factor: 1
+  dropout: 0.1
+  activation: gelu
+
+  # null = ontology-naive baseline.
+  conditioner: null
+
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 0.0005
+  weight_decay: 0.01
+
+scheduler:
+  _target_: torch.optim.lr_scheduler.ReduceLROnPlateau
+  _partial_: true
+  mode: min
+  factor: 0.5
+  patience: 5
+
+compile: false

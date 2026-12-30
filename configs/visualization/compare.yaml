@@ -1,0 +1,26 @@
+# Stage C config — compare embedding methods + render the 2D map.
+# Instantiated via hydra.utils.instantiate(cfg.visualization).
+
+_target_: src.visualization.pipeline.VisualizationBuilder
+
+# Inputs: Stage B embeddings root + Stage A artifact dir (labels + hierarchy).
+embeddings_dir: ${paths.data_dir}/artifacts/embeddings
+ontology_dir: ${paths.data_dir}/artifacts/ontology/${version}
+namespace: "https://www.tno.nl/agrifood/ontology/common-greenhouse-ontology#"
+
+# Output.
+output_dir: ${paths.data_dir}/artifacts/visualization/${version}
+version: ${version}
+
+# Methods to compare (only those with artifacts present are loaded).
+methods: [rdf2vec, owl2vec]
+
+# Nearest-neighbour probe concepts (local names) for the comparison report.
+queries: [AirHeater, Boiler, AbsoluteHumidity, RelativeHumidity, Greenhouse, CO2, CoolingSystem, TemperatureSensor]
+
+# Landmark concepts annotated on the 2D scatter.
+annotate: [AirHeater, Boiler, CoolingSystem, AbsoluteHumidity, CO2, Greenhouse, Altitude, TemperatureSensor, AirBlower, Crop]
+
+# t-SNE.
+perplexity: 30
+seed: ${seed}

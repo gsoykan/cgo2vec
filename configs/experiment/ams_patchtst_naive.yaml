@@ -1,0 +1,18 @@
+# @package _global_
+
+# Ontology-naive PatchTST, the reference implementation from the submodule. The model cannot tell channels apart at all.
+#   uv run python src/train.py experiment=ams_patchtst_naive
+#
+# Triple: ams_patchtst_naive / ams_patchtst_ctrl / ams_patchtst_cgo differ only in the
+# model line below. See configs/model/patchtst_forecaster_cgo.yaml for how to read them.
+
+defaults:
+  - base/ams_short
+  - override /model: patchtst_forecaster
+
+task_name: "patchtst_naive"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}

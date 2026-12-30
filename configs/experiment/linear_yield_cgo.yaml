@@ -1,0 +1,21 @@
+# @package _global_
+
+# Ontology-aware linear floor: the CGO prior becomes a per-channel gain.
+#   uv run python src/train.py experiment=linear_yield_cgo
+#
+# Requires Stage B:  uv run python src/build_embeddings.py embeddings=rdf2vec
+#
+# A per-channel gain is absorbable into the linear map's weights, so this variant has exactly
+# the same function class as the naive one; any difference is an optimisation effect. Expect
+# this pair to tie. The random-embedding control is what would separate an optimisation
+# effect from genuine semantic content.
+
+defaults:
+  - base/yield_short
+  - override /model: linear_yield_cgo
+
+task_name: "lin_yield_cgo"
+
+model:
+  net:
+    lookback: ${data.lookback}

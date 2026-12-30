@@ -1,0 +1,25 @@
+# iTransformer imputation with a free learned channel embedding - the identity control.
+#
+# Identical to itransformer_imputer_cgo in where and how the prior enters (same variate
+# tokens, same LayerNorm, same zero-init gate, same masking of unmapped channels), but the
+# per-channel vector is a free nn.Embedding learned from data instead of a frozen CGO
+# vector. It isolates what channel identity alone buys, so the CGO variant can be read as
+# "identity plus the ontology's structure". See src/models/components/channel_prior.py.
+#
+# The three arms on this backbone - naive, ctrl, cgo - are the headline comparison.
+#
+# The parameter counts are deliberately *not* matched: at d_model 64 this adds
+# 18 x 64 = 1152 parameters while OntologyConditioner adds Linear(100 -> 64) = 6464.
+# Report both counts next to any result.
+
+defaults:
+  - itransformer_imputer
+  - _self_
+
+net:
+  conditioner:
+    _target_: src.models.components.channel_prior.LearnedChannelPrior
+    num_channels: ${model.net.num_channels}
+    out_dim: ${model.net.d_model}
+    gate_init: 0.0 # 0 = start identical to the naive baseline
+    init_std: 0.02

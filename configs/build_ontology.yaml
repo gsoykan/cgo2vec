@@ -1,0 +1,24 @@
+# @package _global_
+
+defaults:
+  - _self_
+  - ontology: cgo
+  - paths: default
+  - extras: default
+  - hydra: default
+
+  # optional machine-specific overrides (e.g. data/log paths); gitignored
+  - optional local: default
+
+# task name, determines output directory path (logs/<task_name>/runs/...)
+task_name: "build_ontology"
+
+# tags to help you identify your runs
+tags: ["ontology"]
+
+# dataset version tag; artifacts land under data/artifacts/<stage>/${version}/
+# and downstream stages read from the same version dir.
+version: "cgo-v2.4"
+
+# seed for any stochastic steps (kept for parity with other stages)
+seed: 42

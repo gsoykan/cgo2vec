@@ -1,0 +1,24 @@
+# @package _global_
+
+# Ontology-aware Crossformer: the CGO prior is added to each channel's segment tokens
+# inside the fork. Pairs with ams_crossformer_naive, which differs only in the model line.
+#   uv run python src/train.py experiment=ams_crossformer_cgo
+#
+# Requires Stage B:  uv run python src/build_embeddings.py embeddings=rdf2vec
+#
+# Read like the GRU pair: the prior folds into Crossformer's own per-variate embedding,
+# so any gap is an optimisation effect. See configs/model/crossformer_forecaster_cgo.yaml.
+#
+# Runs on CPU, like ams_crossformer_naive: Crossformer's backward pass fails on MPS.
+
+defaults:
+  - base/ams_short
+  - override /trainer: cpu
+  - override /model: crossformer_forecaster_cgo
+
+task_name: "crossformer_cgo"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}

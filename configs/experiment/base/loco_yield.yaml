@@ -1,0 +1,35 @@
+# @package _global_
+
+# Shared settings for the multi-location yield grid (scripts/grid.py).
+#
+# Same protocol as base/loco_forecast.yaml: leave-one-location-out over the 15 Stage D
+# series, held-out site named per run by the driver. The task geometry (hourly, 168 h
+# lookback, the mean harvest rate over the following 168 h as one number) comes from
+# configs/data/greenlight_yield.yaml.
+#
+# Numbers are only interpretable once Stage D has been regenerated for every location:
+# the shipped Amsterdam reference run has frozen weather after day 3 (see the data config).
+
+defaults:
+  - override /data: greenlight_yield
+  - override /trainer: gpu
+  - override /logger: csv
+
+tags: ["greenlight", "loco", "yield", "grid"]
+
+seed: 42
+test: true
+
+trainer:
+  max_epochs: 30
+
+callbacks:
+  early_stopping:
+    patience: 10
+  model_checkpoint:
+    save_last: false
+
+data:
+  split_strategy: by_location
+  holdout_locations: null # set per run by scripts/run_grid.py
+  stride: 6

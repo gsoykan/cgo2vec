@@ -1,0 +1,16 @@
+# @package _global_
+
+# Grid cell: yield / timesnet / naive - the ontology-naive baseline.
+#   uv run python src/train.py experiment=loco_yield_timesnet_naive data.holdout_locations=[cal] seed=1
+# Run through scripts/run_grid.py, which also sets the embedding variant and the
+# random / shuffled controls for the conditioned arms.
+
+defaults:
+  - base/loco_yield
+  - override /model: timesnet_yield
+
+task_name: "loco_yield_timesnet_naive"
+
+model:
+  net:
+    lookback: ${data.lookback}

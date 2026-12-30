@@ -1,0 +1,13 @@
+# Pinned sidecar env for OFFICIAL pyRDF2Vec (predict-idlab), Python 3.10.
+# These versions are mutually incompatible with the main env (numpy 1.x, old
+# rdflib) which is exactly why this runs in an isolated venv.
+#
+# The 0.2.3 wheel ships incomplete dependency metadata, so gensim / rdflib /
+# nest_asyncio / aiohttp / requests are listed explicitly.
+pyrdf2vec==0.2.3
+rdflib==6.3.2
+gensim==4.3.3
+numpy==1.26.4
+nest_asyncio
+aiohttp
+requests

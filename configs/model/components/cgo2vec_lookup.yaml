@@ -1,0 +1,22 @@
+# Frozen CGO ontology-embedding lookup (RDF2Vec / OWL2Vec).
+# Leaf component — instantiated via hydra.utils.instantiate, like the net: slot
+# in configs/model/mnist.yaml. Wraps the Stage B vectors in a frozen nn.Embedding
+# indexed by canonical entity_id: concept ids [B, N] -> vectors [B, N, D_v].
+_target_: src.models.components.cgo2vec_lookup.CGO2VecLookup.from_artifacts
+
+# Inputs: Stage B embeddings root + Stage A registry (for the entity_id axis size).
+embeddings_dir: ${paths.data_dir}/artifacts/embeddings
+ontology_dir: ${paths.data_dir}/artifacts/ontology/cgo-v2.4
+
+# Literal (not ${version}): the train/eval configs define no global `version`.
+version: cgo-v2.4
+
+# One method per run — switch with `methods=[owl2vec]`. mode=single keeps D_v=100.
+methods: [rdf2vec]
+mode: single # single | concat | sum | average
+
+oov_fill: zero # zero | mean — fill for concepts a method never embedded
+normalize: true # L2-normalize rows before storing (see compare.load_method)
+trainable: false # false = frozen (the snowflake); true = fine-tune the table
+add_padding_row: true # reserve a zero "no concept" row at index num_entities
+dtype: float32

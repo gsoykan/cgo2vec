@@ -1,0 +1,19 @@
+# @package _global_
+
+# Ontology-naive linear floor for the yield task.
+#   uv run python src/train.py experiment=linear_yield_naive
+#
+# Pairs with linear_yield_cgo, which differs only in the model line below.
+
+defaults:
+  - base/yield_short
+  - override /model: linear_yield
+
+task_name: "lin_yield_naive"
+
+model:
+  net:
+    # Interpolated so the lookback can never drift from the data config. `horizon` is not
+    # interpolated: data.horizon is the span YieldDataset aggregates, while the model emits
+    # a single number, so net.horizon stays 1.
+    lookback: ${data.lookback}

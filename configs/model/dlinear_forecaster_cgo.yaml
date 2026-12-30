@@ -1,0 +1,56 @@
+# DLinear conditioned on frozen CGO embeddings — the ontology-aware variant.
+#
+# Identical to dlinear_forecaster except for net.conditioner, so a difference in results
+# is attributable to the ontology rather than to a different architecture or
+# initialisation. The gate starts at zero, so this model begins training numerically
+# identical to the naive one.
+#
+# Where the prior enters: inside the fork's DLinear, added to the (B, N, horizon)
+# forecast, which is the only learned representation the model has. That is why
+# out_dim equals horizon. The prior is LayerNorm'd and gated exactly as in the GRU; the
+# adapter refuses anything narrower than 2 or unnormalised, because an input-side prior
+# with no scale control ran to 13.5 RMS against data in [0, 1] and diverged.
+#
+# What this pair can and cannot measure. With shared weights (individual: false) DLinear
+# has no per-channel bias, so the offset is not absorbable and the aware model is
+# genuinely more expressive. But DLinear is channel independent: channel j cannot
+# influence channel i under any weights, so the ontology's relational content (tAir and
+# tOut are both Temperature) cannot reach the forecast. The prior here can only be a
+# per-channel forecast-profile offset. Expect a small effect, and read it as a fact about
+# per-channel offsets rather than about CGO relations. iTransformer is the backbone where
+# the relational content has somewhere to act.
+#
+# Requires Stage B:  uv run python src/build_embeddings.py embeddings=rdf2vec
+
+defaults:
+  - dlinear_forecaster
+  - _self_
+
+net:
+  conditioner:
+    _target_: src.models.components.ontology_conditioner.OntologyConditioner
+
+    # The frozen Stage B table. Swap methods here, or point it at a random/shuffled
+    # control to run the ablation that isolates the ontology's contribution.
+    lookup:
+      _target_: src.models.components.cgo2vec_lookup.CGO2VecLookup.from_artifacts
+      embeddings_dir: ${paths.data_dir}/artifacts/embeddings
+      ontology_dir: ${paths.data_dir}/artifacts/ontology/cgo-v2.4
+      version: cgo-v2.4
+      methods: [rdf2vec]
+      mode: single
+      oov_fill: zero
+      normalize: true
+      trainable: false # the prior is a fixed input, not a parameter
+      add_padding_row: true
+      dtype: float32
+
+    # Must equal net.horizon: one offset per forecast step, per channel.
+    out_dim: ${model.net.horizon}
+    # The standard CGO prior, the final design of the Phase 2 experiments: the
+    # (Prop, FoI1, FoI2, Actuator) roles concatenated, one projection block each, after
+    # centring. `sum` and `center: false` give the prior of the fast pass (Phase 2 cell 4).
+    role_reduction: concat # sum | mean | concat
+    center: true # subtract the mean over mapped channels, renormalise (ontology_conditioner.center_rows)
+    gate_init: 0.0 # 0 = start identical to the naive baseline
+    layer_norm: true # required by the adapter: this is the scale control

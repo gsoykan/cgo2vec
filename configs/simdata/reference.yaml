@@ -1,0 +1,7 @@
+# Stage D scenario — the unmodified baseline, all 15 locations.
+
+defaults:
+  - base
+  - _self_
+
+label: referenceSetting

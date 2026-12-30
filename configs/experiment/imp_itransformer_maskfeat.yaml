@@ -1,0 +1,26 @@
+# @package _global_
+
+# Missing-token ablation: identical to imp_itransformer_naive except that hidden entries
+# carry a per-channel LEARNED value instead of a literal 0.0.
+#   uv run python src/train.py experiment=imp_itransformer_maskfeat
+#
+# What it isolates: in min-max space 0.0 is a legitimate physical value (iGlob is 0 half
+# of every day; 0 in tAir is -20 degC), and the fork's imputation paths use the mask only
+# for normalisation statistics — the model cannot tell "missing" from "at the lower
+# bound". The learned value gives missingness an in-band signature. The token starts at
+# zero, but the arm is NOT numerically identical to naive at step 0: carrying the signal
+# in-band means the fork is handed an all-observed mask, so its normalisation statistics
+# include the filled entries. Report it as an ablation, never as a silent change to the
+# naive arm.
+
+defaults:
+  - base/imp_short
+  - override /model: itransformer_imputer
+
+task_name: "imp_itransformer_maskfeat"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}
+    hidden_fill: learned

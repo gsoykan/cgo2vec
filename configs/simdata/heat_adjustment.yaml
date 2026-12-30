@@ -1,0 +1,10 @@
+# Stage D scenario — heating corrected for the greenhouse's own heat demand.
+
+defaults:
+  - base
+  - _self_
+
+label: heatAdjustment
+
+param_overrides:
+  heatCorrection: "1"

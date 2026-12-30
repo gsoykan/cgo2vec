@@ -1,0 +1,46 @@
+# Linear forecaster with CGO-conditioned per-channel gains — the ontology-aware floor.
+#
+# Identical to linear_forecaster except for net.conditioner, so a difference in results
+# is attributable to the ontology rather than to a different architecture or
+# initialisation. The gate starts at zero, which makes the gain exactly 1, so this model
+# *begins* training numerically identical to the naive one.
+#
+# The prior is multiplicative here rather than additive. See linear_forecaster.py: an
+# additive prior on an affine model collapses into the output bias and would measure
+# nothing.
+#
+# Requires the concept ids (set data.mapping_path and data.registry_path) and the
+# Stage B embeddings; setup() fails loudly if either is missing.
+
+defaults:
+  - linear_forecaster
+  - _self_
+
+net:
+  conditioner:
+    _target_: src.models.components.ontology_conditioner.OntologyConditioner
+
+    # The frozen Stage B table. Swap methods here, or point it at a random/shuffled
+    # control to run the ablation that isolates the ontology's contribution.
+    lookup:
+      _target_: src.models.components.cgo2vec_lookup.CGO2VecLookup.from_artifacts
+      embeddings_dir: ${paths.data_dir}/artifacts/embeddings
+      ontology_dir: ${paths.data_dir}/artifacts/ontology/cgo-v2.4
+      version: cgo-v2.4
+      methods: [rdf2vec]
+      mode: single
+      oov_fill: zero
+      normalize: true
+      trainable: false # the snowflake: the prior is a fixed input, not a parameter
+      add_padding_row: true
+      dtype: float32
+
+    # 1 = one gain per channel. Set to net.lookback for one gain per channel and lag.
+    out_dim: 1
+    # The standard CGO prior, the final design of the Phase 2 experiments: the
+    # (Prop, FoI1, FoI2, Actuator) roles concatenated, one projection block each, after
+    # centring. `sum` and `center: false` give the prior of the fast pass (Phase 2 cell 4).
+    role_reduction: concat # sum | mean | concat
+    center: true # subtract the mean over mapped channels, renormalise (ontology_conditioner.center_rows)
+    gate_init: 0.0 # 0 = gain of exactly 1 = identical to the naive baseline
+    layer_norm: false # out_dim=1 makes LayerNorm a no-op that zeroes the gain

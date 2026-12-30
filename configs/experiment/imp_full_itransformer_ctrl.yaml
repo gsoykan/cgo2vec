@@ -1,0 +1,21 @@
+# @package _global_
+
+# Learned-identity control itransformer imputation, FULL protocol (block headline).
+#   uv run python src/train.py experiment=imp_full_itransformer_ctrl
+#
+# Report parameter counts next to every result: at d_model 256 the LearnedChannelPrior
+# and OntologyConditioner sizes differ, and the count confound must stay visible.
+
+defaults:
+  - base/imp_full
+  - override /model: itransformer_imputer_ctrl
+
+task_name: "imp_full_itransformer_ctrl"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}
+    # See imp_full_itransformer_naive.yaml for the capacity rationale.
+    d_model: 256
+    d_ff: 512

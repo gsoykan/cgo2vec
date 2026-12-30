@@ -1,0 +1,17 @@
+# @package _global_
+
+# Machine-specific paths. This file is tracked, so keep machine-specific values out of
+# it: set them in .env (gitignored, loaded automatically; see .env.example).
+#
+# Each path is configurable via an environment variable, falling back to the
+# repo root when unset:
+#   - PROJECT_DATA_ROOT -> data_dir  (else <repo>/data/)
+#   - PROJECT_LOG_ROOT  -> log_dir   (else <repo>/logs/)
+#
+# e.g. on a cluster:
+#   export PROJECT_DATA_ROOT=/path/to/project/data
+#   export PROJECT_LOG_ROOT=/path/to/project/logs
+
+paths:
+  data_dir: ${oc.env:PROJECT_DATA_ROOT,${paths.root_dir}/data/}
+  log_dir: ${oc.env:PROJECT_LOG_ROOT,${paths.root_dir}/logs/}

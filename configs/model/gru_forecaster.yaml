@@ -1,0 +1,45 @@
+# GRU forecaster — per-variate embedding, GRU encoder, MLP horizon decoder.
+# Instantiated via hydra.utils.instantiate(cfg.model).
+#
+# This config is the **ontology-naive** variant (conditioner: null). For the
+# ontology-aware variant, use model=gru_forecaster_cgo — the two differ only in that
+# one key, which is what makes the comparison controlled.
+
+_target_: src.models.forecasting_module.ForecastingModule
+
+net:
+  _target_: src.models.components.gru_forecaster.GRUForecaster
+
+  # Must agree with the datamodule; setup() validates and names the override to write.
+  num_channels: 22 # data.channels=gt_base
+  target_indices: [8, 19, 0] # tAir, vpAir, co2Air within gt_base
+  horizon: 96 # must match data.horizon
+  n_time_features: 4 # 0 when data.with_time_features=false
+
+  # Width of the per-channel value embedding; the ontology prior is added at this width.
+  value_dim: 8
+  d_model: 128
+  num_layers: 1
+  dropout: 0.1
+  decoder_hidden: 128
+
+  # null = ontology-naive baseline.
+  conditioner: null
+
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 0.001
+  weight_decay: 0.01
+
+scheduler:
+  _target_: torch.optim.lr_scheduler.ReduceLROnPlateau
+  _partial_: true
+  mode: min
+  factor: 0.5
+  patience: 5
+
+# Overwritten in setup() from the datamodule's channel names; kept for standalone use.
+target_names: [tAir, vpAir, co2Air]
+
+compile: false

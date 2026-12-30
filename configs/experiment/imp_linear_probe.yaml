@@ -1,0 +1,20 @@
+# @package _global_
+
+# Diagnostic probe (R1): the classical bar's lagged cross-channel ridge re-expressed as
+# a torch model, trained with the pipeline's own dataloader, fill, masks and loss.
+#   uv run python src/train.py experiment=imp_linear_probe
+#
+# Read against the ridge bar from scripts/imputation_baselines.py, NOT against the deep
+# arms — see configs/model/linear_imputer.yaml for the two verdicts. Not a result; never
+# report it as an arm.
+
+defaults:
+  - base/imp_short
+  - override /model: linear_imputer
+
+task_name: "imp_linear_probe"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}

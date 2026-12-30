@@ -1,0 +1,6 @@
+[submodule "paper"]
+	path = paper
+	url = https://github.com/gsoykan/cgo2vec-paper.git
+[submodule "TimeSeriesLibrary"]
+	path = TimeSeriesLibrary
+	url = https://github.com/Whitehand-AI/Time-Series-Library.git

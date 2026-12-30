@@ -1,0 +1,18 @@
+# @package _global_
+
+# Ontology-aware TCN: the CGO prior is added to each channel's value embedding, as in the GRU.
+#   Read like the GRU pair: an optimisation effect, not added capability.
+#
+# Requires Stage B:  uv run python src/build_embeddings.py embeddings=rdf2vec
+#   uv run python src/train.py experiment=ams_tcn_cgo
+
+defaults:
+  - base/ams_short
+  - override /model: tcn_forecaster_cgo
+
+task_name: "tcn_cgo"
+
+model:
+  net:
+    # No lookback key: the convolutions consume a window of any length.
+    horizon: ${data.horizon}

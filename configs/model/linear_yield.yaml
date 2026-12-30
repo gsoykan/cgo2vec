@@ -1,0 +1,39 @@
+# Linear yield regressor — flatten the lookback, one Linear, one number out.
+#
+# The ontology-naive performance floor for the yield task. Read the naive-versus-aware
+# comparison in RMSE: R2 saturates on this target and will not separate anything.
+#
+# The floor to actually clear is not this model, it is `f(cFruit_last)` — a 1-D fit of the
+# target on a single input channel. On the earlier 6-hour framing that baseline scored test
+# R2 = 0.9968 on its own, which is what forced the move to a week-long horizon. Report it
+# alongside every run.
+#
+# For the ontology-aware counterpart, use model=linear_yield_cgo.
+
+_target_: src.models.forecasting_module.ForecastingModule
+
+net:
+  _target_: src.models.components.linear_forecaster.LinearForecaster
+  num_channels: 28 # data.channels=gt_base_crop_harvest
+  target_indices: [11] # mcFruitHar within gt_base_crop_harvest (sorted; an input too)
+  lookback: 168 # must match data.lookback
+  # 1, not data.horizon: the horizon is aggregated into a single number by YieldDataset,
+  # so the model emits one value per target rather than a trajectory.
+  horizon: 1
+  n_time_features: 4 # accepted and ignored; data.with_time_features=true
+
+  # null = ontology-naive baseline. The aware variant fills this with a conditioner whose
+  # out_dim is 1, giving one CGO-derived gain per channel.
+  conditioner: null
+
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 0.001
+  weight_decay: 0.01
+
+scheduler: null
+
+target_names: [mcFruitHar]
+
+compile: false

@@ -1,0 +1,16 @@
+# @package _global_
+
+# Ontology-naive DLinear, the reference implementation from the submodule.
+#   uv run python src/train.py experiment=ams_dlinear_naive
+
+
+defaults:
+  - base/ams_short
+  - override /model: dlinear_forecaster
+
+task_name: "dlinear_naive"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}

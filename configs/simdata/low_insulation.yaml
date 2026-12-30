@@ -1,0 +1,12 @@
+# Stage D scenario — leakier cover, poorer roof insulation.
+
+defaults:
+  - base
+  - _self_
+
+label: lowInsulation
+locations: [cal, ams, che]
+
+param_overrides:
+  cLeakage: "2e-4"
+  hRf: "2e-3"

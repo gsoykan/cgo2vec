@@ -1,0 +1,26 @@
+# @package model.net.output_conditioner
+# A second, gated prior added to every channel's forecast (B, N, H) after the wrapped
+# model (src/models/components/tslib_backbone.py, TSLibBackbone._run). Enable it with
+#   +output_prior=default
+# on any TSLib forecasting experiment, with or without the input conditioner. The design is
+# the standard input prior's: the mapping of data.mapping_path, concat, centred. The output
+# branch never shuffles: every channel's forecast takes its own prior.
+
+_target_: src.models.components.ontology_conditioner.OntologyConditioner
+lookup:
+  _target_: src.models.components.cgo2vec_lookup.CGO2VecLookup.from_artifacts
+  embeddings_dir: ${paths.data_dir}/artifacts/embeddings
+  ontology_dir: ${paths.data_dir}/artifacts/ontology/cgo-v2.4
+  version: cgo-v2.4
+  methods: [rdf2vec]
+  mode: single
+  oov_fill: zero
+  normalize: true
+  trainable: false
+  add_padding_row: true
+  dtype: float32
+out_dim: ${model.net.horizon} # every step of the forecast
+role_reduction: concat
+center: true
+gate_init: 0.0 # 0 = start identical to the model without the output branch
+layer_norm: true

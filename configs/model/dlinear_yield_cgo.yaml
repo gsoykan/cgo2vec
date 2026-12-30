@@ -1,0 +1,39 @@
+# dlinear yield regressor conditioned on frozen CGO embeddings - the ontology-aware variant.
+#
+# Identical to dlinear_yield except for net.conditioner, so a difference in results is
+# attributable to the ontology rather than to a different architecture, parameter count
+# or initialisation. The gate starts at zero, so this model begins training numerically
+# identical to the naive one. The grid's random / shuffled controls are this file plus
+# `lookup.random_seed=<seed>` / `conditioner.shuffle_seed=<seed>` (scripts/grid.py).
+#
+# Requires Stage B:  uv run python scripts/build_embedding_grid.py
+
+defaults:
+  - dlinear_yield
+  - _self_
+
+net:
+  conditioner:
+    _target_: src.models.components.ontology_conditioner.OntologyConditioner
+
+    lookup:
+      _target_: src.models.components.cgo2vec_lookup.CGO2VecLookup.from_artifacts
+      embeddings_dir: ${paths.data_dir}/artifacts/embeddings
+      ontology_dir: ${paths.data_dir}/artifacts/ontology/cgo-v2.4
+      version: cgo-v2.4
+      methods: [rdf2vec]
+      mode: single
+      oov_fill: zero
+      normalize: true
+      trainable: false # the prior is a fixed input, not a parameter
+      add_padding_row: true
+      dtype: float32
+
+    out_dim: ${model.net.readout_horizon}
+    # The standard CGO prior, the final design of the Phase 2 experiments: the
+    # (Prop, FoI1, FoI2, Actuator) roles concatenated, one projection block each, after
+    # centring. `sum` and `center: false` give the prior of the fast pass (Phase 2 cell 4).
+    role_reduction: concat # sum | mean | concat
+    center: true # subtract the mean over mapped channels, renormalise (ontology_conditioner.center_rows)
+    gate_init: 0.0 # 0 = start identical to the naive baseline
+    layer_norm: true # required by the TSLib adapter: this is the scale control

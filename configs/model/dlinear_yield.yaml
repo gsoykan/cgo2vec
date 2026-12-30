@@ -1,0 +1,42 @@
+# DLinear yield regressor - the ontology-naive variant.
+#
+# The wrapped model forecasts every input channel readout_horizon steps ahead and one
+# linear readout maps that (N x readout_horizon) map to the single weekly aggregate, so
+# every TSLib backbone shares the GRU's yield framing (one number per window) and its
+# conditioning site. See TSLibYieldRegressor in src/models/components/tslib_backbone.py.
+#
+# The floor to clear is `f(cFruit_last)` (scripts/yield_baselines.py), not the naive pair.
+
+_target_: src.models.forecasting_module.ForecastingModule
+
+net:
+  _target_: src.models.components.tslib_backbone.TSLibYieldRegressor
+  model_name: DLinear
+
+  num_channels: 28 # data.channels=gt_base_crop_harvest
+  target_indices: [11] # mcFruitHar within gt_base_crop_harvest (sorted; an input too)
+  lookback: 168 # must match data.lookback
+  horizon: 1 # one aggregate per window, not a trajectory
+  readout_horizon: 8 # their pred_len; DLinear's prior site is this wide
+  n_time_features: 4 # DLinear ignores these; the adapter still sizes their embedding
+  model_kwargs:
+    individual: false
+  moving_avg: 25
+  conditioner: null # null = ontology-naive baseline; see the _cgo / _ctrl variants
+
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 0.001
+  weight_decay: 0.01
+
+scheduler:
+  _target_: torch.optim.lr_scheduler.ReduceLROnPlateau
+  _partial_: true
+  mode: min
+  factor: 0.5
+  patience: 5
+
+target_names: [mcFruitHar]
+
+compile: false

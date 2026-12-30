@@ -1,0 +1,17 @@
+# @package _global_
+
+# Identity control: PatchTST imputation with a free learned channel embedding.
+# Read the CGO arm as 'this plus the ontology's structure'.
+#   uv run python src/train.py experiment=imp_block_patchtst_ctrl
+#
+
+defaults:
+  - base/imp_block_short
+  - override /model: patchtst_imputer_ctrl
+
+task_name: "imp_block_patchtst_ctrl"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}

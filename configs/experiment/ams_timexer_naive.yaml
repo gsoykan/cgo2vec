@@ -1,0 +1,17 @@
+# @package _global_
+
+# Ontology-naive TimeXer, the reference implementation from the submodule. Pairs with
+# ams_timexer_cgo, which differs only in the model line below.
+#   uv run python src/train.py experiment=ams_timexer_naive
+
+defaults:
+  - base/ams_short
+  - override /model: timexer_forecaster
+
+task_name: "timexer_naive"
+
+model:
+  net:
+    lookback: ${data.lookback} # 48, a multiple of patch_len
+    horizon: ${data.horizon}
+    patch_len: 12 # 4 patches over the 4 h lookback

@@ -1,0 +1,168 @@
+[project]
+name = "cgo2vec"
+version = "0.1.0"
+description = "Ontology-derived priors for greenhouse time-series models"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+authors = [
+    { name = "Gürkan Soykan" },
+    { name = "Mustafa Abdullah Hakkoz" },
+    { name = "Serra Talaslı" },
+]
+
+dependencies = [
+    # --------- pytorch --------- #
+    "torch>=2.10.0",
+    "torchvision>=0.25.0",
+    "lightning>=2.6.0",
+    "torchmetrics>=1.8.0",
+    # --------- hydra --------- #
+    "hydra-core>=1.3.2",
+    "hydra-colorlog>=1.2.0",
+    "hydra-optuna-sweeper>=1.2.0",
+    # --------- loggers --------- #
+    "wandb>=0.24.0",
+    # --------- others --------- #
+    "rootutils>=1.0.7",
+    "rich>=14.0",
+    "python-dotenv>=1.0.0",
+    "omegaconf>=2.3.0",
+    "ipykernel>=7.2.0",
+    # --------- ontology / embeddings pipeline --------- #
+    # Stage A (build_ontology) + Stage C (build_visualization) run in this main env.
+    # Stage B's embedding tools (pyrdf2vec / owl2vec-star) are NOT listed here — they
+    # are pinned in the sidecar envs under envs/ (see docs/CGO_PIPELINE.md), because
+    # they cannot run on Python 3.13 / numpy 2.x.
+    "rdflib>=7.0",
+    "owlready2>=0.46",
+    "owlrl>=6.0",
+    "pandas>=2.0",
+    "pyarrow>=14.0",
+    "scikit-learn>=1.4",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0",
+    "pytest-cov>=7.0",
+    "sh>=2.2; sys_platform != 'win32'",
+    "pre-commit>=4.5",
+    "ruff>=0.15.0",
+]
+# GreenLight simulator, needed only by scripts/generate_sim_data.py. Kept out of the
+# main dependencies so a plain `uv sync` stays light and does not require the
+# simulator stack. Install with: uv sync --extra simdata
+simdata = ["greenlight"]
+# Reference forecasters from the TimeSeriesLibrary submodule, used for the naive
+# baselines. Only the two libraries their classical models import are listed here, not
+# their requirements.txt: that file also pulls jax, gluonts and the foundation-model
+# stack, which the classical baselines never touch. Install with: uv sync --extra tslib
+#
+# Foundation models in the submodule (Chronos, TimesFM, Moirai, Sundial, TimeMoE,
+# TiRex) are deliberately out of scope and will not import with this extra alone.
+tslib = [
+    "einops>=0.8",
+    "reformer-pytorch>=1.4.4",
+]
+
+[tool.uv.sources]
+# Our fork of GreenLight-v2 (upstream: davkat1/GreenLight). Sourced from git so the
+# extra resolves on any machine; for local simulator development, override with a
+# path source in a uv workspace or install editable from a sibling checkout:
+#   uv pip install -e ../GreenLight-v2
+greenlight = { git = "https://github.com/gsoykan/greenlight-v2-pg", branch = "main" }
+
+[project.scripts]
+train = "src.train:main"
+eval = "src.eval:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+# --------- pytest --------- #
+[tool.pytest.ini_options]
+addopts = [
+    "--color=yes",
+    "--durations=0",
+    "--strict-markers",
+    "--doctest-modules",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::UserWarning",
+]
+log_cli = true
+markers = ["slow: slow tests"]
+minversion = "6.0"
+testpaths = "tests/"
+
+# --------- coverage --------- #
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: nocover",
+    "raise NotImplementedError",
+    "raise NotImplementedError()",
+    "if __name__ == .__main__.:",
+]
+
+# --------- ruff --------- #
+[tool.ruff]
+target-version = "py313"
+line-length = 99
+# Sidecar embedding workers target Python 3.8 and their own pinned stacks; they
+# are a separate world (see envs/README.md), so keep them out of the main lint.
+# TimeSeriesLibrary is our fork of upstream research code, vendored as a submodule.
+# Linting it would mean reformatting thousands of lines we intend to keep rebaseable
+# on upstream, so its style stays theirs.
+extend-exclude = ["envs", "TimeSeriesLibrary", "paper"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "N",   # pep8-naming
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "S",   # flake8-bandit
+    "A",   # flake8-builtins
+    "C4",  # flake8-comprehensions
+    "PIE", # flake8-pie
+    "PT",  # flake8-pytest-style
+    "RSE", # flake8-raise
+    "RET", # flake8-return
+    "SIM", # flake8-simplify
+    "RUF", # Ruff-specific rules
+]
+ignore = [
+    "E501",   # line too long (handled by formatter)
+    "S101",   # use of assert (needed in tests)
+    "B008",   # do not perform function calls in argument defaults
+    "RUF012", # mutable class attributes should be annotated with ClassVar
+    "UP035",  # deprecated typing imports (some needed for compatibility)
+    "RET504", # unnecessary assignment before return
+    "N803",   # uppercase function args — B/N/H/W/C/D are tensor-shape conventions
+    "N806",   # uppercase vars in functions — same reason
+    "N812",   # e.g. `import torch.nn.functional as F` / `albumentations as A` — established idioms
+    "RUF002", # ambiguous Unicode in docstrings — `×` reads better than `x` for dimensions
+    "RUF003", # ambiguous Unicode in comments — same reason
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"

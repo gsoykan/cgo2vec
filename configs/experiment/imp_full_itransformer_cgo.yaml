@@ -1,0 +1,22 @@
+# @package _global_
+
+# Ontology-aware itransformer imputation, FULL protocol (block headline).
+#   uv run python src/train.py experiment=imp_full_itransformer_cgo
+#
+# Requires Stage B:  uv run python src/build_embeddings.py embeddings=rdf2vec
+# Report parameter counts next to every result (see the ctrl config's note).
+
+defaults:
+  - base/imp_full
+  - override /model: itransformer_imputer_cgo
+
+task_name: "imp_full_itransformer_cgo"
+
+model:
+  net:
+    lookback: ${data.lookback}
+    horizon: ${data.horizon}
+    # See imp_full_itransformer_naive.yaml for the capacity rationale. The conditioner's
+    # out_dim follows via ${model.net.d_model}.
+    d_model: 256
+    d_ff: 512

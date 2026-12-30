@@ -1,0 +1,73 @@
+# GreenLight sensor imputation on Stage D simulation data.
+#
+# The task hides entries in the lookback window and asks the model to reconstruct them.
+# Instantiated via hydra.utils.instantiate(cfg.data).
+#
+# This base file fixes everything the regimes share; pick a regime with one of the
+# `greenlight_imputation_{loco,channel,block,point}` overlays, which differ only in how
+# the gaps are shaped. The choices below are based on measurements on the data.
+
+defaults:
+  - greenlight
+  - _self_
+
+task: imputation
+
+# Only directly measured quantities. GT_BASE carries five channels that are solved
+# without training — `hElevation` is constant, `rParGhSun` is an exact multiple of
+# `iGlob`, and `isDay`/`isDaySmooth`/`dayRadSum` are deterministic functions of the
+# calendar — and the first two of those are also the only channels with a zero CGO
+# prior, so dropping them is what lets the CGO arm and the learned-identity control see
+# identical masking.
+channels: sensor_core
+
+# v0.2 covers every sensor_core channel. v0.1 does too, but v0.2 is the mapping the rest
+# of the project has moved to and is a strict superset.
+mapping_path: ${paths.root_dir}/configs/mapping/variable_cgo_mapping_v1.1.yaml
+
+# Imputation only needs the lookback window, so no horizon is consumed by targets.
+# Keep horizon >= 1 (the window geometry requires it); the model ignores it.
+lookback: 192
+horizon: 1
+
+# The horizon is unused, so a lookback-sized gap is the strict purge. Spelled out rather
+# than left to `null`, which would resolve to lookback + horizon and put a number in the
+# methods section that does not describe what was done.
+purge_gap: 192
+
+# Control setpoints are never hidden and never scored. A climate computer logs its own
+# decisions, so they are not missing data; reconstructing them is control-policy
+# inference, a different research question. They stay in `x` as inputs. They would also
+# dominate a pooled metric: uExtCo2 and uLamp have ~8x the normalised spread of tAir.
+always_observed: [uShScr, uBlScr, uRoof, uLamp, uIntLamp, uExtCo2]
+
+# Channels the headline metric averages over. The rest are still reconstructed, still
+# trained on and still reported per channel; they are only kept out of the aggregate.
+# Excluded, with the measured reason:
+#   uShScr, uBlScr  constant for all 350 days, so RMSE is identically zero
+#   uLamp, uIntLamp bit-identical control laws, recovered from the others at R2 = 1.0000
+#   tSoOut          a seasonal ramp; a calendar-aware ridge reaches R2 = 0.9995, and
+#                   linear interpolation is exact at every gap length
+#   co2Out          an affine transform of tOut (r = -0.9996), recovered at R2 = 0.9965
+#   tOut            the greenhouse energy balance pins it: a lagged ridge on the other
+#                   channels reaches R2 = 0.9968 on the full train split. Excluded after
+#                   scripts/imputation_baselines.py flagged it, before any model was run
+#                   -- a post-hoc exclusion would be cherry-picking.
+#   uRoof, uExtCo2  always observed (above)
+scored_channels: [co2Air, iGlob, tAir, tGroPipe, tPipe, tSky, vpAir, vpOut, wind]
+
+# Defaults for the missingness controls; every regime overlay overrides them.
+missing_rate: 0.2
+missing_pattern: loco
+block_len: 96
+
+# What the hidden entries of `x` carry. `zero` is the upstream TSLib convention (but 0.0
+# is a legitimate value in min-max space); `interp` gives the model the ridge bar's own
+# information diet and requires model.net.hidden_fill=keep (see
+# configs/experiment/imp_itransformer_interpfill.yaml).
+fill: zero
+
+# Redraw the TRAIN split's masks every epoch (eval masks stay frozen on the (seed, idx)
+# draw the classical bars were measured on). Off here so the short signal checks stay
+# comparable to past runs; the full protocol (base/imp_full.yaml) turns it on.
+resample_train_masks: false

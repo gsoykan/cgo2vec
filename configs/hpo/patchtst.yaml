@@ -1,0 +1,44 @@
+# Frozen by scripts/hpo.py freeze: patchtst, trial 301 of 16, best mean over 2 seeds.
+model: patchtst
+trial: 301
+chosen_by: best mean over 2 seeds
+objective:
+  val/phys/rrmse_tAir: 7.185367584228516
+n_trials: 16
+seeds:
+  1: 7.185367584228516
+  2: 7.49647331237793
+mean: 7.340920448303223
+sd: 0.21998497004042927
+params:
+  lr: 0.00023927822466346185
+  d_model: 128
+  d_ff_mult: 1
+  e_layers: 2
+  patch: 16/8
+protocol:
+- data.split_strategy=chronological
+- data.train_limit=1
+- data.stride=12
+- data.val_limit=0.25
+- data.num_workers=6
+- data.pin_memory=true
+- data.persistent_workers=true
+- data.batch_size=128
+- model.optimizer.weight_decay=0.01
+- ++trainer.gradient_clip_val=0.5
+- callbacks.model_checkpoint=null
+- ++trainer.enable_checkpointing=false
+- test=false
+- model.scheduler={_target_:torch.optim.lr_scheduler.ReduceLROnPlateau,_partial_:true,mode:min,factor:0.5,patience:3}
+- trainer.max_epochs=30
+- callbacks.early_stopping.patience=10
+overrides:
+- model.optimizer.lr=0.000239278
+- model.net.d_model=128
+- model.net.d_ff=128
+- model.net.n_heads=4
+- model.net.e_layers=2
+- model.net.dropout=0
+- model.net.model_kwargs.patch_len=16
+- model.net.model_kwargs.stride=8

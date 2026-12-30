@@ -1,0 +1,23 @@
+# @package _global_
+
+defaults:
+  - _self_
+  - visualization: compare
+  - paths: default
+  - extras: default
+  - hydra: default
+
+  # optional machine-specific overrides (e.g. data/log paths); gitignored
+  - optional local: default
+
+# task name, determines output directory path (logs/<task_name>/runs/...)
+task_name: "visualize"
+
+# tags to help you identify your runs
+tags: ["visualization"]
+
+# dataset version tag; reads Stage A/B artifacts for this version.
+version: "cgo-v2.4"
+
+# seed for t-SNE reproducibility
+seed: 42

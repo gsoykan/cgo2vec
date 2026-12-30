@@ -1,0 +1,12 @@
+# Stage D scenario — lamps allowed to run longer into the day.
+
+defaults:
+  - base
+  - _self_
+
+label: moreLightHours
+locations: [cal, ams, che]
+
+param_overrides:
+  lampsOffSun: "600"
+  lampRadSumLimit: "14"
